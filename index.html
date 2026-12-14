@@ -7,113 +7,162 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.webp" type="image/webp" />
   <link rel="apple-touch-icon" href="./icon.webp" />
-  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" content="#141210" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
       color-scheme: dark;
-      --background: #0b0f19;
-      --card: #131926;
-      --content: #1a2234;
-      --border: #2b354b;
-      --foreground: #f1f5f9;
-      --muted-foreground: #94a3b8;
-      --primary: #3b82f6;
-      --primary-foreground: #ffffff;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --error: #ef4444;
-      --link: #60a5fa;
+      --background: #141210;
+      --card: #1c1915;
+      --content: #25211b;
+      --border: #383127;
+      --border-accent: #544734;
+      --foreground: #efe9dc;
+      --muted-foreground: #a59a88;
+      --primary: #d4a24c;
+      --primary-foreground: #1a140c;
+      --secondary: #5f9cd4;
+      --success: #4eb87d;
+      --warning: #e09f3e;
+      --error: #d96259;
+      --link: #7cb3e6;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     html.light {
       color-scheme: light;
-      --background: #f8fafc;
-      --card: #ffffff;
-      --content: #f1f5f9;
-      --border: #cbd5e1;
-      --foreground: #0f172a;
-      --muted-foreground: #475569;
-      --primary: #2563eb;
-      --primary-foreground: #ffffff;
-      --success: #16a34a;
-      --warning: #d97706;
-      --error: #dc2626;
-      --link: #2563eb;
+      --background: #f2ece0;
+      --card: #faf6ed;
+      --content: #ece4d4;
+      --border: #d5c9b3;
+      --border-accent: #b7a280;
+      --foreground: #231e18;
+      --muted-foreground: #685e50;
+      --primary: #9c6a1c;
+      --primary-foreground: #faf6ed;
+      --secondary: #2c6296;
+      --success: #2a7d4f;
+      --warning: #b36b12;
+      --error: #b63d35;
+      --link: #2c6296;
+    }
+    :root {
+      color-scheme: dark;
+      --background: #141210;
+      --card: #1c1915;
+      --content: #25211b;
+      --border: #383127;
+      --border-accent: #544734;
+      --foreground: #efe9dc;
+      --muted-foreground: #a59a88;
+      --primary: #d4a24c;
+      --primary-foreground: #1a140c;
+      --secondary: #5f9cd4;
+      --success: #4eb87d;
+      --warning: #e09f3e;
+      --error: #d96259;
+      --link: #7cb3e6;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f2ece0;
+      --card: #faf6ed;
+      --content: #ece4d4;
+      --border: #d5c9b3;
+      --border-accent: #b7a280;
+      --foreground: #231e18;
+      --muted-foreground: #685e50;
+      --primary: #9c6a1c;
+      --primary-foreground: #faf6ed;
+      --secondary: #2c6296;
+      --success: #2a7d4f;
+      --warning: #b36b12;
+      --error: #b63d35;
+      --link: #2c6296;
     }
     * { box-sizing: border-box; }
-    body { font-size: 13.5px; line-height: 1.45; }
-    .wow-icon { border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; background: var(--content); }
+    body {
+      font-size: 13.5px;
+      line-height: 1.45;
+      background-image: radial-gradient(ellipse 85% 45% at 50% -10%, rgba(212, 162, 76, 0.075), transparent 65%);
+      background-attachment: fixed;
+    }
+    html.light body {
+      background-image: radial-gradient(ellipse 85% 45% at 50% -10%, rgba(156, 106, 28, 0.065), transparent 65%);
+    }
+    .font-display {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      letter-spacing: -0.01em;
+    }
+    .wow-icon { border-radius: 6px; border: 1px solid var(--border-accent, var(--border)); flex-shrink: 0; background: var(--content); }
     .q-0 { color: var(--muted-foreground); }
     .q-1 { color: var(--foreground); }
-    .q-2 { color: #16a34a; }
-    .q-3 { color: #2563eb; }
-    .q-4 { color: #9333ea; }
-    html:not(.light) .q-2 { color: #4ade80; }
-    html:not(.light) .q-3 { color: #60a5fa; }
-    html:not(.light) .q-4 { color: #c084fc; }
-    .diff-orange { color: #ea580c; }
-    .diff-yellow { color: #ca8a04; }
-    .diff-green  { color: #16a34a; }
+    .q-2 { color: #267346; }
+    .q-3 { color: #255a8f; }
+    .q-4 { color: #7c3fa0; }
+    html:not(.light) .q-2 { color: #5cc987; }
+    html:not(.light) .q-3 { color: #6ea9df; }
+    html:not(.light) .q-4 { color: #c08ee8; }
+    .diff-orange { color: #c85c1b; }
+    .diff-yellow { color: #a87615; }
+    .diff-green  { color: #267346; }
     .diff-grey   { color: var(--muted-foreground); }
-    html:not(.light) .diff-orange { color: #fb923c; }
-    html:not(.light) .diff-yellow { color: #facc15; }
-    html:not(.light) .diff-green  { color: #4ade80; }
-    .badge-orange { background: rgba(234,88,12,.14); color: #ea580c; border: 1px solid rgba(234,88,12,.35); }
-    .badge-yellow { background: rgba(202,138,4,.14); color: #a16207; border: 1px solid rgba(202,138,4,.35); }
-    .badge-green  { background: rgba(22,163,74,.14); color: #15803d; border: 1px solid rgba(22,163,74,.35); }
-    .badge-grey   { background: rgba(120,120,120,.14); color: var(--muted-foreground); border: 1px solid var(--border); }
-    .badge-safe   { background: rgba(16,185,129,.16); color: #047857; border: 1px solid rgba(16,185,129,.45); }
-    .badge-cd     { background: rgba(139,92,246,.14); color: #6d28d9; border: 1px solid rgba(139,92,246,.38); }
-    html:not(.light) .badge-orange { color: #fb923c; }
-    html:not(.light) .badge-yellow { color: #facc15; }
-    html:not(.light) .badge-green  { color: #4ade80; }
-    html:not(.light) .badge-safe   { background: rgba(16,185,129,.18); color: #34d399; border: 1px solid rgba(52,211,153,.45); }
-    html:not(.light) .badge-cd     { background: rgba(167,139,250,.16); color: #c4b5fd; border: 1px solid rgba(167,139,250,.42); }
-    .gold-c { color: #ca8a04; }
-    .silver-c { color: #64748b; }
-    .copper-c { color: #b45309; }
-    html:not(.light) .gold-c { color: #facc15; }
-    html:not(.light) .silver-c { color: #cbd5e1; }
-    html:not(.light) .copper-c { color: #fdba74; }
+    html:not(.light) .diff-orange { color: #ea8c4a; }
+    html:not(.light) .diff-yellow { color: #e5b84b; }
+    html:not(.light) .diff-green  { color: #5cc987; }
+    .badge-orange { background: rgba(200,92,27,.13); color: #b85214; border: 1px solid rgba(200,92,27,.34); }
+    .badge-yellow { background: rgba(180,126,24,.13); color: #946610; border: 1px solid rgba(180,126,24,.34); }
+    .badge-green  { background: rgba(42,125,79,.13); color: #236c43; border: 1px solid rgba(42,125,79,.34); }
+    .badge-grey   { background: rgba(110,98,82,.13); color: var(--muted-foreground); border: 1px solid var(--border); }
+    .badge-safe   { background: rgba(42,125,79,.15); color: #1f643e; border: 1px solid rgba(42,125,79,.42); }
+    .badge-cd     { background: rgba(135,96,178,.14); color: #6b4696; border: 1px solid rgba(135,96,178,.36); }
+    html:not(.light) .badge-orange { background: rgba(234,140,74,.14); color: #f09e63; border: 1px solid rgba(234,140,74,.35); }
+    html:not(.light) .badge-yellow { background: rgba(229,184,75,.14); color: #ebd278; border: 1px solid rgba(229,184,75,.35); }
+    html:not(.light) .badge-green  { background: rgba(78,184,125,.14); color: #6dd09a; border: 1px solid rgba(78,184,125,.35); }
+    html:not(.light) .badge-safe   { background: rgba(78,184,125,.17); color: #6dd09a; border: 1px solid rgba(78,184,125,.42); }
+    html:not(.light) .badge-cd     { background: rgba(176,144,218,.15); color: #cbb2ec; border: 1px solid rgba(176,144,218,.38); }
+    .gold-c { color: #a67617; }
+    .silver-c { color: #6d6961; }
+    .copper-c { color: #9c5222; }
+    html:not(.light) .gold-c { color: #e2b857; }
+    html:not(.light) .silver-c { color: #c8c3b8; }
+    html:not(.light) .copper-c { color: #d8905e; }
     .tabular { font-variant-numeric: tabular-nums; }
-    :root { color-scheme: dark; }
-    html.light { color-scheme: light; }
     select {
       color-scheme: dark;
-      background-color: var(--content, #1a2234);
-      color: var(--foreground, #f1f5f9);
+      background-color: var(--content, #25211b);
+      color: var(--foreground, #efe9dc);
     }
     html.light select {
       color-scheme: light;
-      background-color: var(--content, #f1f5f9);
-      color: var(--foreground, #0f172a);
+      background-color: var(--content, #ece4d4);
+      color: var(--foreground, #231e18);
     }
     select option, select optgroup {
-      background-color: var(--card, #131926);
-      color: var(--foreground, #f1f5f9);
+      background-color: var(--card, #1c1915);
+      color: var(--foreground, #efe9dc);
     }
     html.light select option, html.light select optgroup {
-      background-color: var(--card, #ffffff);
-      color: var(--foreground, #0f172a);
+      background-color: var(--card, #faf6ed);
+      color: var(--foreground, #231e18);
     }
-    .sign-neg { color: var(--error, #ef4444); font-weight: 900; margin-right: 2px; font-size: 1.08em; }
-    .sign-pos { color: var(--success, #22c55e); font-weight: 800; margin-right: 2px; }
+    .sign-neg { color: var(--error, #d96259); font-weight: 900; margin-right: 2px; font-size: 1.08em; }
+    .sign-pos { color: var(--success, #4eb87d); font-weight: 800; margin-right: 2px; }
     .money-loss {
       display: inline-flex;
       align-items: baseline;
       padding: 1px 6px;
       border-radius: 5px;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.28);
+      background: color-mix(in srgb, var(--error) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
     }
     .money-gain {
       display: inline-flex;
       align-items: baseline;
       padding: 1px 6px;
       border-radius: 5px;
-      background: rgba(34, 197, 94, 0.10);
-      border: 1px solid rgba(34, 197, 94, 0.25);
+      background: color-mix(in srgb, var(--success) 11%, transparent);
+      border: 1px solid color-mix(in srgb, var(--success) 28%, transparent);
     }
     .app-header {
       position: sticky;
@@ -121,17 +170,54 @@
       z-index: 30;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+      border-top: 2px solid color-mix(in srgb, var(--primary) 55%, transparent);
       background: color-mix(in srgb, var(--card) 92%, transparent);
     }
     .panel-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+    }
+    html.light .panel-card {
+      box-shadow: 0 1px 3px rgba(56, 42, 20, 0.07);
     }
     .spotlight-card {
       background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 11%, var(--card)), var(--card) 68%);
       border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border));
       border-radius: 16px;
+    }
+    .wiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .wiz-card:hover {
+      border-color: var(--border-accent, var(--primary));
+      background: color-mix(in srgb, var(--content) 75%, var(--card));
+    }
+    .wiz-card-active {
+      background: color-mix(in srgb, var(--primary) 11%, var(--card)) !important;
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+    .wiz-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12px;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .wiz-step-pill-active {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 12%, var(--card));
+      color: var(--foreground);
+      font-weight: 700;
     }
     .timeline-node {
       width: 28px;
@@ -147,13 +233,13 @@
       background: var(--content);
       color: var(--foreground);
     }
-    .node-orange { border-color: rgba(234,88,12,.55); background: rgba(234,88,12,.14); color: #ea580c; }
-    .node-yellow { border-color: rgba(202,138,4,.55); background: rgba(202,138,4,.14); color: #ca8a04; }
-    .node-green  { border-color: rgba(22,163,74,.55); background: rgba(22,163,74,.14); color: #16a34a; }
+    .node-orange { border-color: rgba(200,92,27,.55); background: rgba(200,92,27,.14); color: #b85214; }
+    .node-yellow { border-color: rgba(180,126,24,.55); background: rgba(180,126,24,.14); color: #946610; }
+    .node-green  { border-color: rgba(42,125,79,.55); background: rgba(42,125,79,.14); color: #236c43; }
     .node-grey   { border-color: var(--border); background: var(--content); color: var(--muted-foreground); }
-    html:not(.light) .node-orange { color: #fb923c; }
-    html:not(.light) .node-yellow { color: #facc15; }
-    html:not(.light) .node-green  { color: #4ade80; }
+    html:not(.light) .node-orange { color: #ea8c4a; }
+    html:not(.light) .node-yellow { color: #e5b84b; }
+    html:not(.light) .node-green  { color: #5cc987; }
     .trading-row { transition: background-color 0.12s ease; }
     .trading-row:hover { background: color-mix(in srgb, var(--content) 65%, transparent); }
     .trading-row-active {
@@ -178,13 +264,13 @@
     details > summary { list-style: none; }
     details > summary::-webkit-details-marker { display: none; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: var(--border-accent, var(--border)); border-radius: 4px; }
     /* Authentic WoW In-Game Tooltip */
     .wow-tip {
-      background: #0b101b;
-      color: #f8fafc;
-      border: 1px solid #64748b;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 10px 28px rgba(0,0,0,0.55);
+      background: #11100e;
+      color: #f5efe2;
+      border: 1px solid #786952;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07), 0 10px 28px rgba(0,0,0,0.58);
       border-radius: 8px;
       padding: 10px 12px;
       font-size: 12.5px;
@@ -217,7 +303,7 @@
         <div class="flex items-center gap-2.5">
           <div id="header-logo" class="w-8 h-8 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--content)] flex items-center justify-center shrink-0"></div>
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-bold tracking-tight">WoW Forever</h1>
+            <h1 class="font-display text-sm sm:text-base font-bold tracking-tight">WoW Forever</h1>
             <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">1–300</span>
           </div>
         </div>
@@ -256,7 +342,7 @@
             </div>
           </details>
 
-          <button id="btn-theme-toggle" title="Cambiar tema claro/oscuro" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">☀️ Claro</button>
+          <button id="btn-theme-toggle" title="Cambiar tema Obsidiana / Pergamino" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">📜 Pergamino</button>
           <button id="btn-sync-api" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition flex items-center gap-1.5 cursor-pointer">
             <span id="sync-spinner" class="hidden animate-spin">⟳</span>
             <span>Actualizar precios</span>
@@ -270,71 +356,86 @@
 
     <!-- TAB 1: OPTIMAL LEVELING COMPANION -->
     <section id="view-route" class="space-y-4">
-      <!-- Clean Profession Selector Strip -->
-      <div id="route-prof-bar" class="flex flex-wrap items-center gap-2"></div>
+      <!-- Guided 3-Step Intro Configurator -->
+      <div id="guide-wizard" class="max-w-4xl mx-auto py-2 sm:py-4 space-y-5"></div>
 
-      <!-- Essential Setup Bar -->
-      <div class="panel-card p-3.5 sm:p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-3">
-            <div class="flex items-center gap-1.5 text-xs">
-              <span class="text-[var(--muted-foreground)] font-medium">Habilidad:</span>
-              <input id="r-from" type="number" min="1" max="299" value="1" class="w-14 px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-center" />
-              <span class="text-[var(--muted-foreground)]">→</span>
-              <input id="r-to" type="number" min="2" max="300" value="300" class="w-14 px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-center" />
-            </div>
-            <div class="flex flex-wrap items-center gap-1 text-xs">
-              <button data-range="1,75" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">1–75</button>
-              <button data-range="75,150" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">75–150</button>
-              <button data-range="150,225" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">150–225</button>
-              <button data-range="225,300" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">225–300</button>
-              <button data-range="1,300" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold">1–300</button>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1">
-              <span class="text-[var(--muted-foreground)]">Objetivo:</span>
-              <select id="r-algo" class="bg-[var(--content)] text-[var(--foreground)] font-semibold focus:outline-none cursor-pointer">
-                <option value="cheap_level">Subir al menor coste (recomendado)</option>
-                <option value="min_crafts">Menos crafteos (más rápido)</option>
-                <option value="min_invest">Menor capital inicial (sin vender)</option>
-                <option value="safe_margin">Ganar oro seguro (solo AH 100% hist. &gt; 0)</option>
-                <option value="dp">Ganar oro máximo (óptimo neto)</option>
-                <option value="marginal">Sin coste de recetas (ya las tengo)</option>
-              </select>
-            </label>
-
-            <label id="r-supply-wrap" class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Elige si compras todo en Subasta o si aprovechas materiales obtenidos subiendo tu profesión de recolección pareja (mínima dependencia de AH).">
-              <span class="text-[var(--muted-foreground)]">Mats:</span>
-              <select id="r-supply-mode" class="bg-[var(--content)] text-[var(--foreground)] font-semibold focus:outline-none cursor-pointer">
-                <option value="ah">🏪 Subasta (AH)</option>
-                <option value="self_found">⛏️ Con Recolección (Autoabastecido)</option>
-              </select>
-            </label>
-
-            <label id="r-spec-wrap" class="hidden flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Filtra recetas exclusivas de una especialización concreta (Armorsmith/Weaponsmith, Goblin/Gnómica, Dragonscale/Elemental/Tribal).">
-              <span class="text-[var(--muted-foreground)]">Espec.:</span>
-              <select id="r-prof-spec" class="bg-[var(--content)] text-[var(--foreground)] font-semibold focus:outline-none cursor-pointer">
-                <option value="none">Sin espec. (general)</option>
-              </select>
-            </label>
-
-            <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Limita la ruta al rango máximo que puede entrenar tu personaje (Journeyman nv10, Expert nv20, Artisan nv35).">
-              <span class="text-[var(--muted-foreground)]">Nv. PJ:</span>
-              <input id="r-char-level" type="number" min="1" max="60" value="60" class="w-11 bg-[var(--content)] text-[var(--foreground)] font-mono tabular focus:outline-none text-center font-semibold" />
-              <span id="r-rank-cap-pill" class="text-[11px] text-[var(--muted-foreground)]">Tope 300</span>
-            </label>
-
-            <button id="btn-share-route" title="Copiar enlace directo con esta configuración" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-medium">🔗 Compartir</button>
+      <!-- Leveling Results View -->
+      <div id="guide-results" class="hidden space-y-4">
+        <!-- Clean Route Context Header -->
+        <div id="route-context-bar" class="panel-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+          <div id="route-context-summary" class="flex items-center gap-3 min-w-0 flex-1"></div>
+          <div class="flex flex-wrap items-center gap-2 text-xs shrink-0">
+            <button id="btn-open-wizard" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold transition">← Cambiar configuración</button>
+            <button id="btn-toggle-quick-controls" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold transition">⚙️ Ajustes rápidos</button>
+            <button id="btn-share-route" title="Copiar enlace directo con esta configuración" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-medium transition">🔗 Compartir</button>
           </div>
         </div>
 
-        <!-- Visual 1-300 Progress Bar -->
-        <div id="r-progress-bar" class="space-y-1"></div>
+        <!-- Collapsible Inline Quick Controls -->
+        <div id="route-quick-controls" class="hidden space-y-3">
+          <!-- Clean Profession Selector Strip -->
+          <div id="route-prof-bar" class="flex flex-wrap items-center gap-2"></div>
 
-        <!-- Advanced Options (Collapsed by default) -->
-        <details id="r-advanced-box" class="pt-2 border-t border-[var(--border)] text-xs">
+          <!-- Essential Setup Bar -->
+          <div class="panel-card p-3.5 sm:p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-1.5 text-xs">
+                  <span class="text-[var(--muted-foreground)] font-medium">Habilidad:</span>
+                  <input id="r-from" type="number" min="1" max="299" value="1" class="w-14 px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-center" />
+                  <span class="text-[var(--muted-foreground)]">→</span>
+                  <input id="r-to" type="number" min="2" max="300" value="300" class="w-14 px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-center" />
+                </div>
+                <div class="flex flex-wrap items-center gap-1 text-xs">
+                  <button data-range="1,75" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">1–75</button>
+                  <button data-range="75,150" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">75–150</button>
+                  <button data-range="150,225" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">150–225</button>
+                  <button data-range="225,300" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">225–300</button>
+                  <button data-range="1,300" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold">1–300</button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1">
+                  <span class="text-[var(--muted-foreground)]">Objetivo:</span>
+                  <select id="r-algo" class="bg-[var(--content)] text-[var(--foreground)] font-semibold focus:outline-none cursor-pointer">
+                    <option value="cheap_level">Subir al menor coste (recomendado)</option>
+                    <option value="min_crafts">Menos crafteos (más rápido)</option>
+                    <option value="min_invest">Menor capital inicial (sin vender)</option>
+                    <option value="safe_margin">Ganar oro seguro (solo AH 100% hist. &gt; 0)</option>
+                    <option value="dp">Ganar oro máximo (óptimo neto)</option>
+                    <option value="marginal">Sin coste de recetas (ya las tengo)</option>
+                  </select>
+                </label>
+
+                <label id="r-supply-wrap" class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Elige si compras todo en Subasta o si aprovechas materiales obtenidos subiendo tu profesión de recolección pareja (mínima dependencia de AH).">
+                  <span class="text-[var(--muted-foreground)]">Mats:</span>
+                  <select id="r-supply-mode" class="bg-[var(--content)] text-[var(--foreground)] font-semibold focus:outline-none cursor-pointer">
+                    <option value="ah">🏪 Subasta (AH)</option>
+                    <option value="self_found">⛏️ Con Recolección (Autoabastecido)</option>
+                  </select>
+                </label>
+
+                <label id="r-spec-wrap" class="hidden flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Filtra recetas exclusivas de una especialización concreta (Armorsmith/Weaponsmith, Goblin/Gnómica, Dragonscale/Elemental/Tribal).">
+                  <span class="text-[var(--muted-foreground)]">Espec.:</span>
+                  <select id="r-prof-spec" class="bg-[var(--content)] text-[var(--foreground)] font-semibold focus:outline-none cursor-pointer">
+                    <option value="none">Sin espec. (general)</option>
+                  </select>
+                </label>
+
+                <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Limita la ruta al rango máximo que puede entrenar tu personaje (Journeyman nv10, Expert nv20, Artisan nv35).">
+                  <span class="text-[var(--muted-foreground)]">Nv. PJ:</span>
+                  <input id="r-char-level" type="number" min="1" max="60" value="60" class="w-11 bg-[var(--content)] text-[var(--foreground)] font-mono tabular focus:outline-none text-center font-semibold" />
+                  <span id="r-rank-cap-pill" class="text-[11px] text-[var(--muted-foreground)]">Tope 300</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Visual 1-300 Progress Bar -->
+            <div id="r-progress-bar" class="space-y-1"></div>
+
+            <!-- Advanced Options (Collapsed by default) -->
+            <details id="r-advanced-box" class="pt-2 border-t border-[var(--border)] text-xs">
           <summary class="cursor-pointer font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] select-none flex items-center justify-between gap-2">
             <span>⚙️ Opciones avanzadas (talentos Legacy, estaciones, venta, liquidez y fuentes)</span>
             <span id="r-adv-badge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--primary)] font-medium"></span>
@@ -529,7 +630,8 @@
             </div>
           </div>
         </details>
-      </div>
+          </div>
+        </div>
 
       <!-- Dedicated Gathering Guide View (Herbalism / Skinning / Fishing) -->
       <div id="view-route-gather" class="hidden space-y-4"></div>
@@ -627,6 +729,7 @@
             </div>
           </aside>
         </div>
+      </div>
       </div>
     </section>
 
@@ -1009,11 +1112,17 @@
     }
     const persistedRoute = loadRouteConfig();
 
+    const hasSharedRouteHash = Boolean(typeof location !== "undefined" && location.hash && location.hash.startsWith("#route="));
+    const hasSavedRouteConfig = Boolean(persistedRoute && persistedRoute.prof);
+
     const state = {
       house: HOUSE_LABELS[persisted.house] ? persisted.house : "22",
       metric: persisted.metric ?? 1,
       tab: "route",
       route: {
+        wizardOpen: !hasSharedRouteHash,
+        wizardStep: 1,
+        quickControlsOpen: false,
         prof: PROF_BY_SLUG[persistedRoute.prof] ? persistedRoute.prof : "tailoring",
         from: persistedRoute.from ?? 1,
         to: persistedRoute.to ?? 300,
@@ -3660,8 +3769,558 @@
       });
     }
 
+    const PROF_WIZ_DESC = {
+      blacksmithing:  "Armaduras, armas y piedras · Minería opc.",
+      alchemy:        "Pociones, elixires y transm. · Herboristería opc.",
+      engineering:    "Explosivos, gafas y artilugios · Minería opc.",
+      leatherworking: "Armadura de cuero y malla · Desuello opc.",
+      tailoring:      "Tela, bolsas e hilo · Botín de telas opc.",
+      enchanting:     "Encantamientos y varas · Desencantar opc.",
+      cooking:        "Comida con buffs · Pesca opc.",
+      "first-aid":    "Vendas y antídotos · Botín de telas opc.",
+      mining:         "Fundición de lingotes + rutas de vetas 1–300",
+      herbalism:      "Guía de rutas de plantas por zona (1–300)",
+      skinning:       "Guía de zonas de bestias y cueros (1–300)",
+      fishing:        "Guía de caladeros, señuelos y peces (1–300)",
+    };
+
+    const WIZ_ALGO_CARDS = [
+      { id: "cheap_level", title: "Subir al menor coste", rec: true, desc: "Equilibra ahorro de oro y un número razonable de crafteos." },
+      { id: "min_invest",  title: "Menor capital inicial", rec: false, desc: "Minimiza el oro que necesitas por adelantado sin depender de ventas." },
+      { id: "safe_margin", title: "Ganar oro seguro",      rec: false, desc: "Prioriza recetas con beneficio positivo en el 100% del histórico." },
+      { id: "min_crafts",  title: "Menos crafteos (Rápido)", rec: false, desc: "Sube en el menor tiempo posible reduciendo crafteos repetidos." },
+    ];
+    const ALGO_SHORT_LABELS = {
+      cheap_level: "Menor coste",
+      min_crafts:  "Menos crafteos",
+      min_invest:  "Menor capital",
+      safe_margin: "Margen seguro 🔒",
+      dp:          "Máximo oro neto",
+      marginal:    "Recetas ya sabidas",
+    };
+
+    function renderRouteContextBar() {
+      const sumEl = $("route-context-summary");
+      const qcEl = $("route-quick-controls");
+      const toggleBtn = $("btn-toggle-quick-controls");
+      if (!sumEl) return;
+
+      const cfg = state.route;
+      const pMeta = PROF_BY_SLUG[cfg.prof] || PROFS[0];
+      const isPureGather = Boolean(GATHER_BY_SLUG[cfg.prof] && cfg.prof !== "mining");
+      const cap = maxSkillForCharLevel(cfg.prof, cfg.charLevel);
+      const sStart = Math.max(1, Math.min(299, Number(cfg.from) || 1));
+      const sEnd = Math.min(Math.max(sStart + 1, Number(cfg.to) || 300), cap);
+      const hInfo = HOUSE_LABELS[state.house];
+
+      const pills = [];
+      if (hInfo) pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">${esc(hInfo.label)}</span>`);
+      if (isPureGather) {
+        pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--primary)]/12 border border-[var(--primary)]/35 text-[var(--primary)] font-semibold">Guía de recolección</span>`);
+      } else {
+        pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--primary)]/12 border border-[var(--primary)]/35 text-[var(--primary)] font-semibold">${esc(ALGO_SHORT_LABELS[cfg.algo] || cfg.algo)}</span>`);
+        if (CRAFT_PAIR_MAP[cfg.prof]) {
+          pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">${cfg.supplyMode === "self_found" ? esc(CRAFT_PAIR_MAP[cfg.prof].short + " (Autoabastecido)") : "🏪 Subasta (AH)"}</span>`);
+        }
+        if (cfg.profSpec && cfg.profSpec !== "none") {
+          pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">${esc(SPEC_BADGE_MAP[cfg.profSpec]?.label || cfg.profSpec)}</span>`);
+        }
+        if (Number(cfg.dedicatedStudyDays || 0) > 0) {
+          pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">📚 Study ${cfg.dedicatedStudyDays}d</span>`);
+        }
+        if (cfg.workingOvertime > 0) {
+          pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">WO ${cfg.workingOvertime}/5</span>`);
+        }
+      }
+
+      sumEl.innerHTML = `
+        <img src="${iconSrc(pMeta.ic)}" width="36" height="36" class="wow-icon" alt="" />
+        <div class="min-w-0 space-y-1">
+          <div class="flex flex-wrap items-baseline gap-2">
+            <h2 class="font-display text-base sm:text-lg font-bold leading-tight">${esc(pMeta.es)}</h2>
+            <span class="text-xs font-mono tabular px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] font-semibold">${isPureGather ? "1 → 300" : `${sStart} → ${sEnd}`}</span>
+            ${(!isPureGather && cfg.charLevel < 60) ? `<span class="text-[11px] text-[var(--muted-foreground)]">PJ nv.${cfg.charLevel}</span>` : ""}
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">${pills.join("")}</div>
+        </div>
+      `;
+
+      if (qcEl) qcEl.classList.toggle("hidden", !cfg.quickControlsOpen);
+      if (toggleBtn) {
+        toggleBtn.className = `px-3 py-1.5 rounded-lg border cursor-pointer font-semibold transition ${
+          cfg.quickControlsOpen
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+            : "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]"
+        }`;
+      }
+    }
+
+    function renderRouteWizard() {
+      const slot = $("guide-wizard");
+      if (!slot) return;
+      const cfg = state.route;
+      const pMeta = PROF_BY_SLUG[cfg.prof] || PROFS[0];
+      const isPureGather = Boolean(GATHER_BY_SLUG[cfg.prof] && cfg.prof !== "mining");
+      if (isPureGather && cfg.wizardStep > 2) cfg.wizardStep = 2;
+      const step = Math.max(1, Math.min(isPureGather ? 2 : 3, cfg.wizardStep || 1));
+      cfg.wizardStep = step;
+
+      const cap = maxSkillForCharLevel(cfg.prof, cfg.charLevel);
+      const sStart = Math.max(1, Math.min(299, Number(cfg.from) || 1));
+      const sEnd = Math.min(Math.max(sStart + 1, Number(cfg.to) || 300), cap);
+      const donePct = ((sStart - 1) / 299) * 100;
+      const spanPct = Math.max(2, ((sEnd - sStart) / 299) * 100);
+      const rankInfo = [...PROF_RANKS].reverse().find(rk => cfg.charLevel >= rk.reqLvl) || PROF_RANKS[0];
+
+      const resumeBtnHtml = hasSavedRouteConfig ? `
+        <button id="wiz-quick-resume" class="px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer transition shrink-0">
+          Continuar ruta guardada (${esc(pMeta.es)} ${sStart}→${sEnd}) →
+        </button>
+      ` : "";
+
+      const stepPill = (n, title, disabled = false) => {
+        const active = step === n;
+        const done = step > n;
+        return `
+          <button data-wiz-step="${n}" ${disabled ? "disabled" : ""} class="wiz-step-pill ${active ? "wiz-step-pill-active" : ""} ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:border-[var(--primary)]"}">
+            <span class="w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-bold ${
+              active ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+              : (done ? "bg-[var(--success)]/20 text-[var(--success)] border border-[var(--success)]/45" : "bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]")
+            }">${done ? "✓" : n}</span>
+            <span>${esc(title)}</span>
+          </button>
+        `;
+      };
+
+      const renderProfCards = (list) => list.map(p => {
+        const active = cfg.prof === p.slug;
+        return `
+          <button data-wiz-prof="${p.slug}" class="wiz-card ${active ? "wiz-card-active" : ""} p-3 text-left flex items-center gap-3 cursor-pointer">
+            <img src="${iconSrc(p.ic)}" width="32" height="32" class="wow-icon" alt="" />
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <span>${esc(p.es)}</span>
+                ${active ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--primary)]/20 text-[var(--primary)]">Elegida</span>' : ""}
+              </div>
+              <div class="text-[11px] text-[var(--muted-foreground)] truncate">${esc(PROF_WIZ_DESC[p.slug] || p.name)}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      let bodyHtml = "";
+      if (step === 1) {
+        const primCraft = PROFS.filter(p => !p.secondary && !p.gathering);
+        const secProfs = PROFS.filter(p => p.secondary);
+        const gatherAll = [PROFS.find(p => p.slug === "mining"), ...GATHER_PROFS].filter(Boolean);
+        bodyHtml = `
+          <div class="panel-card p-4 sm:p-6 space-y-5">
+            <div class="space-y-1">
+              <h3 class="font-display text-base sm:text-lg font-bold">Paso 1 · ¿Qué profesión quieres subir?</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Elige la profesión para calcular su ruta paso a paso o consultar su guía de zonas 1–300.</p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Profesiones de crafteo</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">${renderProfCards(primCraft)}</div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
+              <div class="lg:col-span-5 space-y-2">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Secundarias</div>
+                <div class="grid grid-cols-1 gap-2.5">${renderProfCards(secProfs)}</div>
+              </div>
+              <div class="lg:col-span-7 space-y-2">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Recolección y Fundición</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${renderProfCards(gatherAll)}</div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+              <button id="wiz-direct-go" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">Saltar intro e ir directo a la ruta</button>
+              <button id="wiz-next-2" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer shadow-sm">
+                Siguiente: Tu nivel y reino →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (step === 2) {
+        const rangePresets = [
+          { f: 1, t: 300, title: "1–300 completo" },
+          { f: 1, t: 75, title: "1–75 Aprendiz" },
+          { f: 75, t: 150, title: "75–150 Oficial" },
+          { f: 150, t: 225, title: "150–225 Experto" },
+          { f: 225, t: 300, title: "225–300 Artesano" },
+        ];
+        const charNote = pMeta?.secondary
+          ? `Profesión secundaria: permite subir hasta <b>300</b> sin tope estricto de nivel.`
+          : (cap < Number(cfg.to || 300)
+            ? `<span class="text-[var(--warning)] font-semibold">Nivel ${cfg.charLevel} limita tu rango a <b>${esc(rankInfo.name)} (${cap})</b>.</span>`
+            : `Nivel ${cfg.charLevel} → puedes entrenar hasta <b>${esc(rankInfo.name)} (${cap})</b>.`);
+
+        bodyHtml = `
+          <div class="panel-card p-4 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="space-y-1">
+                <h3 class="font-display text-base sm:text-lg font-bold">Paso 2 · ¿Desde qué nivel empiezas y en qué reino juegas?</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Ajustamos el tramo exacto, el límite de rango de tu personaje y los precios en vivo de tu subasta.</p>
+              </div>
+              <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold shrink-0">
+                <img src="${iconSrc(pMeta.ic)}" width="20" height="20" class="wow-icon" alt="" />
+                <span>${esc(pMeta.es)}</span>
+              </div>
+            </div>
+
+            ${isPureGather ? `
+              <div class="p-3.5 rounded-xl bg-[var(--content)]/70 border border-[var(--border)] text-xs">
+                <b>${esc(pMeta.es)}</b> es una guía de recolección por zonas de <b>1 a 300</b>: no depende de crafteos ni capital inicial. Elige tu reino abajo para ver las rutas óptimas de tu facción y el valor de la cosecha.
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-8 p-4 rounded-xl bg-[var(--content)]/55 border border-[var(--border)] space-y-3">
+                  <div class="text-xs font-bold">Rango de habilidad que quieres cubrir</div>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <label class="flex items-center gap-2 text-xs">
+                      <span class="text-[var(--muted-foreground)]">Desde</span>
+                      <input id="wiz-from" type="number" min="1" max="299" value="${sStart}" class="w-20 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-sm font-bold text-center" />
+                    </label>
+                    <span class="text-[var(--muted-foreground)] font-bold">→</span>
+                    <label class="flex items-center gap-2 text-xs">
+                      <span class="text-[var(--muted-foreground)]">Hasta</span>
+                      <input id="wiz-to" type="number" min="2" max="300" value="${Number(cfg.to) || 300}" class="w-20 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-sm font-bold text-center" />
+                    </label>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${rangePresets.map(rp => {
+                      const on = Number(cfg.from) === rp.f && Number(cfg.to) === rp.t;
+                      return `<button data-wiz-range="${rp.f},${rp.t}" class="px-2.5 py-1 rounded-lg border text-xs cursor-pointer transition ${on ? "bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)] font-bold" : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]"}">${rp.title}</button>`;
+                    }).join("")}
+                  </div>
+                  <div class="space-y-1 pt-1">
+                    <div class="flex justify-between text-[11px] text-[var(--muted-foreground)]">
+                      <span>Tramo: <b class="text-[var(--foreground)]">${sStart} → ${sEnd}</b> (${sEnd - sStart} puntos)</span>
+                      <span class="font-mono tabular">75 · 150 · 225 · 300</span>
+                    </div>
+                    <div class="relative h-2 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                      <div class="absolute top-0 bottom-0 left-0 bg-[var(--success)]/30" style="width:${donePct.toFixed(1)}%"></div>
+                      <div class="absolute top-0 bottom-0 bg-[var(--primary)] rounded-full" style="left:${donePct.toFixed(1)}%;width:${spanPct.toFixed(1)}%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="md:col-span-4 p-4 rounded-xl bg-[var(--content)]/55 border border-[var(--border)] space-y-2.5 flex flex-col justify-between">
+                  <div class="space-y-2">
+                    <div class="text-xs font-bold">Nivel de tu personaje</div>
+                    <label class="flex items-center gap-2">
+                      <input id="wiz-char-level" type="number" min="1" max="60" value="${cfg.charLevel}" class="w-20 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-sm font-bold text-center" />
+                      <span class="text-xs text-[var(--muted-foreground)]">(1–60)</span>
+                    </label>
+                    <p class="text-[11px] text-[var(--muted-foreground)] leading-snug">${charNote}</p>
+                  </div>
+                  <div class="text-[11px] text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+                    Requisitos clásicos: nv.10 Oficial (150), nv.20 Experto (225), nv.35 Artesano (300).
+                  </div>
+                </div>
+              </div>
+            `}
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold">Reino y subasta en WoW Forever</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${Object.entries(HOUSE_LABELS).map(([hk, info]) => {
+                  const active = state.house === hk;
+                  const icon = info.faction === "Horde" ? "⚔️" : "🛡️";
+                  const sub = info.faction === "Horde" ? "Horda · Casa de subastas #114" : "Alianza · Casa de subastas #110";
+                  return `
+                    <button data-wiz-house="${hk}" class="wiz-card ${active ? "wiz-card-active" : ""} p-3 text-left flex items-center justify-between gap-2 cursor-pointer">
+                      <div>
+                        <div class="text-xs font-bold">${icon} ${esc(info.label)}</div>
+                        <div class="text-[11px] text-[var(--muted-foreground)]">${esc(sub)}</div>
+                      </div>
+                      ${active ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-[var(--primary)]/20 text-[var(--primary)] font-bold">Activo</span>' : ""}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+              <button id="wiz-back-1" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">
+                ← Cambiar profesión
+              </button>
+              ${isPureGather ? `
+                <button id="wiz-generate-btn" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer shadow-sm">
+                  Ver guía de recolección →
+                </button>
+              ` : `
+                <button id="wiz-next-3" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer shadow-sm">
+                  Siguiente: Estrategia y materiales →
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      } else {
+        const pairInfo = CRAFT_PAIR_MAP[cfg.prof];
+        const specs = PROF_SPECS[cfg.prof] || [];
+        const supplyDescSf = cfg.prof === "mining"
+          ? "Picas tus propias menas y fundes barras mientras avanzas por zonas (sin comprar menas en AH)."
+          : "Aprovechas materiales recogidos en paralelo y reduces al mínimo el oro gastado en Subasta.";
+        const hLabel = HOUSE_LABELS[state.house]?.label || state.house;
+        const supplySummary = pairInfo
+          ? (cfg.supplyMode === "self_found" ? pairInfo.short + " (Autoabastecido)" : "Subasta (AH)")
+          : "Subasta (AH)";
+
+        bodyHtml = `
+          <div class="panel-card p-4 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="space-y-1">
+                <h3 class="font-display text-base sm:text-lg font-bold">Paso 3 · ¿Cómo prefieres subir ${esc(pMeta.es)}?</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Elige de dónde salen los materiales y qué debe priorizar el optimizador.</p>
+              </div>
+              <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold shrink-0">
+                <img src="${iconSrc(pMeta.ic)}" width="20" height="20" class="wow-icon" alt="" />
+                <span>${esc(pMeta.es)} · ${sStart}→${sEnd}</span>
+              </div>
+            </div>
+
+            ${pairInfo ? `
+              <div class="space-y-2">
+                <div class="text-xs font-bold">A · Origen de materiales</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button data-wiz-supply="ah" class="wiz-card ${cfg.supplyMode !== "self_found" ? "wiz-card-active" : ""} p-3.5 text-left space-y-1 cursor-pointer">
+                    <div class="text-xs font-bold">🏪 Comprar en Subasta (AH)</div>
+                    <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">Compras los materiales al mejor precio actual (o vendedor NPC si es más barato).</div>
+                  </button>
+                  <button data-wiz-supply="self_found" class="wiz-card ${cfg.supplyMode === "self_found" ? "wiz-card-active" : ""} p-3.5 text-left space-y-1 cursor-pointer">
+                    <div class="text-xs font-bold">${esc(pairInfo.label)}</div>
+                    <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${supplyDescSf}</div>
+                  </button>
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold">B · Objetivo de la ruta</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${WIZ_ALGO_CARDS.map(ac => {
+                  const active = cfg.algo === ac.id;
+                  return `
+                    <button data-wiz-algo="${ac.id}" class="wiz-card ${active ? "wiz-card-active" : ""} p-3.5 text-left space-y-1 cursor-pointer">
+                      <div class="text-xs font-bold flex items-center justify-between gap-2">
+                        <span>${esc(ac.title)}</span>
+                        ${ac.rec ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--primary)]/18 text-[var(--primary)] font-semibold">Recomendado</span>' : ""}
+                      </div>
+                      <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${esc(ac.desc)}</div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+
+              <details class="pt-1 text-xs" ${(cfg.algo === "dp" || cfg.algo === "marginal") ? "open" : ""}>
+                <summary class="cursor-pointer text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] select-none">Ver otros objetivos avanzados ▾</summary>
+                <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button data-wiz-algo="dp" class="wiz-card ${cfg.algo === "dp" ? "wiz-card-active" : ""} p-2.5 text-left space-y-0.5 cursor-pointer">
+                    <div class="font-bold">Ganar oro máximo (óptimo neto)</div>
+                    <div class="text-[11px] text-[var(--muted-foreground)]">Prioriza el mayor retorno vendiendo en AH sin penalizar tiempo.</div>
+                  </button>
+                  <button data-wiz-algo="marginal" class="wiz-card ${cfg.algo === "marginal" ? "wiz-card-active" : ""} p-2.5 text-left space-y-0.5 cursor-pointer">
+                    <div class="font-bold">Sin coste de recetas (ya las tengo)</div>
+                    <div class="text-[11px] text-[var(--muted-foreground)]">Ignora el precio de compra de patrones porque ya conoces las recetas.</div>
+                  </button>
+                </div>
+              </details>
+            </div>
+
+            <div class="space-y-3 pt-1">
+              <div class="text-xs font-bold">C · Opciones de WoW Forever</div>
+
+              ${specs.length ? `
+                <div class="p-3 rounded-xl bg-[var(--content)]/55 border border-[var(--border)] space-y-2">
+                  <div class="text-xs font-semibold">Especialización de ${esc(pMeta.es)}</div>
+                  <div class="flex flex-wrap gap-1.5 text-xs">
+                    <button data-wiz-spec="none" class="px-2.5 py-1 rounded-lg border cursor-pointer ${cfg.profSpec === "none" ? "bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)] font-bold" : "bg-[var(--card)] border-[var(--border)]"}">Sin especialización</button>
+                    ${specs.map(sp => `
+                      <button data-wiz-spec="${sp.id}" class="px-2.5 py-1 rounded-lg border cursor-pointer ${cfg.profSpec === sp.id ? "bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)] font-bold" : "bg-[var(--card)] border-[var(--border)]"}">${esc(sp.label)}</button>
+                    `).join("")}
+                    <button data-wiz-spec="all" class="px-2.5 py-1 rounded-lg border cursor-pointer ${cfg.profSpec === "all" ? "bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)] font-bold" : "bg-[var(--card)] border-[var(--border)]"}">Todas</button>
+                  </div>
+                </div>
+              ` : ""}
+
+              ${cfg.prof === "enchanting" ? `
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--content)]/55 border border-[var(--border)] cursor-pointer text-xs">
+                  <input id="wiz-de-level" type="checkbox" ${cfg.useDisenchant1to50 ? "checked" : ""} class="accent-[var(--primary)]" />
+                  <span><b>Subir 1–50 desencantando equipo verde barato</b> y reutilizar el Strange Dust resultante a partir de skill 50.</span>
+                </label>
+              ` : ""}
+
+              <div class="p-3 rounded-xl bg-[var(--content)]/55 border border-[var(--border)] space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-semibold">📚 Dedicated Study (+1 skill/día)</span>
+                  <span class="text-[11px] text-[var(--muted-foreground)]">Salta gratis los puntos de subida más caros</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                  ${[
+                    [0, "No usar"],
+                    [3, "3 días"],
+                    [7, "7 días"],
+                    [14, "14 días"],
+                    [30, "30 días"],
+                  ].map(([d, lbl]) => {
+                    const active = Number(cfg.dedicatedStudyDays || 0) === d;
+                    return `<button data-wiz-study="${d}" class="px-2.5 py-1 rounded-lg border cursor-pointer ${active ? "bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)] font-bold" : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]"}">${lbl}</button>`;
+                  }).join("")}
+                </div>
+              </div>
+
+              <p class="text-[11px] text-[var(--muted-foreground)]">
+                Talentos Legacy (Working Overtime, Bartering), estaciones de trabajo, liquidez y fuentes seguirán disponibles en <b>⚙️ Ajustes rápidos</b> dentro de tu hoja de ruta.
+              </p>
+            </div>
+
+            <div class="spotlight-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-0.5 text-xs min-w-0">
+                <div class="font-bold text-[var(--foreground)]">${esc(pMeta.es)} · Skill ${sStart} → ${sEnd}</div>
+                <div class="text-[var(--muted-foreground)] truncate">${esc(supplySummary)} · ${esc(ALGO_SHORT_LABELS[cfg.algo] || cfg.algo)} · ${esc(hLabel)}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="wiz-back-2" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">
+                  ← Volver
+                </button>
+                <button id="wiz-generate-btn" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer shadow-sm">
+                  Ver mi hoja de ruta →
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      slot.innerHTML = `
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--primary)]">Guía de Subida · WoW Forever 1–300</div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold tracking-tight">Configura tu hoja de ruta</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">En 3 pasos calculamos la ruta óptima, lista de la compra y ahorro real con precios en vivo.</p>
+          </div>
+          ${resumeBtnHtml}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          ${stepPill(1, "1. Profesión", false)}
+          <span class="text-[var(--muted-foreground)] text-xs">›</span>
+          ${stepPill(2, "2. Tu nivel y reino", false)}
+          <span class="text-[var(--muted-foreground)] text-xs">›</span>
+          ${stepPill(3, isPureGather ? "3. Guía directa" : "3. Estrategia y opciones", isPureGather)}
+        </div>
+
+        ${bodyHtml}
+      `;
+
+      const closeWizardAndShow = () => {
+        cfg.wizardOpen = false;
+        saveRouteConfig();
+        renderRoute();
+        if (typeof window !== "undefined" && window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      slot.querySelectorAll("button[data-wiz-step]").forEach(b => {
+        b.onclick = () => {
+          const target = Number(b.dataset.wizStep) || 1;
+          if (isPureGather && target > 2) return;
+          cfg.wizardStep = target;
+          renderRouteWizard();
+        };
+      });
+      if ($("wiz-quick-resume")) $("wiz-quick-resume").onclick = closeWizardAndShow;
+      if ($("wiz-direct-go")) $("wiz-direct-go").onclick = closeWizardAndShow;
+      if ($("wiz-next-2")) $("wiz-next-2").onclick = () => { cfg.wizardStep = 2; renderRouteWizard(); };
+      if ($("wiz-back-1")) $("wiz-back-1").onclick = () => { cfg.wizardStep = 1; renderRouteWizard(); };
+      if ($("wiz-next-3")) $("wiz-next-3").onclick = () => { cfg.wizardStep = 3; renderRouteWizard(); };
+      if ($("wiz-back-2")) $("wiz-back-2").onclick = () => { cfg.wizardStep = 2; renderRouteWizard(); };
+      if ($("wiz-generate-btn")) $("wiz-generate-btn").onclick = closeWizardAndShow;
+
+      slot.querySelectorAll("button[data-wiz-prof]").forEach(b => {
+        b.onclick = () => {
+          cfg.prof = b.dataset.wizProf;
+          if (!PROF_SPECS[cfg.prof]) cfg.profSpec = "none";
+          state.expandedSteps.clear();
+          saveRouteConfig();
+          renderRouteWizard();
+        };
+      });
+      if ($("wiz-from")) $("wiz-from").onchange = e => {
+        cfg.from = Math.max(1, Math.min(299, Number(e.target.value) || 1));
+        saveRouteConfig(); renderRouteWizard();
+      };
+      if ($("wiz-to")) $("wiz-to").onchange = e => {
+        cfg.to = Math.max(2, Math.min(300, Number(e.target.value) || 300));
+        saveRouteConfig(); renderRouteWizard();
+      };
+      if ($("wiz-char-level")) $("wiz-char-level").onchange = e => {
+        cfg.charLevel = Math.max(1, Math.min(60, Number(e.target.value) || 60));
+        saveRouteConfig(); renderRouteWizard();
+      };
+      slot.querySelectorAll("button[data-wiz-range]").forEach(b => {
+        b.onclick = () => {
+          const [f, t] = b.dataset.wizRange.split(",").map(Number);
+          cfg.from = f; cfg.to = t;
+          saveRouteConfig(); renderRouteWizard();
+        };
+      });
+      slot.querySelectorAll("button[data-wiz-house]").forEach(b => {
+        b.onclick = () => {
+          state.house = b.dataset.wizHouse;
+          savePersisted();
+          renderHeader();
+          renderRouteWizard();
+        };
+      });
+      slot.querySelectorAll("button[data-wiz-supply]").forEach(b => {
+        b.onclick = () => {
+          cfg.supplyMode = b.dataset.wizSupply === "self_found" ? "self_found" : "ah";
+          saveRouteConfig(); renderRouteWizard();
+        };
+      });
+      slot.querySelectorAll("button[data-wiz-algo]").forEach(b => {
+        b.onclick = () => {
+          cfg.algo = b.dataset.wizAlgo;
+          saveRouteConfig(); renderRouteWizard();
+        };
+      });
+      slot.querySelectorAll("button[data-wiz-spec]").forEach(b => {
+        b.onclick = () => {
+          cfg.profSpec = b.dataset.wizSpec || "none";
+          saveRouteConfig(); renderRouteWizard();
+        };
+      });
+      slot.querySelectorAll("button[data-wiz-study]").forEach(b => {
+        b.onclick = () => {
+          cfg.dedicatedStudyDays = Math.max(0, Number(b.dataset.wizStudy) || 0);
+          saveRouteConfig(); renderRouteWizard();
+        };
+      });
+      if ($("wiz-de-level")) $("wiz-de-level").onchange = e => {
+        cfg.useDisenchant1to50 = Boolean(e.target.checked);
+        saveRouteConfig(); renderRouteWizard();
+      };
+    }
+
     function renderRoute() {
       syncRouteControls();
+      const wizEl = $("guide-wizard");
+      const resEl = $("guide-results");
+      if (wizEl && resEl) {
+        wizEl.classList.toggle("hidden", !state.route.wizardOpen);
+        resEl.classList.toggle("hidden", state.route.wizardOpen);
+        if (state.route.wizardOpen) {
+          renderRouteWizard();
+          return;
+        }
+      }
+
+      renderRouteContextBar();
       renderRouteProfBar();
       renderStationFilters();
       renderAcqFilters();
@@ -4172,13 +4831,13 @@
       const firstPt = pts[0];
       const areaPath = `${linePath} L${lastPt[0].toFixed(1)},${(H - 1).toFixed(1)} L${firstPt[0].toFixed(1)},${(H - 1).toFixed(1)} Z`;
 
-      let color = "#64748b";
-      if (tone === "spike") color = "#f59e0b";
-      else if (tone === "down") color = "#ef4444";
-      else if (tone === "up") color = "#22c55e";
+      let color = "var(--muted-foreground, #a59a88)";
+      if (tone === "spike") color = "var(--warning, #e09f3e)";
+      else if (tone === "down") color = "var(--error, #d96259)";
+      else if (tone === "up") color = "var(--success, #4eb87d)";
       else {
         const delta = vals[vals.length - 1] - vals[0];
-        color = delta > vals[0] * 0.05 ? "#22c55e" : (delta < -vals[0] * 0.05 ? "#ef4444" : "#3b82f6");
+        color = delta > vals[0] * 0.05 ? "var(--success, #4eb87d)" : (delta < -vals[0] * 0.05 ? "var(--error, #d96259)" : "var(--secondary, #5f9cd4)");
       }
 
       return `
@@ -5244,7 +5903,7 @@
       const yTopBand = yOf(clampY(q75));
       const yBotBand = yOf(clampY(q25));
       const bandRect = (yBotBand > yTopBand)
-        ? `<rect x="${PL}" y="${yTopBand.toFixed(1)}" width="${PW}" height="${(yBotBand - yTopBand).toFixed(1)}" fill="#22c55e" fill-opacity="0.11" />`
+        ? `<rect x="${PL}" y="${yTopBand.toFixed(1)}" width="${PW}" height="${(yBotBand - yTopBand).toFixed(1)}" fill="var(--success, #4eb87d)" fill-opacity="0.11" />`
         : "";
 
       const yTicks = [yMin, (yMin + yMax) / 2, yMax];
@@ -5257,8 +5916,8 @@
       let histLineSvg = "";
       if (histVal > 0 && histVal >= yMin * 0.9 && histVal <= yMax * 1.05) {
         const hy = yOf(histVal).toFixed(1);
-        histLineSvg = `<line x1="${PL}" y1="${hy}" x2="${W - PR}" y2="${hy}" stroke="#22c55e" stroke-opacity="0.7" stroke-dasharray="4 3" />` +
-          `<text x="${W - PR - 2}" y="${Number(hy) - 3}" text-anchor="end" fill="#22c55e" font-size="9" font-weight="600">Hist. ${esc(fmtMoneyPlain(histVal))}</text>`;
+        histLineSvg = `<line x1="${PL}" y1="${hy}" x2="${W - PR}" y2="${hy}" stroke="var(--success, #4eb87d)" stroke-opacity="0.7" stroke-dasharray="4 3" />` +
+          `<text x="${W - PR - 2}" y="${Number(hy) - 3}" text-anchor="end" fill="var(--success, #4eb87d)" font-size="9" font-weight="600">Hist. ${esc(fmtMoneyPlain(histVal))}</text>`;
       }
 
       const xIdxs = [0, Math.floor((valid.length - 1) / 2), valid.length - 1];
@@ -5270,31 +5929,31 @@
       const latest = valid[valid.length - 1];
       const formatReadout = (pt) =>
         `<span><b>${esc(fmtHistTs(pt.ts, range))}</b></span> · ` +
-        `<span style="color:#60a5fa">Mín: <b>${pt.min != null ? esc(fmtMoneyPlain(pt.min)) : '—'}</b></span> · ` +
+        `<span style="color:var(--link, #7cb3e6)">Mín: <b>${pt.min != null ? esc(fmtMoneyPlain(pt.min)) : '—'}</b></span> · ` +
         `<span>P10: <b>${pt.p10 != null ? esc(fmtMoneyPlain(pt.p10)) : '—'}</b></span> · ` +
-        `<span style="color:#f59e0b">Med: <b>${pt.med != null ? esc(fmtMoneyPlain(pt.med)) : '—'}</b></span> · ` +
+        `<span style="color:var(--primary, #d4a24c)">Med: <b>${pt.med != null ? esc(fmtMoneyPlain(pt.med)) : '—'}</b></span> · ` +
         `<span>Stock: <b>${(pt.qty || 0).toLocaleString()}</b></span>`;
 
       chartWrap.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mb-1">
           <div data-hist-readout class="text-[var(--foreground)]">${formatReadout(latest)}</div>
           <div class="flex items-center gap-3 text-[var(--muted-foreground)] shrink-0 flex-wrap">
-            <span class="flex items-center gap-1"><span class="inline-block w-3 h-2 rounded-sm bg-[#22c55e]/25 border border-[#22c55e]/50"></span>Banda normal (P25–P75)</span>
-            <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-[#3b82f6]"></span>Mínimo</span>
-            <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 border-t border-dashed border-[#f59e0b]"></span>Mediana</span>
-            ${histVal > 0 ? '<span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 border-t border-dashed border-[#22c55e]"></span>Histórico</span>' : ''}
+            <span class="flex items-center gap-1"><span class="inline-block w-3 h-2 rounded-sm bg-[var(--success)]/25 border border-[var(--success)]/50"></span>Banda normal (P25–P75)</span>
+            <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-[var(--secondary)]"></span>Mínimo</span>
+            <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 border-t border-dashed border-[var(--primary)]"></span>Mediana</span>
+            ${histVal > 0 ? '<span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 border-t border-dashed border-[var(--success)]"></span>Histórico</span>' : ''}
           </div>
         </div>
         <svg viewBox="0 0 ${W} ${H}" class="w-full h-36 select-none overflow-visible text-[var(--foreground)] cursor-crosshair">
           ${gridSvg}
           ${bandRect}
-          ${areaPath ? `<path d="${areaPath}" fill="#3b82f6" fill-opacity="0.10" />` : ''}
+          ${areaPath ? `<path d="${areaPath}" fill="var(--secondary, #5f9cd4)" fill-opacity="0.11" />` : ''}
           ${histLineSvg}
-          ${medPath ? `<path d="${medPath}" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3 3" stroke-opacity="0.85" />` : ''}
-          ${minPath ? `<path d="${minPath}" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round" />` : ''}
+          ${medPath ? `<path d="${medPath}" fill="none" stroke="var(--primary, #d4a24c)" stroke-width="1.4" stroke-dasharray="3 3" stroke-opacity="0.85" />` : ''}
+          ${minPath ? `<path d="${minPath}" fill="none" stroke="var(--secondary, #5f9cd4)" stroke-width="2" stroke-linejoin="round" />` : ''}
           ${xLabelsSvg}
           <line data-hover-line x1="0" y1="${PT}" x2="0" y2="${PT + PH}" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="2 2" class="hidden" />
-          <circle data-hover-dot cx="0" cy="0" r="3.5" fill="#3b82f6" stroke="#ffffff" stroke-width="1.2" class="hidden" />
+          <circle data-hover-dot cx="0" cy="0" r="3.5" fill="var(--secondary, #5f9cd4)" stroke="#faf6ed" stroke-width="1.2" class="hidden" />
           <rect data-hover-pad x="${PL}" y="${PT}" width="${PW}" height="${PH}" fill="transparent" />
         </svg>
       `;
@@ -6035,6 +6694,16 @@
         state.route.from = f; state.route.to = t;
       });
     });
+    $("btn-open-wizard").onclick = () => {
+      state.route.wizardOpen = true;
+      state.route.wizardStep = 1;
+      renderRoute();
+      if (typeof window !== "undefined" && window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    $("btn-toggle-quick-controls").onclick = () => {
+      state.route.quickControlsOpen = !state.route.quickControlsOpen;
+      renderRouteContextBar();
+    };
     $("btn-share-route").onclick = () => {
       const hash = "#route=" + encodeURIComponent(JSON.stringify(serializeRouteConfig()));
       try { history.replaceState(null, "", hash); } catch {}
@@ -6216,7 +6885,7 @@
       if (saved === "light") document.documentElement.classList.add("light");
       const btn = document.getElementById("btn-theme-toggle");
       if (btn) {
-        const upd = () => { btn.textContent = document.documentElement.classList.contains("light") ? "🌙 Oscuro" : "☀️ Claro"; };
+        const upd = () => { btn.textContent = document.documentElement.classList.contains("light") ? "🕯️ Obsidiana" : "📜 Pergamino"; };
         upd();
         btn.onclick = () => {
           document.documentElement.classList.toggle("light");
