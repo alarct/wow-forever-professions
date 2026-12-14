@@ -644,6 +644,11 @@
       } catch { return {}; }
     }
     const persisted = loadPersisted();
+    if (persisted.liveMarket && typeof persisted.liveMarket === "object") {
+      for (const hk of Object.keys(persisted.liveMarket)) {
+        if (!HOUSE_LABELS[hk]) delete persisted.liveMarket[hk];
+      }
+    }
 
     const state = {
       house: HOUSE_LABELS[persisted.house] ? persisted.house : "22",
@@ -1410,16 +1415,41 @@
     // =========================================================================
     const $ = id => document.getElementById(id);
 
+    function fmtSyncDateTime(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "—";
+      return d.toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function pickNewerIso(curIso, candIso) {
+      if (!candIso) return curIso;
+      const candMs = Date.parse(candIso);
+      if (Number.isNaN(candMs)) return curIso;
+      if (!curIso) return candIso;
+      const curMs = Date.parse(curIso);
+      return (Number.isNaN(curMs) || candMs > curMs) ? candIso : curIso;
+    }
+
     function renderHeader() {
       $("header-logo").innerHTML = `<img src="${iconSrc(136249)}" class="w-full h-full object-cover" alt="WoW Forever" />`;
       $("sel-house").value = state.house;
       $("sel-metric").value = String(state.metric);
 
-      const hInfo = state.liveMarket[state.house]?.houses?.[state.house] || DATA.houses[state.house];
-      if (hInfo && hInfo.as_of) {
-        const d = new Date(hInfo.as_of);
-        const isLive = !!state.liveMarket[state.house];
-        $("snapshot-info").innerHTML = `${isLive ? '<span class="text-[var(--success)] font-semibold">● En vivo</span>' : '● Snapshot base'}: ${d.toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" })}`;
+      const liveHouse = state.liveMarket[state.house]?.houses?.[state.house] || null;
+      const baseHouse = DATA.houses[state.house] || null;
+      if (liveHouse) {
+        const ahStr = fmtSyncDateTime(liveHouse.as_of);
+        const syncStr = liveHouse.synced_at ? fmtSyncDateTime(liveHouse.synced_at) : null;
+        $("snapshot-info").innerHTML = `<span class="text-[var(--success)] font-semibold">● En vivo</span> · AH: <b>${esc(ahStr)}</b>${syncStr ? ` <span class="opacity-80">(Act. ${esc(syncStr)})</span>` : ""}`;
+        $("snapshot-info").title = `Último escaneo de subasta en Forever AH: ${ahStr}${syncStr ? ` · Sincronizado: ${syncStr}` : ""}`;
+      } else if (baseHouse?.as_of) {
+        const baseStr = fmtSyncDateTime(baseHouse.as_of);
+        $("snapshot-info").innerHTML = `● Snapshot base: ${esc(baseStr)}`;
+        $("snapshot-info").title = "Snapshot base incluido. Pulsa Actualizar precios (API) para sincronizar en vivo.";
+      } else {
+        $("snapshot-info").textContent = "Snapshot: —";
+        $("snapshot-info").title = "";
       }
 
       const manualCount = Object.keys(state.manualPrices[state.house] || {}).length;
@@ -3003,6 +3033,40 @@
     // =========================================================================
     // LIVE API SYNC (Forever AH)
     // =========================================================================
+    async function fetchAhJsonWithRetry(url, tries = 4, timeoutMs = 18000) {
+      let lastErr = null;
+      for (let attempt = 0; attempt < tries; attempt++) {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+        try {
+          const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+          if (timer) clearTimeout(timer);
+          if (res.ok) return await res.json();
+          const err = new Error(`HTTP ${res.status}`);
+          if ((res.status === 429 || res.status >= 500) && attempt < tries - 1) {
+            lastErr = err;
+            const retrySec = Number(res.headers?.get("retry-after"));
+            const waitMs = (Number.isFinite(retrySec) && retrySec > 0)
+              ? Math.min(10000, retrySec * 1000)
+              : (800 * Math.pow(2, attempt) + Math.floor(Math.random() * 250));
+            await new Promise(r => setTimeout(r, waitMs));
+            continue;
+          }
+          throw err;
+        } catch (err) {
+          if (timer) clearTimeout(timer);
+          lastErr = err;
+          if (attempt < tries - 1) {
+            const waitMs = 700 * Math.pow(2, attempt) + Math.floor(Math.random() * 250);
+            await new Promise(r => setTimeout(r, waitMs));
+            continue;
+          }
+          throw lastErr;
+        }
+      }
+      throw lastErr || new Error("Error de conexión con Forever AH");
+    }
+
     async function syncLivePrices() {
       const hk = state.house;
       const banner = $("api-banner");
@@ -3017,71 +3081,104 @@
       try {
         const allIds = (DATA.syncItemIds && DATA.syncItemIds.length) ? DATA.syncItemIds : Object.keys(DATA.items).map(Number);
         const batchSize = 100;
+        const prevLiveMarket = state.liveMarket[hk]?.market || {};
+        const prevLiveSold = state.liveMarket[hk]?.soldByItem || {};
         const newMarket = {};
         const newSold = {};
-        let asOf = new Date().toISOString();
+        let latestAsOf = null;
+        let okBatches = 0;
+        let failedBatches = 0;
+        let lastErr = null;
 
         const batches = [];
-        for (let i = 0; i < allIds.length; i += batchSize) batches.push(allIds.slice(i, i + batchSize).join(","));
+        for (let i = 0; i < allIds.length; i += batchSize) batches.push(allIds.slice(i, i + batchSize));
 
         let doneBatches = 0;
-        for (let i = 0; i < batches.length; i += 3) {
-          const wave = batches.slice(i, i + 3);
-          banner.textContent = `Actualizando mercado #${hk}... (${Math.min((i + wave.length) * batchSize, allIds.length)} / ${allIds.length} ítems)`;
-          const responses = await Promise.all(wave.map(async batch => {
-            const res = await fetch(`https://forever-ah.com/v1/houses/${hk}/market?ids=${batch}&limit=200`);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            return res.json();
-          }));
-          for (const json of responses) {
-            if (json.as_of) asOf = json.as_of;
-            for (const row of (json.rows || [])) {
-              const cur = row.current || row;
-              newMarket[String(row.item.item_id)] = [
-                cur.min_unit ?? null,
-                cur.p10_unit ?? null,
-                cur.median_unit ?? null,
-                cur.quantity ?? 0,
-                cur.listings ?? 0,
-                row.stats?.historical_value ?? null,
-                row.stats?.market_value ?? null,
-                row.stats?.trend_pct != null ? Math.round(row.stats.trend_pct * 10) / 10 : null,
-                row.min_change_pct != null ? Math.round(row.min_change_pct * 10) / 10 : null,
-                row.median_change_pct != null ? Math.round(row.median_change_pct * 10) / 10 : null,
-                row.stats?.days_seen ?? null,
-              ];
-              if (row.stats?.sold_per_day != null) {
-                newSold[String(row.item.item_id)] = Math.round(row.stats.sold_per_day * 100) / 100;
+        for (let i = 0; i < batches.length; i += 2) {
+          const wave = batches.slice(i, i + 2);
+          banner.textContent = `Actualizando mercado #${hk}... (${Math.min((i + wave.length) * batchSize, allIds.length)} / ${allIds.length} ítems${failedBatches ? ` · ${failedBatches} reintento(s) fallido(s)` : ""})`;
+          await Promise.all(wave.map(async batchIds => {
+            try {
+              const json = await fetchAhJsonWithRetry(`https://forever-ah.com/v1/houses/${hk}/market?ids=${batchIds.join(",")}&limit=200`, 4, 18000);
+              okBatches++;
+              latestAsOf = pickNewerIso(latestAsOf, json.as_of);
+              latestAsOf = pickNewerIso(latestAsOf, json.house?.last_snapshot);
+              for (const row of (json.rows || [])) {
+                const cur = row.current || row;
+                newMarket[String(row.item.item_id)] = [
+                  cur.min_unit ?? null,
+                  cur.p10_unit ?? null,
+                  cur.median_unit ?? null,
+                  cur.quantity ?? 0,
+                  cur.listings ?? 0,
+                  row.stats?.historical_value ?? null,
+                  row.stats?.market_value ?? null,
+                  row.stats?.trend_pct != null ? Math.round(row.stats.trend_pct * 10) / 10 : null,
+                  row.min_change_pct != null ? Math.round(row.min_change_pct * 10) / 10 : null,
+                  row.median_change_pct != null ? Math.round(row.median_change_pct * 10) / 10 : null,
+                  row.stats?.days_seen ?? null,
+                ];
+                if (row.stats?.sold_per_day != null) {
+                  newSold[String(row.item.item_id)] = Math.round(row.stats.sold_per_day * 100) / 100;
+                }
+              }
+            } catch (err) {
+              failedBatches++;
+              lastErr = err;
+              for (const id of batchIds) {
+                const sid = String(id);
+                if (prevLiveMarket[sid]) newMarket[sid] = prevLiveMarket[sid];
+                if (prevLiveSold[sid] !== undefined) newSold[sid] = prevLiveSold[sid];
               }
             }
-          }
+          }));
           doneBatches += wave.length;
-          if (doneBatches < batches.length) await new Promise(r => setTimeout(r, 150));
+          if (doneBatches < batches.length) await new Promise(r => setTimeout(r, 120));
         }
 
+        if (okBatches === 0) {
+          throw lastErr || new Error("No se pudo conectar con Forever AH");
+        }
+
+        let failedCraft = 0;
         for (const p of PROFS) {
           banner.textContent = `Actualizando volumen de ventas (${p.name})...`;
-          const res = await fetch(`https://forever-ah.com/v1/houses/${hk}/crafting?profession=${p.id}&limit=1000`);
-          if (res.ok) {
-            const json = await res.json();
+          try {
+            const json = await fetchAhJsonWithRetry(`https://forever-ah.com/v1/houses/${hk}/crafting?profession=${p.id}&limit=1000`, 3, 15000);
+            latestAsOf = pickNewerIso(latestAsOf, json.as_of);
+            latestAsOf = pickNewerIso(latestAsOf, json.house?.last_snapshot);
             for (const row of (json.rows || [])) {
               if (row.item?.item_id) {
                 newSold[String(row.item.item_id)] = Math.round((row.sold_per_day || 0) * 100) / 100;
               }
             }
+          } catch {
+            failedCraft++;
+            for (const r of DATA.recipes) {
+              if (r.prof !== p.slug || !r.make?.[0]) continue;
+              const sid = String(r.make[0]);
+              if (newSold[sid] === undefined && prevLiveSold[sid] !== undefined) newSold[sid] = prevLiveSold[sid];
+            }
           }
-          await new Promise(r => setTimeout(r, 150));
+          await new Promise(r => setTimeout(r, 100));
         }
 
+        const syncedAt = new Date().toISOString();
+        const finalAsOf = latestAsOf || syncedAt;
         state.liveMarket[hk] = {
           market: newMarket,
           soldByItem: newSold,
-          houses: { [hk]: { as_of: asOf } },
+          houses: { [hk]: { as_of: finalAsOf, synced_at: syncedAt } },
         };
         savePersisted();
 
-        banner.className = "text-xs rounded-lg p-2.5 border bg-[var(--success)]/10 border-[var(--success)]/40 text-[var(--success)]";
-        banner.textContent = `¡Precios actualizados en vivo desde Forever AH (${Object.keys(newMarket).length} ítems con subastas activas)!`;
+        if (failedBatches === 0 && failedCraft === 0) {
+          banner.className = "text-xs rounded-lg p-2.5 border bg-[var(--success)]/10 border-[var(--success)]/40 text-[var(--success)]";
+          banner.textContent = `¡Precios actualizados en vivo (${Object.keys(newMarket).length} ítems · Subasta AH: ${fmtSyncDateTime(finalAsOf)} · Actualizado: ${fmtSyncDateTime(syncedAt)})!`;
+        } else {
+          banner.className = "text-xs rounded-lg p-2.5 border bg-[var(--warning)]/10 border-[var(--warning)]/40 text-[var(--foreground)]";
+          banner.textContent = `Actualización parcial (${okBatches}/${batches.length} lotes de mercado${failedCraft ? `, ${PROFS.length - failedCraft}/${PROFS.length} profesiones` : ""}). Subasta AH: ${fmtSyncDateTime(finalAsOf)} · Actualizado: ${fmtSyncDateTime(syncedAt)}. Puedes reintentar para completar los faltantes.`;
+        }
         renderAll();
       } catch (err) {
         banner.className = "text-xs rounded-lg p-2.5 border bg-[var(--warning)]/10 border-[var(--warning)]/40 text-[var(--foreground)]";
