@@ -2278,7 +2278,22 @@
         }
       }
 
-      function solveWithAllowed(allowedSet) {
+      const eligibleInterOutputs = new Set();
+      if (cfg.useIntermediates) {
+        for (const r of DATA.recipes) {
+          if (r.prof !== cfg.prof || !r.make?.[0]) continue;
+          if (r.g == null || r.g <= start || r.req >= end) continue;
+          if (!specAllowed(r) || state.excludedRecipes.has(r.s)) continue;
+          if ((cfg.excludeReqInf && r.reqInf) || (r.cd || 0) >= 3600) continue;
+          if (!isStationAllowed(r) || !cfg.allowedAcq.has(r.acq)) continue;
+          const il = getRecipeLearnInfo(r, applyBarter);
+          if (!isRecipeFactionAllowed(r, il)) continue;
+          if (!il.known && r.acq !== "trainer" && r.acq !== "vendor") continue;
+          eligibleInterOutputs.add(r.make[0]);
+        }
+      }
+
+      function solveWithAllowed(allowedSet, demandQuota = null, allowPreCraftLookahead = false) {
         const points = [];
         let totalNetCraft = 0;
         let totalGrossMat = 0;
@@ -2288,27 +2303,40 @@
         let totalScore = 0;
         const usedSet = new Set();
         const ahUsedQty = new Map();
-        const craftPool = new Map();
+        const craftSaved = new Map();
+        const craftSold = new Map();
         const craftCredit = new Map();
         const gatherPool = new Map();
         let gPtr = 0;
 
-        const evalPointCost = (ev, expCrafts, revObj) => {
+        const totalCraftAvail = (id) => (craftSaved.get(id) || 0) + (craftSold.get(id) || 0);
+
+        const evalPointCost = (ev, expCrafts, skillAt) => {
           let cashMat = 0;
           let ahOnlyMat = 0;
           let revAdjust = 0;
-          const tmpC = new Map();
+          let orderPenalty = 0;
+          const tmpCSaved = new Map();
+          const tmpCSold = new Map();
           const tmpG = new Map();
 
           const takeMat = (itemId, qtyNeeded, effPrice, resolved, srcFallback) => {
             if (qtyNeeded <= 0.0001) return;
             let rem = qtyNeeded;
-            const availC = Math.max(0, (craftPool.get(itemId) || 0) - (tmpC.get(itemId) || 0));
-            if (availC > 0) {
-              const uC = Math.min(availC, rem);
-              tmpC.set(itemId, (tmpC.get(itemId) || 0) + uC);
-              revAdjust += uC * (craftCredit.get(itemId) || 0);
-              rem -= uC;
+            const availSaved = Math.max(0, (craftSaved.get(itemId) || 0) - (tmpCSaved.get(itemId) || 0));
+            if (availSaved > 0) {
+              const uS = Math.min(availSaved, rem);
+              tmpCSaved.set(itemId, (tmpCSaved.get(itemId) || 0) + uS);
+              rem -= uS;
+            }
+            if (rem > 0.0001) {
+              const availSold = Math.max(0, (craftSold.get(itemId) || 0) - (tmpCSold.get(itemId) || 0));
+              if (availSold > 0) {
+                const uP = Math.min(availSold, rem);
+                tmpCSold.set(itemId, (tmpCSold.get(itemId) || 0) + uP);
+                revAdjust += uP * (craftCredit.get(itemId) || 0);
+                rem -= uP;
+              }
             }
             if (rem <= 0.0001) return;
             if (isSelfFound) {
@@ -2320,6 +2348,28 @@
               }
             }
             if (rem <= 0.0001) return;
+
+            const ir = resolved?.source === "craft" ? resolved.craftRecipe : null;
+            const irGivesSkillNow = !allowPreCraftLookahead && cfg.useIntermediates && ir && skillProb(ir, skillAt) > 0;
+            if (irGivesSkillNow) {
+              const buyNow = getReagentCost(itemId, cfg.vendorMats, state.house, applyBarter);
+              if (buyNow.price !== null) {
+                const cost = buyNow.price * rem;
+                cashMat += cost;
+                if (isSelfFound && buyNow.source !== "vendor" && !VENDOR_SOLD_SET.has(itemId)) {
+                  ahOnlyMat += cost;
+                }
+              } else {
+                const cost = (effPrice || 0) * rem;
+                cashMat += cost;
+                orderPenalty += 500 * rem;
+                if (isSelfFound && srcFallback !== "vendor" && !VENDOR_SOLD_SET.has(itemId)) {
+                  ahOnlyMat += cost;
+                }
+              }
+              return;
+            }
+
             if (isSelfFound && resolved && resolved.source === "craft" && resolved.craftRecipe && resolved.subMats) {
               const batches = rem / Math.max(1, resolved.outQty || 1);
               for (const sm of resolved.subMats) {
@@ -2343,7 +2393,7 @@
               takeMat(rg.id, rg.qty * expCrafts, ep, rg.resolved, rg.effSource || rg.source);
             }
           }
-          return { grossMat: cashMat, ahOnlyMat, revAdjust, tmpC, tmpG };
+          return { grossMat: cashMat, ahOnlyMat, revAdjust, orderPenalty, tmpCSaved, tmpCSold, tmpG };
         };
 
         for (let x = start; x < end; x++) {
@@ -2358,20 +2408,67 @@
           for (const item of candsBySkill[x]) {
             const { ev, p, expCrafts, varCrafts, lowProbFallback } = item;
             if (allowedSet && !allowedSet.has(ev.r.s)) continue;
-            const revObj = pointRevenue(ev, expCrafts, ahUsedQty);
-            const poolEval = evalPointCost(ev, expCrafts, revObj);
+            const poolEval = evalPointCost(ev, expCrafts, x);
             const grossMat = poolEval.grossMat;
-            const effRev = Math.max(0, revObj.rev - poolEval.revAdjust);
+
+            const outId = ev.r.make?.[0] || null;
+            const outQty = Math.max(1, ev.r.make?.[1] || 1);
+            const prod = outId ? outQty * expCrafts : 0;
+            let savedForFuture = 0;
+            let futureCreditUnit = 0;
+            if (!allowPreCraftLookahead && demandQuota && outId && prod > 0) {
+              const dq = demandQuota.get(outId);
+              if (dq && dq.qty > 0 && x < dq.maxConsumerSkill) {
+                const remDemand = Math.max(0, dq.qty - totalCraftAvail(outId));
+                if (remDemand > 0.0001) {
+                  savedForFuture = Math.min(prod, remDemand);
+                  const avoidedBuy = getReagentCost(outId, cfg.vendorMats, state.house, applyBarter).price;
+                  const unitCraftVal = (ev.effMatCost ?? ev.matCost ?? 0) / outQty;
+                  const fullRev = pointRevenue(ev, expCrafts, ahUsedQty).rev;
+                  const fullSellUnit = fullRev / prod;
+                  futureCreditUnit = avoidedBuy != null
+                    ? Math.min(avoidedBuy, Math.max(unitCraftVal, fullSellUnit))
+                    : Math.max(unitCraftVal, fullSellUnit);
+                }
+              }
+            }
+
+            const surplus = Math.max(0, prod - savedForFuture);
+            const realSellObj = savedForFuture > 0.0001
+              ? (surplus > 0.0001
+                ? pointRevenue(ev, expCrafts * (surplus / prod), ahUsedQty)
+                : { rev: 0, ahUnits: 0, vendorUnits: 0, capped: false, unsafeFallback: false })
+              : pointRevenue(ev, expCrafts, ahUsedQty);
+
+            const effRev = realSellObj.rev - poolEval.revAdjust;
             const marginalCost = grossMat - effRev;
-            let rankMetric = marginalCost;
-            if (isMinInvest) rankMetric = grossMat + poolEval.revAdjust;
-            else if (isMinCrafts) rankMetric = expCrafts * 1e6 + marginalCost;
-            else if (isCheapLevel) rankMetric = marginalCost + timeVal * expCrafts;
-            if (isSelfFound && poolEval.ahOnlyMat > 0) rankMetric += poolEval.ahOnlyMat * 2.0;
+            const sfMult = (isSelfFound && outId && !VENDOR_SOLD_SET.has(outId)) ? 2.5 : 1.0;
+            const shadowCredit = savedForFuture * futureCreditUnit * sfMult;
+            const surplusFrac = prod > 0 ? (surplus / prod) : 1;
+
+            let realScore = marginalCost;
+            let rankMetric = marginalCost - shadowCredit;
+            if (isMinInvest) {
+              realScore = grossMat;
+              rankMetric = Math.max(0, grossMat - shadowCredit) + poolEval.revAdjust;
+            } else if (isMinCrafts) {
+              realScore = expCrafts * 1e6 + marginalCost;
+              rankMetric = expCrafts * 1e6 + (marginalCost - shadowCredit);
+            } else if (isCheapLevel) {
+              realScore = marginalCost + timeVal * expCrafts;
+              rankMetric = (marginalCost - shadowCredit) + timeVal * expCrafts * surplusFrac;
+            }
+            if (isSelfFound && poolEval.ahOnlyMat > 0) {
+              rankMetric += poolEval.ahOnlyMat * 2.0;
+              if (!isMinCrafts) realScore += poolEval.ahOnlyMat * 2.0;
+            }
+            if (poolEval.orderPenalty > 0) rankMetric += poolEval.orderPenalty;
+
             ranked.push({
               ev, p, expCrafts, varCrafts, lowProbFallback,
-              grossMat, revObj: { ...revObj, rev: effRev, rawRev: revObj.rev, revAdjust: poolEval.revAdjust },
-              poolEval, marginalCost, rankMetric,
+              grossMat,
+              revObj: { ...realSellObj, rev: effRev, rawRev: realSellObj.rev, revAdjust: poolEval.revAdjust, savedForFuture, surplus },
+              poolEval, marginalCost, realScore, rankMetric,
             });
           }
           ranked.sort((a, b) => (a.rankMetric - b.rankMetric) || (a.marginalCost - b.marginalCost) || (a.grossMat - b.grossMat));
@@ -2391,9 +2488,9 @@
               };
               const gBest = {
                 ev: gEv, p: 0.8, expCrafts: 1.25, varCrafts: 0.31, lowProbFallback: false,
-                grossMat: 0, revObj: { rev: 0, ahUnits: 0, vendorUnits: 0, capped: false, unsafeFallback: false, rawRev: 0, revAdjust: 0 },
-                poolEval: { grossMat: 0, ahOnlyMat: 0, revAdjust: 0, tmpC: new Map(), tmpG: new Map() },
-                marginalCost: 0, rankMetric: 0,
+                grossMat: 0, revObj: { rev: 0, ahUnits: 0, vendorUnits: 0, capped: false, unsafeFallback: false, rawRev: 0, revAdjust: 0, savedForFuture: 0, surplus: 0 },
+                poolEval: { grossMat: 0, ahOnlyMat: 0, revAdjust: 0, orderPenalty: 0, tmpCSaved: new Map(), tmpCSold: new Map(), tmpG: new Map() },
+                marginalCost: 0, realScore: 0, rankMetric: 0,
               };
               totalCrafts += gBest.expCrafts;
               totalVarCrafts += gBest.varCrafts;
@@ -2404,21 +2501,27 @@
           }
           const best = ranked[0];
           usedSet.add(best.ev.r.s);
-          for (const [cid, uq] of best.poolEval.tmpC) {
-            craftPool.set(cid, Math.max(0, (craftPool.get(cid) || 0) - uq));
+          for (const [cid, uq] of best.poolEval.tmpCSaved) {
+            craftSaved.set(cid, Math.max(0, (craftSaved.get(cid) || 0) - uq));
+          }
+          for (const [cid, uq] of best.poolEval.tmpCSold) {
+            craftSold.set(cid, Math.max(0, (craftSold.get(cid) || 0) - uq));
           }
           for (const [gid, uq] of best.poolEval.tmpG) {
             gatherPool.set(gid, Math.max(0, (gatherPool.get(gid) || 0) - uq));
           }
           if (best.ev.r.make && best.ev.r.make[0]) {
             const [outId, outQty] = best.ev.r.make;
-            const prod = Math.max(0, outQty * best.expCrafts);
-            if (prod > 0) {
-              const prevQ = craftPool.get(outId) || 0;
-              const unitCred = best.revObj.rawRev / prod;
-              const nextQ = prevQ + prod;
-              craftCredit.set(outId, ((craftCredit.get(outId) || 0) * prevQ + unitCred * prod) / nextQ);
-              craftPool.set(outId, nextQ);
+            if (best.revObj.savedForFuture > 0) {
+              craftSaved.set(outId, (craftSaved.get(outId) || 0) + best.revObj.savedForFuture);
+            }
+            const surp = best.revObj.surplus || 0;
+            if (surp > 0.0001) {
+              const prevQ = craftSold.get(outId) || 0;
+              const unitCred = best.revObj.rawRev / surp;
+              const nextQ = prevQ + surp;
+              craftCredit.set(outId, ((craftCredit.get(outId) || 0) * prevQ + unitCred * surp) / nextQ);
+              craftSold.set(outId, nextQ);
             }
             if (best.revObj.ahUnits > 0) {
               ahUsedQty.set(outId, (ahUsedQty.get(outId) || 0) + best.revObj.ahUnits);
@@ -2429,7 +2532,7 @@
           totalGrossMat += best.grossMat;
           totalRev += best.revObj.rev;
           totalNetCraft += best.marginalCost;
-          totalScore += best.rankMetric;
+          totalScore += best.realScore;
           points.push({ x, best, alts: ranked.slice(1, 4) });
         }
 
@@ -2470,17 +2573,95 @@
         return false;
       };
 
+      const extractDemandQuota = (baseSol, expandLookahead = false) => {
+        const quota = new Map();
+        if (!baseSol || !baseSol.feasible || !cfg.useIntermediates || eligibleInterOutputs.size === 0) return quota;
+        const addDemand = (itemId, qtyNeeded, skillAt, visiting = new Set()) => {
+          if (qtyNeeded <= 0.0001) return;
+          if (eligibleInterOutputs.has(itemId)) {
+            const cur = quota.get(itemId) || { qty: 0, maxConsumerSkill: start };
+            cur.qty += qtyNeeded;
+            if (skillAt + 1 > cur.maxConsumerSkill) cur.maxConsumerSkill = skillAt + 1;
+            quota.set(itemId, cur);
+          }
+          const rm = resolveMat(itemId, skillAt);
+          if (rm && rm.source === "craft" && rm.craftRecipe && !visiting.has(itemId) && (expandLookahead || skillProb(rm.craftRecipe, skillAt) === 0)) {
+            const batches = qtyNeeded / Math.max(1, rm.outQty || 1);
+            const nv = new Set(visiting);
+            nv.add(itemId);
+            for (const [subId, subQty] of rm.craftRecipe.r) {
+              addDemand(subId, subQty * batches, skillAt, nv);
+            }
+          }
+        };
+        for (const pt of baseSol.points) {
+          const best = pt.best;
+          if (!best || best.ev.isGatherNode || best.ev.isDisenchantStep) continue;
+          for (const rg of (best.ev.reagents || [])) {
+            addDemand(rg.id, rg.qty * best.expCrafts, pt.x);
+          }
+        }
+        return quota;
+      };
+
+      const solveCausalWithDemand = (allowedSet) => {
+        const baseNoQuota = solveWithAllowed(allowedSet, null, false);
+        if (!cfg.useIntermediates || eligibleInterOutputs.size === 0) {
+          return { sol: baseNoQuota, demandQuota: null };
+        }
+        const seedLookahead = solveWithAllowed(allowedSet, null, true);
+        let curQuota = seedLookahead.feasible
+          ? extractDemandQuota(seedLookahead, true)
+          : (baseNoQuota.feasible ? extractDemandQuota(baseNoQuota, false) : new Map());
+        if (curQuota.size === 0) {
+          return { sol: baseNoQuota, demandQuota: null };
+        }
+        let bestSol = baseNoQuota;
+        let bestQuota = baseNoQuota.feasible ? null : curQuota;
+        for (let iter = 0; iter < 5; iter++) {
+          const candSol = solveWithAllowed(allowedSet, curQuota, false);
+          if (candSol.feasible && (!bestSol.feasible || isStrictlyBetter(candSol, bestSol) || isBetterOrEqual(candSol, bestSol))) {
+            bestSol = candSol;
+            bestQuota = curQuota;
+          }
+          if (!candSol.feasible) break;
+          const obs = extractDemandQuota(candSol, false);
+          const allKeys = new Set([...curQuota.keys(), ...obs.keys()]);
+          const nextQuota = new Map();
+          let maxRelDelta = 0;
+          for (const k of allKeys) {
+            const prev = curQuota.get(k);
+            const ob = obs.get(k);
+            const pq = prev?.qty || 0;
+            const oq = ob?.qty || 0;
+            const nq = 0.5 * pq + 0.5 * oq;
+            if (nq > 0.01) {
+              nextQuota.set(k, {
+                qty: nq,
+                maxConsumerSkill: Math.max(prev?.maxConsumerSkill || start, ob?.maxConsumerSkill || start),
+              });
+            }
+            const denom = Math.max(1, pq, oq);
+            const relDelta = Math.abs(oq - pq) / denom;
+            if (relDelta > maxRelDelta) maxRelDelta = relDelta;
+          }
+          curQuota = nextQuota;
+          if (maxRelDelta < 0.08) break;
+        }
+        return { sol: bestSol, demandQuota: bestQuota };
+      };
+
       let sol = null;
       if (cfg.algo === "marginal") {
-        sol = solveWithAllowed(null);
+        sol = solveCausalWithDemand(null).sol;
       } else {
         const zeroCostSet = new Set(candidates.filter(ev => ev.effectiveLearnCost <= 0).map(ev => ev.r.s));
         let activeSet = new Set(zeroCostSet);
-        let bestSol = solveWithAllowed(activeSet);
+        let { sol: bestSol, demandQuota: curQuota } = solveCausalWithDemand(activeSet);
 
         if (!bestSol.feasible) {
           activeSet = new Set(candidates.map(ev => ev.r.s));
-          bestSol = solveWithAllowed(activeSet);
+          ({ sol: bestSol, demandQuota: curQuota } = solveCausalWithDemand(activeSet));
           if (bestSol.feasible) {
             let changed = true;
             while (changed) {
@@ -2489,7 +2670,7 @@
                 if (zeroCostSet.has(s)) continue;
                 const trial = new Set(activeSet);
                 trial.delete(s);
-                const tSol = solveWithAllowed(trial);
+                const tSol = solveWithAllowed(trial, curQuota, false);
                 if (tSol.feasible && isBetterOrEqual(tSol, bestSol)) {
                   activeSet = trial;
                   bestSol = tSol;
@@ -2514,7 +2695,7 @@
               if (p < cfg.minProb || p <= 0) continue;
               const mc = isMinCrafts ? (1e6 / p + (effMat - bestUnitRev) / p) : (minPossibleCraftCost / p);
               const curPt = bestSol.points[x - start].best;
-              const curMc = isMinInvest ? curPt.grossMat : (isCheapLevel || isMinCrafts ? curPt.rankMetric : curPt.marginalCost);
+              const curMc = isMinInvest ? curPt.grossMat : (isCheapLevel || isMinCrafts ? curPt.realScore : curPt.marginalCost);
               if (mc < curMc) maxSavings += (curMc - mc);
             }
             return maxSavings > ev.effectiveLearnCost;
@@ -2531,7 +2712,7 @@
               if (activeSet.has(ev.r.s)) continue;
               const trial = new Set(activeSet);
               trial.add(ev.r.s);
-              const tSol = solveWithAllowed(trial);
+              const tSol = solveWithAllowed(trial, curQuota, false);
               if (tSol.feasible && isStrictlyBetter(tSol, bestTrialSol)) {
                 bestTrialSol = tSol;
                 bestTrialSet = trial;
@@ -2550,13 +2731,17 @@
               if (zeroCostSet.has(s)) continue;
               const trial = new Set(activeSet);
               trial.delete(s);
-              const tSol = solveWithAllowed(trial);
+              const tSol = solveWithAllowed(trial, curQuota, false);
               if (tSol.feasible && isBetterOrEqual(tSol, bestSol)) {
                 activeSet = trial;
                 bestSol = tSol;
                 pruned = true;
               }
             }
+          }
+          const finalPass = solveCausalWithDemand(activeSet);
+          if (finalPass.sol.feasible && isBetterOrEqual(finalPass.sol, bestSol)) {
+            bestSol = finalPass.sol;
           }
         }
         sol = bestSol;
@@ -2760,14 +2945,15 @@
         }
         if (rem <= 0.0001) return;
 
-        // 3) Expand craftable intermediate (sub-reagents will check gatherStash too!)
+        // 3) Expand craftable intermediate ONLY if genuinely grey at skillAt (otherwise it would grant skillups!)
         const rm = cfg.useIntermediates ? resolveMat(itemId, skillAt) : null;
-        if (rm && rm.source === "craft" && rm.craftRecipe && !visiting.has(itemId)) {
+        if (rm && rm.source === "craft" && rm.craftRecipe && !visiting.has(itemId) && skillProb(rm.craftRecipe, skillAt) === 0) {
           const craftBatches = rem / rm.outQty;
           const prevInter = interCraftMap.get(itemId) || {
             id: itemId,
             info: getItemInfo(itemId),
             recipe: rm.craftRecipe,
+            firstSkillAt: skillAt,
             qty: 0,
             batches: 0,
             unitPrice: rm.unitPrice || 0,
@@ -2817,6 +3003,15 @@
           const [outId, outQty] = st.ev.r.make;
           if (!producedPool.has(outId)) producedPool.set(outId, []);
           producedPool.get(outId).push({ stepIdx, avail: craftMult * outQty });
+        }
+      }
+
+      for (const st of steps) {
+        if (st.reusedLaterQty > 0 && st.ev.r.make && st.ev.r.make[0]) {
+          const totOut = Math.max(0.0001, (st.craftsConf || st.crafts) * (st.ev.r.make[1] || 1));
+          const fracSold = Math.max(0, 1 - st.reusedLaterQty / totOut);
+          st.ahUnits = Math.min(st.ahUnits, totOut * fracSold);
+          st.vendorUnits = Math.min(st.vendorUnits, Math.max(0, totOut * fracSold - st.ahUnits));
         }
       }
 
@@ -3212,7 +3407,7 @@
         return { text: "Aplica los encantamientos y continúa al siguiente paso", icon: "✨", tone: "text-[var(--muted-foreground)]" };
       }
       if (st.reusedLaterQty > 0.5) {
-        return { text: `Guárdalos en la bolsa (~${Math.ceil(st.reusedLaterQty)} u. se reutilizan en pasos posteriores)`, icon: "📦", tone: "text-[var(--primary)] font-medium" };
+        return { text: `Guárdalos en la bolsa: ya te suben skill aquí y reutilizas ~${Math.ceil(st.reusedLaterQty)} u. en pasos posteriores`, icon: "📦", tone: "text-[var(--primary)] font-medium" };
       }
       if (state.route.sellMode === "none") {
         return { text: "Guárdalos o consúmelos (modo sin venta)", icon: "🎒", tone: "text-[var(--muted-foreground)]" };
@@ -3814,7 +4009,7 @@
         `).join("");
       }
       if (res.intermediatesList.length) {
-        shopHtml += `<div class="px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide bg-[var(--content)] text-[var(--primary)]">Intermedios a fabricar primero (ya desglosados)</div>`;
+        shopHtml += `<div class="px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide bg-[var(--content)] text-[var(--primary)]">Intermedios extra a fabricar (ya grises, no suben skill)</div>`;
         shopHtml += res.intermediatesList.map(im => `
           <div class="px-3.5 py-2 flex items-center justify-between gap-2 hover:bg-[var(--content)]/40 transition">
             <div class="flex items-center gap-2 min-w-0">
