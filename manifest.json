@@ -3,8 +3,8 @@
   "short_name": "WoW Forever",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0e1418",
-  "theme_color": "#0e1418",
+  "background_color": "#111116",
+  "theme_color": "#111116",
   "icons": [
     {
       "src": "./icon.webp",
