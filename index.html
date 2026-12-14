@@ -7,147 +7,161 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.webp" type="image/webp" />
   <link rel="apple-touch-icon" href="./icon.webp" />
-  <meta name="theme-color" content="#141210" />
+  <meta name="theme-color" content="#0e1418" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
       color-scheme: dark;
-      --background: #141210;
-      --card: #1c1915;
-      --content: #25211b;
-      --border: #383127;
-      --border-accent: #544734;
-      --foreground: #efe9dc;
-      --muted-foreground: #a59a88;
-      --primary: #d4a24c;
-      --primary-foreground: #1a140c;
-      --secondary: #5f9cd4;
-      --success: #4eb87d;
-      --warning: #e09f3e;
-      --error: #d96259;
-      --link: #7cb3e6;
+      --background: #0e1418;
+      --card: #141c21;
+      --content: #1b252c;
+      --border: #283640;
+      --border-accent: #3d5260;
+      --foreground: #e5edf2;
+      --muted-foreground: #8ea3b0;
+      --primary: #39a9a8;
+      --primary-foreground: #071718;
+      --secondary: #689fd6;
+      --success: #45b884;
+      --warning: #d99b38;
+      --error: #dc5f63;
+      --link: #6cc2c2;
+      --faction-accent: #c9544d;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+    html[data-faction="alliance"] { --faction-accent: #4b8fd4; }
+    html[data-faction="horde"] { --faction-accent: #c9544d; }
     html.light {
       color-scheme: light;
-      --background: #f2ece0;
-      --card: #faf6ed;
-      --content: #ece4d4;
-      --border: #d5c9b3;
-      --border-accent: #b7a280;
-      --foreground: #231e18;
-      --muted-foreground: #685e50;
-      --primary: #9c6a1c;
-      --primary-foreground: #faf6ed;
-      --secondary: #2c6296;
-      --success: #2a7d4f;
-      --warning: #b36b12;
-      --error: #b63d35;
-      --link: #2c6296;
+      --background: #e8eef0;
+      --card: #f5f8f9;
+      --content: #dde6e9;
+      --border: #c1cfd5;
+      --border-accent: #9ab0ba;
+      --foreground: #142026;
+      --muted-foreground: #50646f;
+      --primary: #1a7a7c;
+      --primary-foreground: #f4fbfb;
+      --secondary: #2b6599;
+      --success: #1f7d52;
+      --warning: #a86814;
+      --error: #b83b42;
+      --link: #1a6d78;
+      --faction-accent: #a83b35;
     }
+    html.light[data-faction="alliance"] { --faction-accent: #29629e; }
+    html.light[data-faction="horde"] { --faction-accent: #a83b35; }
     :root {
       color-scheme: dark;
-      --background: #141210;
-      --card: #1c1915;
-      --content: #25211b;
-      --border: #383127;
-      --border-accent: #544734;
-      --foreground: #efe9dc;
-      --muted-foreground: #a59a88;
-      --primary: #d4a24c;
-      --primary-foreground: #1a140c;
-      --secondary: #5f9cd4;
-      --success: #4eb87d;
-      --warning: #e09f3e;
-      --error: #d96259;
-      --link: #7cb3e6;
+      --background: #0e1418;
+      --card: #141c21;
+      --content: #1b252c;
+      --border: #283640;
+      --border-accent: #3d5260;
+      --foreground: #e5edf2;
+      --muted-foreground: #8ea3b0;
+      --primary: #39a9a8;
+      --primary-foreground: #071718;
+      --secondary: #689fd6;
+      --success: #45b884;
+      --warning: #d99b38;
+      --error: #dc5f63;
+      --link: #6cc2c2;
+      --faction-accent: #c9544d;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+    html[data-faction="alliance"] { --faction-accent: #4b8fd4; }
+    html[data-faction="horde"] { --faction-accent: #c9544d; }
     html.light {
       color-scheme: light;
-      --background: #f2ece0;
-      --card: #faf6ed;
-      --content: #ece4d4;
-      --border: #d5c9b3;
-      --border-accent: #b7a280;
-      --foreground: #231e18;
-      --muted-foreground: #685e50;
-      --primary: #9c6a1c;
-      --primary-foreground: #faf6ed;
-      --secondary: #2c6296;
-      --success: #2a7d4f;
-      --warning: #b36b12;
-      --error: #b63d35;
-      --link: #2c6296;
+      --background: #e8eef0;
+      --card: #f5f8f9;
+      --content: #dde6e9;
+      --border: #c1cfd5;
+      --border-accent: #9ab0ba;
+      --foreground: #142026;
+      --muted-foreground: #50646f;
+      --primary: #1a7a7c;
+      --primary-foreground: #f4fbfb;
+      --secondary: #2b6599;
+      --success: #1f7d52;
+      --warning: #a86814;
+      --error: #b83b42;
+      --link: #1a6d78;
+      --faction-accent: #a83b35;
     }
+    html.light[data-faction="alliance"] { --faction-accent: #29629e; }
+    html.light[data-faction="horde"] { --faction-accent: #a83b35; }
     * { box-sizing: border-box; }
     body {
       font-size: 13.5px;
       line-height: 1.45;
-      background-image: radial-gradient(ellipse 85% 45% at 50% -10%, rgba(212, 162, 76, 0.075), transparent 65%);
+      background-color: var(--background);
+      background-image: radial-gradient(ellipse 85% 45% at 50% -10%, rgba(57, 169, 168, 0.055), transparent 65%);
       background-attachment: fixed;
     }
     html.light body {
-      background-image: radial-gradient(ellipse 85% 45% at 50% -10%, rgba(156, 106, 28, 0.065), transparent 65%);
+      background-image: radial-gradient(ellipse 85% 45% at 50% -10%, rgba(26, 122, 124, 0.045), transparent 65%);
     }
     .font-display {
-      font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
-      letter-spacing: -0.01em;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 750;
+      letter-spacing: -0.025em;
     }
     .wow-icon { border-radius: 6px; border: 1px solid var(--border-accent, var(--border)); flex-shrink: 0; background: var(--content); }
     .q-0 { color: var(--muted-foreground); }
     .q-1 { color: var(--foreground); }
-    .q-2 { color: #267346; }
-    .q-3 { color: #255a8f; }
-    .q-4 { color: #7c3fa0; }
-    html:not(.light) .q-2 { color: #5cc987; }
+    .q-2 { color: #1f7d52; }
+    .q-3 { color: #2b6599; }
+    .q-4 { color: #7a46a8; }
+    html:not(.light) .q-2 { color: #4fc790; }
     html:not(.light) .q-3 { color: #6ea9df; }
-    html:not(.light) .q-4 { color: #c08ee8; }
-    .diff-orange { color: #c85c1b; }
-    .diff-yellow { color: #a87615; }
-    .diff-green  { color: #267346; }
+    html:not(.light) .q-4 { color: #b78ce2; }
+    .diff-orange { color: #c45f26; }
+    .diff-yellow { color: #a86814; }
+    .diff-green  { color: #1f7d52; }
     .diff-grey   { color: var(--muted-foreground); }
-    html:not(.light) .diff-orange { color: #ea8c4a; }
-    html:not(.light) .diff-yellow { color: #e5b84b; }
-    html:not(.light) .diff-green  { color: #5cc987; }
-    .badge-orange { background: rgba(200,92,27,.13); color: #b85214; border: 1px solid rgba(200,92,27,.34); }
-    .badge-yellow { background: rgba(180,126,24,.13); color: #946610; border: 1px solid rgba(180,126,24,.34); }
-    .badge-green  { background: rgba(42,125,79,.13); color: #236c43; border: 1px solid rgba(42,125,79,.34); }
-    .badge-grey   { background: rgba(110,98,82,.13); color: var(--muted-foreground); border: 1px solid var(--border); }
-    .badge-safe   { background: rgba(42,125,79,.15); color: #1f643e; border: 1px solid rgba(42,125,79,.42); }
-    .badge-cd     { background: rgba(135,96,178,.14); color: #6b4696; border: 1px solid rgba(135,96,178,.36); }
-    html:not(.light) .badge-orange { background: rgba(234,140,74,.14); color: #f09e63; border: 1px solid rgba(234,140,74,.35); }
-    html:not(.light) .badge-yellow { background: rgba(229,184,75,.14); color: #ebd278; border: 1px solid rgba(229,184,75,.35); }
-    html:not(.light) .badge-green  { background: rgba(78,184,125,.14); color: #6dd09a; border: 1px solid rgba(78,184,125,.35); }
-    html:not(.light) .badge-safe   { background: rgba(78,184,125,.17); color: #6dd09a; border: 1px solid rgba(78,184,125,.42); }
-    html:not(.light) .badge-cd     { background: rgba(176,144,218,.15); color: #cbb2ec; border: 1px solid rgba(176,144,218,.38); }
-    .gold-c { color: #a67617; }
-    .silver-c { color: #6d6961; }
-    .copper-c { color: #9c5222; }
+    html:not(.light) .diff-orange { color: #eb8f52; }
+    html:not(.light) .diff-yellow { color: #e2b04d; }
+    html:not(.light) .diff-green  { color: #4fc790; }
+    .badge-orange { background: rgba(196,95,38,.13); color: #b5531c; border: 1px solid rgba(196,95,38,.34); }
+    .badge-yellow { background: rgba(168,104,20,.13); color: #945b10; border: 1px solid rgba(168,104,20,.34); }
+    .badge-green  { background: rgba(31,125,82,.13); color: #1a6b46; border: 1px solid rgba(31,125,82,.34); }
+    .badge-grey   { background: rgba(80,100,111,.13); color: var(--muted-foreground); border: 1px solid var(--border); }
+    .badge-safe   { background: rgba(31,125,82,.15); color: #196340; border: 1px solid rgba(31,125,82,.42); }
+    .badge-cd     { background: rgba(122,70,168,.13); color: #693b94; border: 1px solid rgba(122,70,168,.35); }
+    html:not(.light) .badge-orange { background: rgba(235,143,82,.14); color: #f09e67; border: 1px solid rgba(235,143,82,.35); }
+    html:not(.light) .badge-yellow { background: rgba(226,176,77,.14); color: #ebd07e; border: 1px solid rgba(226,176,77,.35); }
+    html:not(.light) .badge-green  { background: rgba(69,184,132,.14); color: #67d19f; border: 1px solid rgba(69,184,132,.35); }
+    html:not(.light) .badge-safe   { background: rgba(69,184,132,.17); color: #67d19f; border: 1px solid rgba(69,184,132,.42); }
+    html:not(.light) .badge-cd     { background: rgba(183,140,226,.15); color: #cbb2eb; border: 1px solid rgba(183,140,226,.38); }
+    .gold-c { color: #a86814; }
+    .silver-c { color: #62727b; }
+    .copper-c { color: #9c5228; }
     html:not(.light) .gold-c { color: #e2b857; }
-    html:not(.light) .silver-c { color: #c8c3b8; }
-    html:not(.light) .copper-c { color: #d8905e; }
+    html:not(.light) .silver-c { color: #bdc9d1; }
+    html:not(.light) .copper-c { color: #d89062; }
     .tabular { font-variant-numeric: tabular-nums; }
     select {
       color-scheme: dark;
-      background-color: var(--content, #25211b);
-      color: var(--foreground, #efe9dc);
+      background-color: var(--content, #1b252c);
+      color: var(--foreground, #e5edf2);
     }
     html.light select {
       color-scheme: light;
-      background-color: var(--content, #ece4d4);
-      color: var(--foreground, #231e18);
+      background-color: var(--content, #dde6e9);
+      color: var(--foreground, #142026);
     }
     select option, select optgroup {
-      background-color: var(--card, #1c1915);
-      color: var(--foreground, #efe9dc);
+      background-color: var(--card, #141c21);
+      color: var(--foreground, #e5edf2);
     }
     html.light select option, html.light select optgroup {
-      background-color: var(--card, #faf6ed);
-      color: var(--foreground, #231e18);
+      background-color: var(--card, #f5f8f9);
+      color: var(--foreground, #142026);
     }
-    .sign-neg { color: var(--error, #d96259); font-weight: 900; margin-right: 2px; font-size: 1.08em; }
-    .sign-pos { color: var(--success, #4eb87d); font-weight: 800; margin-right: 2px; }
+    .sign-neg { color: var(--error, #dc5f63); font-weight: 900; margin-right: 2px; font-size: 1.08em; }
+    .sign-pos { color: var(--success, #45b884); font-weight: 800; margin-right: 2px; }
     .money-loss {
       display: inline-flex;
       align-items: baseline;
@@ -170,27 +184,40 @@
       z-index: 30;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-top: 2px solid color-mix(in srgb, var(--primary) 55%, transparent);
+      border-top: 2px solid var(--faction-accent);
       background: color-mix(in srgb, var(--card) 92%, transparent);
     }
     .panel-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 12px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
     }
     html.light .panel-card {
-      box-shadow: 0 1px 3px rgba(56, 42, 20, 0.07);
+      box-shadow: 0 1px 3px rgba(20, 32, 38, 0.06);
     }
     .spotlight-card {
-      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 11%, var(--card)), var(--card) 68%);
-      border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border));
-      border-radius: 16px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, var(--card)), var(--card) 70%);
+      border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--border));
+      border-radius: 12px;
+    }
+    .faction-stripe {
+      border-left: 3px solid var(--faction-accent);
+    }
+    .atlas-grid-bg {
+      background-image: linear-gradient(to right, color-mix(in srgb, var(--border) 35%, transparent) 1px, transparent 1px),
+                        linear-gradient(to bottom, color-mix(in srgb, var(--border) 35%, transparent) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .atlas-map-wrap {
+      background: color-mix(in srgb, var(--background) 85%, var(--card));
+      border: 1px solid var(--border);
+      border-radius: 10px;
     }
     .wiz-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 10px;
       transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
     }
     .wiz-card:hover {
@@ -207,7 +234,7 @@
       align-items: center;
       gap: 8px;
       padding: 7px 12px;
-      border-radius: 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       font-size: 12px;
@@ -233,13 +260,13 @@
       background: var(--content);
       color: var(--foreground);
     }
-    .node-orange { border-color: rgba(200,92,27,.55); background: rgba(200,92,27,.14); color: #b85214; }
-    .node-yellow { border-color: rgba(180,126,24,.55); background: rgba(180,126,24,.14); color: #946610; }
-    .node-green  { border-color: rgba(42,125,79,.55); background: rgba(42,125,79,.14); color: #236c43; }
+    .node-orange { border-color: rgba(196,95,38,.55); background: rgba(196,95,38,.14); color: #b5531c; }
+    .node-yellow { border-color: rgba(168,104,20,.55); background: rgba(168,104,20,.14); color: #945b10; }
+    .node-green  { border-color: rgba(31,125,82,.55); background: rgba(31,125,82,.14); color: #1a6b46; }
     .node-grey   { border-color: var(--border); background: var(--content); color: var(--muted-foreground); }
-    html:not(.light) .node-orange { color: #ea8c4a; }
-    html:not(.light) .node-yellow { color: #e5b84b; }
-    html:not(.light) .node-green  { color: #5cc987; }
+    html:not(.light) .node-orange { color: #eb8f52; }
+    html:not(.light) .node-yellow { color: #e2b04d; }
+    html:not(.light) .node-green  { color: #4fc790; }
     .trading-row { transition: background-color 0.12s ease; }
     .trading-row:hover { background: color-mix(in srgb, var(--content) 65%, transparent); }
     .trading-row-active {
@@ -258,7 +285,7 @@
     .popover-menu {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
     details > summary { list-style: none; }
@@ -267,9 +294,9 @@
     ::-webkit-scrollbar-thumb { background: var(--border-accent, var(--border)); border-radius: 4px; }
     /* Authentic WoW In-Game Tooltip */
     .wow-tip {
-      background: #11100e;
-      color: #f5efe2;
-      border: 1px solid #786952;
+      background: #0c1216;
+      color: #eef4f7;
+      border: 1px solid #485e6b;
       box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07), 0 10px 28px rgba(0,0,0,0.58);
       border-radius: 8px;
       padding: 10px 12px;
@@ -342,7 +369,7 @@
             </div>
           </details>
 
-          <button id="btn-theme-toggle" title="Cambiar tema Obsidiana / Pergamino" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">📜 Pergamino</button>
+          <button id="btn-theme-toggle" title="Cambiar entre Pizarra oscura y Atlas claro" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">🗺️ Atlas claro</button>
           <button id="btn-sync-api" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition flex items-center gap-1.5 cursor-pointer">
             <span id="sync-spinner" class="hidden animate-spin">⟳</span>
             <span>Actualizar precios</span>
@@ -413,6 +440,19 @@
                   <select id="r-supply-mode" class="bg-[var(--content)] text-[var(--foreground)] font-semibold focus:outline-none cursor-pointer">
                     <option value="ah">🏪 Subasta (AH)</option>
                     <option value="self_found">⛏️ Con Recolección (Autoabastecido)</option>
+                  </select>
+                </label>
+
+                <label id="r-companion-wrap" class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Complementa tu profesión con una recolección para ver una Hoja de Ruta Doble con mapas por zona y nivel.">
+                  <span class="text-[var(--muted-foreground)]">Acompañar:</span>
+                  <select id="r-gather-companion" class="bg-[var(--content)] text-[var(--foreground)] font-semibold focus:outline-none cursor-pointer">
+                    <option value="none">Ninguna (Solo crafteo)</option>
+                    <option value="mining">⛏️ + Minería</option>
+                    <option value="herbalism">🌿 + Herboristería</option>
+                    <option value="skinning">🐾 + Desuello</option>
+                    <option value="fishing">🎣 + Pesca</option>
+                    <option value="cloth_drops">🧵 + Botín de Telas</option>
+                    <option value="disenchant">✨ + Desencantar</option>
                   </select>
                 </label>
 
@@ -641,15 +681,27 @@
         <!-- 4 Clean Summary KPIs -->
         <div id="route-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
-        <!-- Paired Gathering Plan / Dedicated Study Banners -->
+        <!-- Paired Gathering Plan / Funding / Dedicated Study Banners -->
         <div id="route-gather-sync-box"></div>
+        <div id="route-funding-banner"></div>
         <div id="route-ded-study-banner"></div>
+
+        <!-- Dual vs Classic View Switcher (shown when paired with gathering) -->
+        <div id="route-view-switcher" class="hidden flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs">
+            <button id="btn-view-dual" class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer">🗺️ Hoja de Ruta Doble (Zonas + Mapas + Crafteo)</button>
+            <button id="btn-view-classic" class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer">📋 Vista Clásica (Solo lista de crafteos)</button>
+          </div>
+          <span class="text-[11px] text-[var(--muted-foreground)]">Mapas tácticos por facción y comandos <code class="px-1 py-0.5 rounded bg-[var(--content)]">/way</code> para TomTom</span>
+        </div>
 
         <!-- Main Guided Workspace -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-          <!-- Left Column: Roadmap Timeline first, then Immediate Action Spotlight -->
+          <!-- Left Column: Dual Expert Roadmap or Classic Roadmap Timeline -->
           <div class="xl:col-span-8 space-y-4">
-            <div class="panel-card overflow-hidden">
+            <div id="route-dual-roadmap" class="hidden space-y-4"></div>
+
+            <div id="route-steps-card" class="panel-card overflow-hidden">
               <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
                   <h2 class="font-bold text-sm">Hoja de ruta completa</h2>
@@ -1014,6 +1066,704 @@
       "first-aid":    { source: "cloth_drops", label: "🧵 Con Botín de Telas (leveo 1–60)",short: "Botín de telas" },
       mining:         { source: "mining",      label: "⛏️ Con Picar Vetas propias",       short: "Vetas propias" },
     };
+    const GATHER_COMPANION_META = {
+      mining:      { id: "mining",      label: "⛏️ Minería",        short: "Minería",       ic: 136248 },
+      herbalism:   { id: "herbalism",   label: "🌿 Herboristería",  short: "Herboristería", ic: 136246 },
+      skinning:    { id: "skinning",    label: "🐾 Desuello",       short: "Desuello",      ic: 134366 },
+      fishing:     { id: "fishing",     label: "🎣 Pesca",          short: "Pesca",         ic: 136245 },
+      cloth_drops: { id: "cloth_drops", label: "🧵 Botín de Telas", short: "Telas",         ic: 132889 },
+      disenchant:  { id: "disenchant",  label: "✨ Desencantar",    short: "Desencantar",   ic: 132853 },
+    };
+
+    // Tactical Azeroth Zone Atlas (0..100 Classic coordinates -> SVG 260x175)
+    const ZONE_MAPS = {
+      elwynn: {
+        name: "Bosque de Elwynn", lvl: "1–12", continent: "Reinos del Este", faction: "A",
+        land: [[10,20],[32,12],[65,14],[90,26],[92,72],[68,85],[25,84],[10,64]],
+        water: [[[24,56],[34,56],[33,66],[24,65]], [[49,62],[57,62],[56,70],[48,69]]],
+        hubs: [[42,65,"Villadorada","A"],[48,38,"Villanorte","A"],[83,66,"Vallefresno E.","A"]],
+        routes: {
+          default: {
+            loop: [[28,35],[48,26],[74,28],[84,56],[64,53],[40,80],[26,60]],
+            spots: [[28,35,"Ladera norte"],[64,53,"Mina Jaspe"],[40,80,"Mina Abismo"],[84,56,"Aserradero"]],
+            note: "Rodea los riscos del norte y limpia ambas minas; en Eastvale abunda Vidarraíz y Hojaplata.",
+          },
+          fishing: {
+            loop: [[29,61],[53,66],[74,64]],
+            spots: [[29,61,"Lago Espejo"],[53,66,"Lago Cristal"],[74,64,"Río del Este"]],
+            note: "Lago Cristal junto a Villadorada permite pescar 1–75 sin alejarse de instructores.",
+          },
+        },
+      },
+      dun_morogh: {
+        name: "Dun Morogh", lvl: "1–12", continent: "Reinos del Este", faction: "A",
+        land: [[12,24],[45,14],[84,22],[92,56],[78,82],[34,86],[14,62]],
+        water: [[[32,37],[41,37],[40,46],[31,45]]],
+        hubs: [[47,52,"Kharanos","A"],[54,24,"Forjaz","A"],[28,74,"Cresta Fría","A"]],
+        routes: {
+          default: {
+            loop: [[24,52],[38,34],[66,30],[80,50],[68,70],[44,64],[28,68]],
+            spots: [[38,34,"Lago Helado"],[69,56,"Cantera Gol'Bolar"],[78,44,"Paso Este"],[28,68,"Valle Frío"]],
+            note: "Círculo completo alrededor de Kharanos aprovechando las crestas rocosas de Forjaz.",
+          },
+        },
+      },
+      darkshore: {
+        name: "Costa Oscura", lvl: "10–20", continent: "Kalimdor", faction: "A",
+        land: [[34,10],[66,14],[68,52],[60,88],[34,88],[36,52]],
+        water: [[[8,8],[36,10],[35,52],[34,88],[8,92]]],
+        hubs: [[37,43,"Auberdine","A"]],
+        routes: {
+          default: {
+            loop: [[46,24],[58,28],[58,52],[50,72],[41,85],[38,44]],
+            spots: [[58,28,"Mathystra"],[55,34,"Río Salto"],[52,58,"Ameth'Aran"],[41,85,"Espada Maestro"]],
+            note: "Sube por los acantilados del este (Estaño/Cobre) y vuelve por la costa pescando o desollando.",
+          },
+          fishing: {
+            loop: [[36,43],[35,30],[34,58]],
+            spots: [[36,43,"Muelle Auberdine"],[35,30,"Costa norte"]],
+            note: "Bancos de peces y restos flotantes a lo largo del muelle y playas cercanas.",
+          },
+        },
+      },
+      durotar: {
+        name: "Durotar", lvl: "1–12", continent: "Kalimdor", faction: "H",
+        land: [[30,10],[60,12],[66,46],[62,78],[36,80],[30,46]],
+        water: [[[62,10],[92,10],[92,90],[60,88],[64,46]], [[12,12],[30,12],[32,78],[14,82]]],
+        hubs: [[46,12,"Orgrimmar","H"],[52,43,"Cerrotajo","H"],[56,74,"Sen'jin","H"]],
+        routes: {
+          default: {
+            loop: [[39,28],[54,18],[56,42],[54,62],[41,66],[35,44]],
+            spots: [[39,28,"Risco Trueno"],[54,18,"Roca Cráneo"],[54,56,"Tiragarde"],[41,66,"Valle Pruebas"]],
+            note: "Circuito en sentido horario desde Risco Trueno a Tiragarde con retorno a fundir en Cerrotajo/Orgrimmar.",
+          },
+        },
+      },
+      mulgore: {
+        name: "Mulgore", lvl: "1–12", continent: "Kalimdor", faction: "H",
+        land: [[16,18],[55,14],[82,30],[78,78],[42,88],[18,70]],
+        water: [[[42,57],[50,57],[49,64],[42,64]]],
+        hubs: [[39,28,"Cima del Trueno","H"],[47,60,"Poblado Pezuña","H"]],
+        routes: {
+          default: {
+            loop: [[35,38],[56,28],[64,48],[56,72],[34,64],[31,46]],
+            spots: [[61,44,"Mina Ventura"],[32,48,"Bael'Dun"],[34,64,"Roca Crin Pálida"],[48,60,"Lago Stonebull"]],
+            note: "Praderas amplias ideales para Herboristería (Flor de paz/Hojaplata) y Desuello de zancudos/kodos.",
+          },
+        },
+      },
+      tirisfal: {
+        name: "Claros de Tirisfal", lvl: "1–12", continent: "Reinos del Este", faction: "H",
+        land: [[14,22],[86,20],[88,78],[55,84],[16,74]],
+        water: [[[12,6],[88,6],[86,20],[14,22]], [[63,40],[71,40],[70,48],[63,47]]],
+        hubs: [[60,52,"Rémol","H"],[62,67,"Entrañas","H"]],
+        routes: {
+          default: {
+            loop: [[34,54],[46,32],[68,32],[82,46],[72,72],[44,68]],
+            spots: [[46,32,"Molinos Agamand"],[67,44,"Lago Aguasclaras"],[84,34,"Camino Escarlata"],[32,62,"Campos Rémol"]],
+            note: "Limpia Molinos Agamand para Tela de lino temprana y bordea las colinas hacia Escarlata para Cobre.",
+          },
+        },
+      },
+      loch_modan: {
+        name: "Loch Modan", lvl: "10–20", continent: "Reinos del Este", faction: "A",
+        land: [[16,12],[82,14],[88,58],[74,88],[20,84],[14,48]],
+        water: [[[44,30],[68,28],[70,74],[46,74],[40,52]]],
+        hubs: [[35,48,"Thelsamar","A"],[83,62,"Refugio Forestal","A"]],
+        routes: {
+          default: {
+            loop: [[36,20],[58,15],[75,26],[82,58],[67,72],[34,66]],
+            spots: [[35,20,"Mina Arroyo"],[47,13,"Presa"],[70,24,"Mo'grosh"],[67,67,"Excavación"]],
+            note: "La mejor zona Alianza 65–125 para Estaño y Plata bordeando todo el perímetro montañoso del lago.",
+          },
+        },
+      },
+      redridge: {
+        name: "Montañas Crestagrana", lvl: "15–25", continent: "Reinos del Este", faction: "A",
+        land: [[12,14],[86,16],[88,80],[14,82]],
+        water: [[[18,46],[58,46],[56,64],[18,62]]],
+        hubs: [[30,45,"Villa del Lago","A"]],
+        routes: {
+          default: {
+            loop: [[28,22],[46,16],[70,26],[76,62],[52,74],[24,66]],
+            spots: [[28,22,"Cavernas Rethban"],[52,42,"Aserradero Alther"],[67,55,"Petravigil"],[74,68,"Lago Este"]],
+            note: "Zona compacta con alta densidad de Estaño, Plata, Hierro temprano y Mageroyal/Cardopinto.",
+          },
+        },
+      },
+      duskwood: {
+        name: "Bosque del Ocaso", lvl: "18–30", continent: "Reinos del Este", faction: "A",
+        land: [[12,18],[88,16],[88,82],[14,82]],
+        hubs: [[74,45,"Villa Oscura","A"]],
+        routes: {
+          default: {
+            loop: [[22,36],[46,42],[74,45],[62,72],[24,70]],
+            spots: [[22,34,"Cementerio Cuervo"],[46,42,"Arboleda Crepúsculo"],[62,72,"Colina Vul'Gol"],[74,45,"Villa Oscura"]],
+            note: "Excelente zona Alianza 18–28 para Paño de lana en esqueletos/huargen y Cuero mediano.",
+          },
+        },
+      },
+      wetlands: {
+        name: "Los Humedales", lvl: "20–30", continent: "Reinos del Este", faction: "A",
+        land: [[14,16],[88,16],[88,84],[16,84]],
+        water: [[[4,12],[18,16],[22,45],[16,84],[4,88]]],
+        hubs: [[10,58,"Puerto Menethil","A"],[50,18,"Dun Modr","A"]],
+        routes: {
+          default: {
+            loop: [[24,38],[48,24],[72,30],[74,62],[54,72],[26,64]],
+            spots: [[38,44,"Excavación Whelgar"],[56,40,"Arboleda Verde"],[67,48,"Cresta Raptor"],[60,62,"Pantano Mosshide"]],
+            note: "Imprescindible para Briarthorn, Stranglekelp en costa oeste y Cuero mediano en raptores/crocoliscos.",
+          },
+        },
+      },
+      barrens: {
+        name: "Los Baldíos", lvl: "10–25", continent: "Kalimdor", faction: "H",
+        land: [[24,10],[70,12],[72,56],[60,90],[30,88],[24,48]],
+        water: [[[66,24],[90,22],[90,88],[60,88]]],
+        hubs: [[51,30,"El Cruce","H"],[63,37,"Trinquete","N"],[45,59,"Camp. Taurajo","H"]],
+        routes: {
+          default: {
+            loop: [[40,24],[56,22],[62,46],[54,76],[42,74],[39,46]],
+            spots: [[45,22,"Oasis Olvidado"],[46,36,"Cuevas Lamento"],[55,42,"Oasis Estancado"],[48,74,"Camino Sur"]],
+            note: "Sigue las colinas centrales entre los Oasis (Estaño/Plata, Mageroyal) y desuella zancudos/raptors.",
+          },
+        },
+      },
+      stonetalon: {
+        name: "Sierra Espolón", lvl: "15–27", continent: "Kalimdor", faction: "N",
+        land: [[20,16],[78,18],[82,82],[22,82]],
+        water: [[[46,36],[54,36],[53,45],[46,44]]],
+        hubs: [[47,60,"Refugio Roca del Sol","H"],[60,64,"Valle Windshear","N"]],
+        routes: {
+          default: {
+            loop: [[36,34],[60,34],[68,54],[54,74],[34,68]],
+            spots: [[64,52,"Peñasco Windshear"],[49,40,"Lago Mirkfallon"],[34,68,"Valle Carbonizado"],[53,73,"Cañón Sishir"]],
+            note: "Windshear Crag y el Valle Carbonizado concentran vetas de Estaño/Hierro y Bruiseweed.",
+          },
+        },
+      },
+      hillsbrad: {
+        name: "Laderas de Trabalomas", lvl: "20–30", continent: "Reinos del Este", faction: "N",
+        land: [[14,14],[86,14],[86,66],[50,70],[14,66]],
+        water: [[[10,64],[88,64],[88,92],[10,92]]],
+        hubs: [[62,20,"Molino Tarren","H"],[50,58,"Costasur","A"]],
+        routes: {
+          default: {
+            loop: [[26,52],[42,26],[68,24],[80,44],[64,56],[34,44]],
+            spots: [[45,30,"Cueva Yetis"],[26,56,"Mina Azurelode"],[75,38,"Castillo Durnholde"],[34,42,"Campos Trabalomas"]],
+            note: "Yetis al norte de Molino Tarren para Desuello/Hierro; Durnholde y campos para Lana y Seda temprana.",
+          },
+        },
+      },
+      arathi: {
+        name: "Tierras Altas de Arathi", lvl: "30–40", continent: "Reinos del Este", faction: "N",
+        land: [[14,16],[86,18],[86,82],[14,82]],
+        hubs: [[45,45,"Refugio de la Zaga","A"],[74,34,"Sentencia","H"]],
+        routes: {
+          default: {
+            loop: [[32,28],[64,24],[81,38],[72,72],[44,74],[24,56]],
+            spots: [[81,38,"Garganta Drywhisker"],[32,28,"Manor Northfold"],[68,75,"Witherbark"],[27,63,"Stromgarde"]],
+            note: "Cueva Drywhisker al noreste es el mejor punto de Hierro/Oro/Mitril 125–185; Stromgarde da mucha Seda.",
+          },
+        },
+      },
+      ashenvale: {
+        name: "Vallefresno", lvl: "18–30", continent: "Kalimdor", faction: "N",
+        land: [[12,18],[88,18],[88,80],[12,80]],
+        water: [[[6,14],[18,18],[18,74],[6,76]], [[46,66],[53,66],[52,74],[45,73]]],
+        hubs: [[36,50,"Astranaar","A"],[73,65,"Puesto Hacha","H"]],
+        routes: {
+          default: {
+            loop: [[24,34],[50,36],[78,44],[78,70],[48,70],[24,62]],
+            spots: [[14,32,"Playa Zoram"],[61,51,"Raynewood"],[82,68,"Colina Demoníaca"],[49,69,"Lago Mystral"]],
+            note: "Ruta horizontal de oeste a este por los claros norte y sur buscando Acero/Hierro y Wild Steelbloom.",
+          },
+        },
+      },
+      thousand_needles: {
+        name: "Las Mil Agujas", lvl: "25–35", continent: "Kalimdor", faction: "H",
+        land: [[10,20],[88,24],[88,86],[52,86],[12,56]],
+        hubs: [[45,50,"Poblado Viento Libre","H"],[78,77,"Circuito Espejismo","N"]],
+        routes: {
+          default: {
+            loop: [[16,38],[34,36],[54,48],[78,76],[46,72]],
+            spots: [[14,36,"Cumbre Alta"],[44,38,"Risco Splithoof"],[78,77,"Salinas Espejismo"],[32,38,"Cima Nube Oscura"]],
+            note: "Bordes del cañón para Hierro/Estaño y las Salinas de Espejismo para farmear Cuero pesado en tortugas/basiliscos.",
+          },
+        },
+      },
+      stv: {
+        name: "Vega de Tuercespina", lvl: "30–45", continent: "Reinos del Este", faction: "N",
+        land: [[22,8],[76,10],[74,56],[54,88],[20,86],[22,48]],
+        water: [[[6,8],[22,8],[20,86],[4,90]], [[36,16],[44,16],[43,26],[35,25]]],
+        hubs: [[32,29,"Grom'gol","H"],[35,11,"Nesingwary","N"],[27,73,"Bahía del Botín","N"]],
+        routes: {
+          default: {
+            loop: [[35,12],[44,24],[42,50],[38,70],[26,52],[26,22]],
+            spots: [[35,11,"Camp. Nesingwary"],[42,50,"Mina Crystalvein"],[30,48,"Arena Gurubashi"],[27,73,"Bahía del Botín"]],
+            note: "Norte alrededor de Nesingwary para Desuello rápido; colinas del centro-este para Hierro/Mitril y Fadeleaf.",
+          },
+        },
+      },
+      desolace: {
+        name: "Desolace", lvl: "30–40", continent: "Kalimdor", faction: "N",
+        land: [[24,10],[84,12],[86,86],[24,86]],
+        water: [[[8,8],[26,10],[24,86],[8,88]]],
+        hubs: [[66,8,"Punta Nijel","A"],[24,70,"Cazador Sombrío","H"]],
+        routes: {
+          default: {
+            loop: [[60,18],[76,36],[72,72],[36,78],[32,46]],
+            spots: [[51,58,"Cementerio Kodo"],[73,74,"Centauros Magram"],[22,68,"Costa Sombría"],[54,78,"Coven Mannoroc"]],
+            note: "Cordillera oriental para Hierro/Mitril y costa suroeste para Nasas de Marisco (Cocina/Pesca).",
+          },
+        },
+      },
+      swamp_sorrows: {
+        name: "Pantano de las Penas", lvl: "35–45", continent: "Reinos del Este", faction: "N",
+        land: [[14,18],[86,20],[86,82],[14,82]],
+        water: [[[84,14],[96,14],[96,86],[82,84]], [[64,46],[74,46],[74,58],[64,58]]],
+        hubs: [[47,54,"Rocal","H"]],
+        routes: {
+          default: {
+            loop: [[24,46],[44,32],[74,34],[88,52],[70,70],[34,68]],
+            spots: [[69,54,"Lago Lágrimas"],[88,45,"Costa Bruma"],[34,42,"Pantano Oeste"],[74,34,"Charcas Norte"]],
+            note: "Mejor zona 185–240 para Pálida (Blindweed), Espina de oro y Trucha/Bacalao en aguas costeras.",
+          },
+        },
+      },
+      badlands: {
+        name: "Tierras Inhóspitas", lvl: "35–45", continent: "Reinos del Este", faction: "N",
+        land: [[10,16],[88,16],[88,82],[10,82]],
+        hubs: [[4,46,"Kargath","H"]],
+        routes: {
+          default: {
+            loop: [[16,36],[44,18],[76,32],[78,66],[48,74],[16,66]],
+            spots: [[42,13,"Uldaman Norte"],[51,32,"Excav. Hammertoe"],[75,55,"Barranco Lethlor"],[48,68,"Fin de Agmond"]],
+            note: "El mejor anillo de Classic para subir Minería 175→245 (Mitril/Veraplata) bordeando todo el perímetro.",
+          },
+        },
+      },
+      feralas: {
+        name: "Feralas", lvl: "40–50", continent: "Kalimdor", faction: "N",
+        land: [[24,14],[88,16],[88,84],[24,84]],
+        water: [[[6,12],[28,14],[26,84],[6,88]]],
+        hubs: [[31,43,"Plumaluna","A"],[75,44,"Camp. Mojache","H"]],
+        routes: {
+          default: {
+            loop: [[46,28],[70,28],[84,48],[68,72],[44,68],[36,44]],
+            spots: [[52,55,"Cuevas Yetis"],[65,55,"Río Verdantis"],[84,48,"Tierras Bajas"],[31,43,"Costa Plumaluna"]],
+            note: "Cuevas de yetis para Cuero grueso + Mitril; selva central para Solea y Gromsblood.",
+          },
+        },
+      },
+      tanaris: {
+        name: "Tanaris", lvl: "40–50", continent: "Kalimdor", faction: "N",
+        land: [[18,14],[74,16],[72,88],[30,86],[18,52]],
+        water: [[[70,12],[92,14],[90,88],[68,88]]],
+        hubs: [[52,28,"Gadgetzan","N"],[67,23,"Bonvapor","N"]],
+        routes: {
+          default: {
+            loop: [[38,18],[64,26],[64,54],[54,84],[36,68],[28,36]],
+            spots: [[39,14,"Zul'Farrak"],[67,23,"Puerto Bonvapor"],[63,50,"Cavernas Tiempo"],[41,56,"Dunemaul"]],
+            note: "Rodea las crestas de roca alrededor del desierto para Mitril/Veraplata; costa este top para Pesca 225–300.",
+          },
+        },
+      },
+      hinterlands: {
+        name: "Tierras del Interior", lvl: "40–50", continent: "Reinos del Este", faction: "N",
+        land: [[12,18],[82,18],[82,84],[12,84]],
+        water: [[[80,14],[94,14],[94,88],[80,86]]],
+        hubs: [[14,44,"Pico Nidal","A"],[78,79,"Aldea Sañadiente","H"]],
+        routes: {
+          default: {
+            loop: [[24,36],[54,28],[76,46],[74,74],[44,74],[24,58]],
+            spots: [[65,70,"Jintha'Alor"],[34,72,"Shadra'Alor"],[74,60,"Acantilados"],[54,32,"Lago Quel'Danil"]],
+            note: "Anillo excelente de Mitril, Loto cárdeno/Solea y Cuero grueso; menos concurrido que Tanaris.",
+          },
+        },
+      },
+      ungoro: {
+        name: "Cráter de Un'Goro", lvl: "48–55", continent: "Kalimdor", faction: "N",
+        land: [[20,10],[78,12],[86,52],[76,88],[24,88],[14,50]],
+        water: [[[28,44],[36,44],[35,54],[27,53]]],
+        hubs: [[44,8,"Refugio Marshal","N"]],
+        routes: {
+          default: {
+            loop: [[44,14],[72,26],[78,56],[62,82],[30,78],[22,48],[30,22]],
+            spots: [[44,8,"Refugio Marshal"],[64,17,"Roca Fúngica"],[50,48,"Península Fuego"],[33,76,"Sendero Terror"]],
+            note: "El mejor anillo circular 245–300 de todo Azeroth: Torio abundante, Dreamfoil/Silversage y pieles/escamas de demosaurio.",
+          },
+        },
+      },
+      winterspring: {
+        name: "Cuna del Invierno", lvl: "53–60", continent: "Kalimdor", faction: "N",
+        land: [[22,12],[78,14],[82,86],[26,86]],
+        water: [[[48,38],[56,38],[55,46],[48,45]]],
+        hubs: [[61,38,"Vista Eterna","N"]],
+        routes: {
+          default: {
+            loop: [[48,18],[68,28],[70,52],[62,78],[42,64],[36,34]],
+            spots: [[69,48,"Colinas Cardo Hielo"],[61,72,"Garganta Escarcha"],[58,62,"Mazthoril"],[49,14,"Roca Sable"]],
+            note: "Ideal 275–300 para Torio enriquecido / Pitchblende (Forever), Loto negro, Icecap y Yetis de Cuero basto.",
+          },
+        },
+      },
+      epl: {
+        name: "Tierras de la Peste del Este", lvl: "53–60", continent: "Reinos del Este", faction: "N",
+        land: [[14,14],[86,16],[88,88],[16,86]],
+        hubs: [[81,59,"Capilla Esperanza de la Luz","N"]],
+        routes: {
+          default: {
+            loop: [[24,30],[52,22],[78,34],[82,76],[40,84],[22,60]],
+            spots: [[24,30,"Bosque Peste"],[78,34,"Claro Nocivo"],[83,82,"Mano de Tyr"],[44,44,"Valle Fúngico"]],
+            note: "Fuente principal de Plaguebloom, Torio enriquecido y Paño rúnico en torres/campamentos Escarlata.",
+          },
+        },
+      },
+      azshara: {
+        name: "Azshara", lvl: "45–55", continent: "Kalimdor", faction: "N",
+        land: [[16,18],[64,12],[86,28],[46,48],[84,78],[20,82]],
+        water: [[[46,32],[92,30],[92,76],[46,48]]],
+        hubs: [[22,50,"Valormok","H"],[12,72,"Punta Talrendis","A"]],
+        routes: {
+          default: {
+            loop: [[26,42],[44,20],[66,24],[42,52],[66,76],[26,68]],
+            spots: [[42,20,"Acantilados Norte"],[38,53,"Ruinas Eldarath"],[60,55,"Bahía Tormentas"],[72,82,"Cresta Cuervo"]],
+            note: "Bahía de las Tormentas es clave para Pesca 250–300 y las crestas sur/norte dan Dreamfoil y Silversage.",
+          },
+        },
+      },
+    };
+
+    const EXPERT_GATHER_PHASES = {
+      mining: [
+        { id: "m1", tierName: "Aprendiz", charLvl: "Nv. 1–15", gatherFrom: 1, gatherTo: 65, craftFrom: 1, craftTo: 75,
+          targets: "Vetas de Cobre · Piedra basta",
+          zonesA: [{ id: "elwynn", note: "Norte y minas Fargodeep/Jasperlode" }, { id: "dun_morogh", note: "Anillo exterior y Gol'Bolar" }, { id: "darkshore", note: "Acantilados al este" }],
+          zonesH: [{ id: "durotar", note: "Risco Trueno y barrancos centrales" }, { id: "tirisfal", note: "Colinas del norte y Escarlata" }, { id: "mulgore", note: "Mina Ventura y riscos" }],
+          trainerTipA: "Forjaz (Sala de Armeros) o Villadorada · Entrena Oficial (150) al llegar a skill 50 y nv.10.",
+          trainerTipH: "Orgrimmar (Valle del Honor) o Entrañas · Entrena Oficial (150) al skill 50 y nv.10.",
+          expertTip: "Funde todo el cobre en barra antes del 50 y guarda cada Piedra basta: las necesitarás para Piedra de pulir basta / Pólvora.",
+          yields: [[2840, 90], [2835, 35], [774, 2], [818, 2]] },
+        { id: "m2", tierName: "Oficial", charLvl: "Nv. 15–28", gatherFrom: 65, gatherTo: 125, craftFrom: 75, craftTo: 150,
+          targets: "Vetas de Estaño (Tin) y Plata · Piedra común",
+          zonesA: [{ id: "loch_modan", note: "Mejor ruta 65–125 por el perímetro del lago" }, { id: "redridge", note: "Cavernas Rethban y colinas norte" }, { id: "wetlands", note: "Crestas del centro-este" }],
+          zonesH: [{ id: "barrens", note: "Laderas entre Oasis y Camino Sur" }, { id: "hillsbrad", note: "Cueva Yetis y minas oeste" }, { id: "stonetalon", note: "Windshear Crag" }],
+          trainerTipA: "Entrena Experto (225) al skill 125 y nv.20 en Forjaz/Ventormenta.",
+          trainerTipH: "Entrena Experto (225) al skill 125 y nv.20 en Orgrimmar/Cima del Trueno.",
+          expertTip: "Convierte el Estaño sobrante + Cobre en Barras de Bronce (te sube hasta 115 tanto Minería como ingeniería/herrería).",
+          yields: [[2841, 90], [3576, 35], [2842, 16], [2836, 40]] },
+        { id: "m3", tierName: "Experto", charLvl: "Nv. 28–40", gatherFrom: 125, gatherTo: 175, craftFrom: 150, craftTo: 215,
+          targets: "Depósitos de Hierro y Oro · Piedra pesada",
+          zonesA: [{ id: "arathi", note: "Cueva Drywhisker y muralla sur" }, { id: "ashenvale", note: "Vetas en claros norte/sur" }, { id: "stv", note: "Colinas orientales y Crystalvein" }],
+          zonesH: [{ id: "arathi", note: "Cueva Drywhisker junto a Sentencia" }, { id: "thousand_needles", note: "Paredes del cañón y Splithoof" }, { id: "desolace", note: "Cordillera este" }],
+          trainerTipA: "En skill 155–165 funde el Oro acumulado; prepara 200+ para Artesano en nv.35.",
+          trainerTipH: "Funde Acero con Carbón al 165 si vas a Herrería; prepárate para Artesano al nv.35.",
+          expertTip: "Guarda toda la Piedra pesada (Heavy Stone): sube gratis de 150 a ~175 haciendo Piedra de pulir o Pólvora pesada.",
+          yields: [[3575, 85], [3859, 25], [3577, 20], [2838, 60]] },
+        { id: "m4", tierName: "Experto+", charLvl: "Nv. 40–50", gatherFrom: 175, gatherTo: 245, craftFrom: 215, craftTo: 260,
+          targets: "Depósitos de Mitril y Veraplata · Piedra sólida",
+          zonesA: [{ id: "badlands", note: "Anillo completo perimetral: máxima densidad de Mitril" }, { id: "tanaris", note: "Bordes montañosos del desierto" }, { id: "hinterlands", note: "Anillo sin apenas competencia" }],
+          zonesH: [{ id: "badlands", note: "Sale desde Kargath bordeando toda la zona" }, { id: "tanaris", note: "Cordillera oeste y sur" }, { id: "feralas", note: "Cuevas yetis y barrancos" }],
+          trainerTipA: "Entrena Artesano (300) al skill 200 y nv.35 en Forjaz.",
+          trainerTipH: "Entrena Artesano (300) al skill 200 y nv.35 en Orgrimmar.",
+          expertTip: "En Tierras Inhóspitas un solo circuito suele bastar para juntar Mitril + Piedra sólida y cubrir el tramo 215–260.",
+          yields: [[3860, 160], [6037, 25], [7912, 85]] },
+        { id: "m5", tierName: "Artesano", charLvl: "Nv. 50–60", gatherFrom: 245, gatherTo: 300, craftFrom: 260, craftTo: 300,
+          targets: "Torio, Torio Enriquecido, Pitchblende (Forever) · Piedra densa",
+          zonesA: [{ id: "ungoro", note: "Anillo exterior completo: el estándar de oro 245–300" }, { id: "winterspring", note: "Colinas este y gargantas para 275+" }, { id: "epl", note: "Bordes este y oeste" }],
+          zonesH: [{ id: "ungoro", note: "Circuito horario alrededor del cráter" }, { id: "winterspring", note: "Base en Vista Eterna para Rich Thorium" }, { id: "epl", note: "Desde Capilla de la Esperanza" }],
+          trainerTipA: "Al 290+ solo suben Torio Enriquecido y fundir Azerothium/Torio en Forever.",
+          trainerTipH: "Los Cristales Arcanos de Rich Thorium financian casi todo el 275–300 si vendes excedentes.",
+          expertTip: "No dejes pasar ningún nodo de Torio pequeño en Un'Goro: el respawn es por zonas y despeja para Rich Thorium.",
+          yields: [[12359, 170], [12365, 90], [249426, 20]] },
+      ],
+      herbalism: [
+        { id: "h1", tierName: "Aprendiz", charLvl: "Nv. 1–15", gatherFrom: 1, gatherTo: 75, craftFrom: 1, craftTo: 75,
+          targets: "Flor de paz, Hojaplata, Raíz de tierra",
+          zonesA: [{ id: "elwynn", note: "Lago Cristal, Villadorada y bosque norte" }, { id: "dun_morogh", note: "Llanuras de Kharanos y crestas" }, { id: "darkshore", note: "Costas y claros del centro" }],
+          zonesH: [{ id: "tirisfal", note: "Campos alrededor de Rémol" }, { id: "mulgore", note: "Pradera abierta alrededor del Lago Stonebull" }, { id: "durotar", note: "Laderas de Cerrotajo y río oeste" }],
+          trainerTipA: "Entrena Oficial (150) al skill 50 y nv.10 en Ventormenta/Forjaz/Darnassus.",
+          trainerTipH: "Entrena Oficial (150) al skill 50 y nv.10 en Orgrimmar/Entrañas/Cima del Trueno.",
+          expertTip: "En Alquimia basta Flor de paz + Hojaplata para subir 1–60 gratis convirtiéndolo en Minor Healing Potion.",
+          yields: [[2447, 70], [765, 70], [2449, 45]] },
+        { id: "h2", tierName: "Oficial", charLvl: "Nv. 15–28", gatherFrom: 75, gatherTo: 150, craftFrom: 75, craftTo: 150,
+          targets: "Marregal, Brezospina, Hierba cardenal, Algas",
+          zonesA: [{ id: "wetlands", note: "La mejor zona Alianza para Brezospina y Algas" }, { id: "redridge", note: "Alrededores de Villa del Lago" }, { id: "loch_modan", note: "Orillas del gran lago" }],
+          zonesH: [{ id: "barrens", note: "Oasis y laderas centrales" }, { id: "hillsbrad", note: "Campos y ribera del río" }, { id: "stonetalon", note: "Lago Mirkfallon y cañones" }],
+          trainerTipA: "Entrena Experto (225) al skill 125 y nv.20 en ciudades principales.",
+          trainerTipH: "Entrena Experto (225) al skill 125 y nv.20 en ciudades principales.",
+          expertTip: "Las Algas estranguladoras (Stranglekelp) junto al agua tienen gran demanda para Free Action Potion y Agua Respiratoria.",
+          yields: [[785, 65], [2450, 75], [2453, 55], [3820, 40]] },
+        { id: "h3", tierName: "Experto", charLvl: "Nv. 28–40", gatherFrom: 150, gatherTo: 215, craftFrom: 150, craftTo: 215,
+          targets: "Acero salvaje, Sangrerregia, Pálida, Espina de oro",
+          zonesA: [{ id: "swamp_sorrows", note: "Charcas repletas de Pálida (Blindweed)" }, { id: "arathi", note: "Wild Steelbloom y Espina de oro" }, { id: "stv", note: "Selva norte y ruinas" }],
+          zonesH: [{ id: "swamp_sorrows", note: "Base en Rocal: la mejor zona de Pálida del juego" }, { id: "stv", note: "Desde Grom'gol por la selva" }, { id: "arathi", note: "Desde Sentencia por las colinas" }],
+          trainerTipA: "Entrena Artesano (300) al skill 200 y nv.35.",
+          trainerTipH: "Entrena Artesano (300) al skill 200 y nv.35.",
+          expertTip: "Pantano de las Penas (Blindweed + Goldthorn) permite subir sin parar de 170 a 225 y abastece pociones clave.",
+          yields: [[3355, 45], [3356, 65], [3357, 45], [3821, 55], [8839, 75]] },
+        { id: "h4", tierName: "Experto+", charLvl: "Nv. 40–50", gatherFrom: 215, gatherTo: 265, craftFrom: 215, craftTo: 260,
+          targets: "Solea, Khadgar, Loto cárdeno, Gromsblood",
+          zonesA: [{ id: "hinterlands", note: "Anillo de Solea y Loto cárdeno en ruinas" }, { id: "feralas", note: "Selva de Dire Maul y río" }, { id: "tanaris", note: "Pocas hierbas; prioriza Feralas/Hinterlands" }],
+          zonesH: [{ id: "hinterlands", note: "Desde Sañadiente hacia Jintha'Alor" }, { id: "feralas", note: "Base en Campamento Mojache" }, { id: "azshara", note: "Ruinas de Eldarath" }],
+          trainerTipA: "Con 250+ ya recoges Dreamfoil y Sansam dorado.",
+          trainerTipH: "En Feralas puedes alternar Herboristería con cofres/ruinas de Dire Maul.",
+          expertTip: "La Solea (Sungrass) es la columna vertebral de 215–265 en Alquimia por sus pociones y elixires baratos.",
+          yields: [[8838, 120], [8836, 30], [8846, 35]] },
+        { id: "h5", tierName: "Artesano", charLvl: "Nv. 50–60", gatherFrom: 265, gatherTo: 300, craftFrom: 260, craftTo: 300,
+          targets: "Hojasueño, Salviargenta, Flor de peste, Setas, Loto negro",
+          zonesA: [{ id: "ungoro", note: "Mejor bucle de Dreamfoil + Golden Sansam" }, { id: "epl", note: "Plaguebloom y Silversage entre tumbas" }, { id: "winterspring", note: "Icecap y Loto negro en cumbres" }],
+          zonesH: [{ id: "ungoro", note: "Anillo exterior y Roca Fúngica para setas" }, { id: "epl", note: "Plaguebloom de altísimo valor en subasta" }, { id: "winterspring", note: "Montañas de Vista Eterna para Icecap" }],
+          trainerTipA: "Equipar guantes +5 Herboristería evita fallos al recolectar Loto negro / Icecap.",
+          trainerTipH: "En Forever AH las plantas de raid (Plaguebloom, Dreamfoil, Icecap) dejan margen altísimo.",
+          expertTip: "Si vendes Plaguebloom/Dreamfoil caros, muchas veces financian tus últimos 25 puntos comprando materiales de menor coste.",
+          yields: [[13463, 75], [13464, 70], [13465, 55], [13466, 55], [13467, 45]] },
+      ],
+      skinning: [
+        { id: "s1", tierName: "Aprendiz", charLvl: "Nv. 1–16", gatherFrom: 1, gatherTo: 75, craftFrom: 1, craftTo: 75,
+          targets: "Cuero ruinoso y Cuero ligero (lobos, jabalíes, zancudos)",
+          zonesA: [{ id: "elwynn", note: "Lobos y osos alrededor de Villadorada" }, { id: "dun_morogh", note: "Jabalíes y lobos de Kharanos" }, { id: "darkshore", note: "Zancudos de la costa" }],
+          zonesH: [{ id: "durotar", note: "Jabalíes y escorpiones de Cerrotajo" }, { id: "mulgore", note: "Zancudos y pumas por toda la llanura" }, { id: "tirisfal", note: "Murciélagos y lobos" }],
+          trainerTipA: "Compra Cuchillo de desollar antes de salir; Oficial al skill 50 y nv.10.",
+          trainerTipH: "Compra Cuchillo de desollar; Oficial al skill 50 y nv.10.",
+          expertTip: "No tires los Pellejos ligeros (Light Hide): cúralos con Sal para subir sin gastar cuero.",
+          yields: [[2318, 175], [783, 12]] },
+        { id: "s2", tierName: "Oficial", charLvl: "Nv. 16–30", gatherFrom: 75, gatherTo: 150, craftFrom: 75, craftTo: 150,
+          targets: "Cuero mediano y Pellejo mediano",
+          zonesA: [{ id: "wetlands", note: "Raptores y crocoliscos del pantano" }, { id: "hillsbrad", note: "Yetis y osos al norte de Costasur" }, { id: "loch_modan", note: "Osos y águilas al este" }],
+          zonesH: [{ id: "barrens", note: "Raptores, kodos y leones del sur" }, { id: "hillsbrad", note: "Yetis y leones junto a Molino Tarren" }, { id: "ashenvale", note: "Lobos y osos centrales" }],
+          trainerTipA: "Entrena Experto (225) al skill 125 y nv.20.",
+          trainerTipH: "Entrena Experto (225) al skill 125 y nv.20.",
+          expertTip: "La fórmula de skill desollable es: Nivel máximo del mob = floor(Skill / 5). Sube primero con mobs nv.20–26.",
+          yields: [[2319, 130], [4232, 16]] },
+        { id: "s3", tierName: "Experto", charLvl: "Nv. 30–45", gatherFrom: 150, gatherTo: 225, craftFrom: 150, craftTo: 225,
+          targets: "Cuero pesado y Cuero grueso (tigres, panteras, tortugas, yetis)",
+          zonesA: [{ id: "stv", note: "Campamento Nesingwary: el paraíso del desuello 30–42" }, { id: "arathi", note: "Raptores de Witherbark y tierras centrales" }, { id: "feralas", note: "Yetis y lobos en el oeste" }],
+          zonesH: [{ id: "stv", note: "Tigres y panteras al norte de Grom'gol" }, { id: "thousand_needles", note: "Tortugas/basiliscos de las Salinas" }, { id: "feralas", note: "Cuevas de yetis cerca de Mojache" }],
+          trainerTipA: "Entrena Artesano (300) al skill 200 y nv.35.",
+          trainerTipH: "Entrena Artesano (300) al skill 200 y nv.35.",
+          expertTip: "Tuercespina + Salinas de Mil Agujas + Yetis de Feralas te dan el 100% del Cuero pesado/grueso mientras subes de nivel.",
+          yields: [[4234, 145], [4304, 110], [4235, 14]] },
+        { id: "s4", tierName: "Artesano", charLvl: "Nv. 45–60", gatherFrom: 225, gatherTo: 300, craftFrom: 225, craftTo: 300,
+          targets: "Cuero basto (Rugged), Escamas de demosaurio",
+          zonesA: [{ id: "ungoro", note: "Bestias y demosaurios (oro altísimo en escamas)" }, { id: "winterspring", note: "Yetis de Colinas Cardo Hielo (spawn rapidísimo)" }, { id: "tanaris", note: "Tortugas y gusanos del sur" }],
+          zonesH: [{ id: "winterspring", note: "Cuevas de yetis cerca de Vista Eterna" }, { id: "ungoro", note: "Raptors, gorilas y demosaurios" }, { id: "tanaris", note: "Costa y dunas del sur" }],
+          trainerTipA: "Lleva encantamiento +5 Desuello o Pip's Skinner para desollar jefes nv.62+.",
+          trainerTipH: "Las Escamas de demosaurio de Un'Goro son de los drops mejor pagados de Classic.",
+          expertTip: "Los yetis de Cuna del Invierno caen rápido y sueltan Cuero basto casi al 100%, ideal para 250–300 en Peletería.",
+          yields: [[8170, 180], [8171, 14]] },
+      ],
+      fishing: [
+        { id: "f1", tierName: "Aprendiz", charLvl: "Nv. 1–16", gatherFrom: 1, gatherTo: 75, craftFrom: 1, craftTo: 75,
+          targets: "Pez pequeño brillante, Caballa arco iris",
+          zonesA: [{ id: "elwynn", note: "Lago Cristal junto a Villadorada" }, { id: "darkshore", note: "Muelle de Auberdine" }, { id: "dun_morogh", note: "Lago Helado" }],
+          zonesH: [{ id: "durotar", note: "Costa de Sen'jin y ríos" }, { id: "tirisfal", note: "Lago Aguasclaras" }, { id: "mulgore", note: "Lago Stonebull en Poblado Pezuña" }],
+          trainerTipA: "Compra Caña y Cebo brillante (+25) en el vendedor junto al lago.",
+          trainerTipH: "Compra Caña y Cebo brillante (+25) para evitar peces escapados.",
+          expertTip: "Cada pez pescado en 1–75 sube Cocina al instante con las recetas iniciales de 1 cobre.",
+          yields: [[6291, 55], [6303, 25]] },
+        { id: "f2", tierName: "Oficial", charLvl: "Nv. 16–30", gatherFrom: 75, gatherTo: 150, craftFrom: 75, craftTo: 150,
+          targets: "Pargo de quijada larga, Bagre bigotudo, Deviate Fish",
+          zonesA: [{ id: "loch_modan", note: "Orillas del gran lago" }, { id: "redridge", note: "Lago Everstill junto al muelle" }, { id: "wetlands", note: "Puerto Menethil" }],
+          zonesH: [{ id: "barrens", note: "Los 3 Oasis (Deviate Fish para Savory Delight)" }, { id: "hillsbrad", note: "Río y costas de Costasur" }, { id: "stonetalon", note: "Lago Mirkfallon" }],
+          trainerTipA: "Entrena Oficial al 50 y compra Experto en Pesca (libro de Nat Pagle / Bahía del Botín).",
+          trainerTipH: "En Los Baldíos puedes pescar Pez descarriado (Savory Deviate Delight) y venderlo muy caro en AH.",
+          expertTip: "Aplica cebos de +50 siempre para pescar en zonas de skill más alto sin penalización.",
+          yields: [[6289, 55], [6308, 45], [6361, 20]] },
+        { id: "f3", tierName: "Experto", charLvl: "Nv. 30–45", gatherFrom: 150, gatherTo: 225, craftFrom: 150, craftTo: 225,
+          targets: "Trucha cabeza mitril, Bacalao escamarroca",
+          zonesA: [{ id: "stv", note: "Bahía del Botín y costa oeste" }, { id: "swamp_sorrows", note: "Playas de Costa Bruma" }, { id: "desolace", note: "Costa oeste y Nasas" }],
+          zonesH: [{ id: "stv", note: "Muelle de Grom'gol y Bahía del Botín" }, { id: "swamp_sorrows", note: "Costa Bruma al este de Rocal" }, { id: "desolace", note: "Puerto de Cazador Sombrío" }],
+          trainerTipA: "Misión de Artesano (225→300) con Nat Pagle en Marjal Revolcafango al nv.35.",
+          trainerTipH: "Misión de Artesano (225→300) con Nat Pagle en Marjal Revolcafango al nv.35.",
+          expertTip: "Usa Atractor de peces acuadinámico (+100 Pesca) en zonas 35+ para evitar que se escape la captura.",
+          yields: [[8365, 55], [6362, 45], [4603, 35]] },
+        { id: "f4", tierName: "Artesano", charLvl: "Nv. 45–60", gatherFrom: 225, gatherTo: 300, craftFrom: 225, craftTo: 300,
+          targets: "Pargo nocturno, Calamar invernal, Salmón solescama, Anguila piedra",
+          zonesA: [{ id: "tanaris", note: "Playas de Bonvapor: Solescama y Calamar" }, { id: "azshara", note: "Bahía de las Tormentas: máximo nivel de pesca" }, { id: "feralas", note: "Río Verdantis y costa de Plumaluna" }],
+          zonesH: [{ id: "tanaris", note: "Puerto Bonvapor y Land's End" }, { id: "azshara", note: "Bahía de las Tormentas (Anguila y Esencias)" }, { id: "feralas", note: "Río Verdantis junto a Mojache" }],
+          trainerTipA: "En 250–300 necesitas ~10 capturas por punto de habilidad.",
+          trainerTipH: "En Forever AH las Anguilas Piedra y Solescama se venden rápido para consumibles de raid.",
+          expertTip: "Pargo nocturno sale mejor de 18:00 a 06:00 servidor; Salmón solescama de 12:00 a 18:00.",
+          yields: [[13759, 45], [13755, 35], [13760, 40], [13754, 30]] },
+      ],
+      cloth_drops: [
+        { id: "c1", tierName: "Aprendiz", charLvl: "Nv. 5–16", gatherFrom: 1, gatherTo: 75, craftFrom: 1, craftTo: 75,
+          targets: "Paño de lino (Linen Cloth) · Humanoides nv. 5–16",
+          zonesA: [{ id: "elwynn", note: "Defias y Gnolls en Fargodeep / Norte" }, { id: "darkshore", note: "Nagas y sátiros costeros" }, { id: "dun_morogh", note: "Troggs y enanos hielo" }],
+          zonesH: [{ id: "tirisfal", note: "Cruzada Escarlata y Molinos Agamand" }, { id: "durotar", note: "Kul Tiras de Tiragarde y Roca Cráneo" }, { id: "barrens", note: "Piratas de Trinquete y jabaespines" }],
+          trainerTipA: "Entrena Oficial (150) al skill 50 y nv.10.",
+          trainerTipH: "Entrena Oficial (150) al skill 50 y nv.10.",
+          expertTip: "Los campamentos humanoides con respawn rápido de nivel 10–15 duplican el ratio de Lino por hora.",
+          yields: [[2589, 180]] },
+        { id: "c2", tierName: "Oficial", charLvl: "Nv. 16–28", gatherFrom: 75, gatherTo: 145, craftFrom: 75, craftTo: 145,
+          targets: "Paño de lana (Wool Cloth) · Humanoides nv. 16–28",
+          zonesA: [{ id: "wetlands", note: "Gnolls Mosshide y orcos de Dun Modr" }, { id: "redridge", note: "Orcos Roca Negra en el norte/este" }, { id: "duskwood", note: "Skeletos y Worgen" }],
+          zonesH: [{ id: "hillsbrad", note: "Granjeros de Trabalomas y Durnholde" }, { id: "barrens", note: "Jabaespines del sur y Bael Modan" }, { id: "stonetalon", note: "Campamento Ventura" }],
+          trainerTipA: "Minas de la Muerte y Mazmorras de Ventormenta sueltan sacos enormes de Lana.",
+          trainerTipH: "Monasterio Escarlata (Cementerio) y Trabalomas cubren toda la Lana.",
+          expertTip: "Convierte toda la Lana en Madejas antes de crear piezas para aprovechar cada punto naranja.",
+          yields: [[2592, 160]] },
+        { id: "c3", tierName: "Experto", charLvl: "Nv. 28–40", gatherFrom: 145, gatherTo: 210, craftFrom: 145, craftTo: 210,
+          targets: "Paño de seda (Silk Cloth) · Humanoides nv. 28–40",
+          zonesA: [{ id: "arathi", note: "Stromgarde y sindicato en Northfold" }, { id: "stv", note: "Trolls de Zul'Kunda y piratas de Bahía" }, { id: "desolace", note: "Centauros Gelkis/Magram" }],
+          zonesH: [{ id: "arathi", note: "Stromgarde, trolls Witherbark y ogros" }, { id: "stv", note: "Piratas Velasangre al sur" }, { id: "thousand_needles", note: "Tauren Grimtotem" }],
+          trainerTipA: "Entrena Artesano (300) al skill 200 y nv.35.",
+          trainerTipH: "Entrena Artesano (300) al skill 200 y nv.35.",
+          expertTip: "Monasterio Escarlata (Armería / Catedral) es el farm de Seda más rápido de Classic.",
+          yields: [[4306, 220]] },
+        { id: "c4", tierName: "Experto+", charLvl: "Nv. 40–50", gatherFrom: 210, gatherTo: 255, craftFrom: 210, craftTo: 255,
+          targets: "Paño de tejido mágico (Mageweave) · Humanoides nv. 40–50",
+          zonesA: [{ id: "tanaris", note: "Piratas de Lost Rigger Cove y Zul'Farrak" }, { id: "hinterlands", note: "Trolls de Jintha'Alor" }, { id: "feralas", note: "Gnoll/Ogres alrededor de Dire Maul" }],
+          zonesH: [{ id: "tanaris", note: "Lost Rigger Cove al sureste de Bonvapor" }, { id: "hinterlands", note: "Aldea y templo de Jintha'Alor" }, { id: "azshara", note: "Elfos y sátiros de Eldarath" }],
+          trainerTipA: "Zul'Farrak y Piratas de Tanaris sueltan Mageweave casi en cada pull.",
+          trainerTipH: "Tanaris (piratas al sureste) tiene respawn instantáneo y cofre tras cofre de Mageweave.",
+          expertTip: "Saca también Heavy/Mageweave Bandages si llevas Primeros Auxilios en paralelo.",
+          yields: [[4338, 180]] },
+        { id: "c5", tierName: "Artesano", charLvl: "Nv. 50–60", gatherFrom: 255, gatherTo: 300, craftFrom: 255, craftTo: 300,
+          targets: "Paño rúnico (Runecloth) · Humanoides nv. 50–60",
+          zonesA: [{ id: "epl", note: "Cruzada Escarlata en Mano de Tyr y Stratholme" }, { id: "winterspring", note: "Fúrbolgs de Timbermaw y demonios sur" }, { id: "azshara", note: "Elfos de Sangre y Naga" }],
+          zonesH: [{ id: "epl", note: "Campamentos Escarlata en el este/sur" }, { id: "winterspring", note: "Aldea Nevada al oeste de Vista Eterna" }, { id: "ungoro", note: "Cultistas al sureste" }],
+          trainerTipA: "Mano de Tyr en Tierras de la Peste del Este es top tanto en Runecloth como en oro bruto.",
+          trainerTipH: "Scholomance / Stratholme / Mano de Tyr aseguran Paño rúnico sin gastar en AH.",
+          expertTip: "Guarda parte del Paño rúnico para bolsas (Runecloth Bag) y recetas de alto valor post-280.",
+          yields: [[14047, 200]] },
+      ],
+      disenchant: [
+        { id: "d1", tierName: "Aprendiz", charLvl: "Nv. 5–20", gatherFrom: 1, gatherTo: 75, craftFrom: 1, craftTo: 75,
+          targets: "Equipo verde nv. 5–20 → Strange Dust & Lesser Magic Essence",
+          zonesA: [{ id: "elwynn", note: "Minas/Defias y Minas de la Muerte" }, { id: "wetlands", note: "Humanoides de nivel 18–22" }],
+          zonesH: [{ id: "durotar", note: "Cueva Sima Ígnea (RFC) y misiones" }, { id: "barrens", note: "Cuevas de los Lamentos (WC) · verdes constantes" }],
+          trainerTipA: "Desencantar requiere Encantamiento 1 y personaje nv. 5.",
+          trainerTipH: "Desencantar requiere Encantamiento 1 y personaje nv. 5.",
+          expertTip: "Si activas 'Desencantar 1–50' o usas verdes BoE baratos de AH (<15s), subes los primeros niveles casi gratis.",
+          yields: [[10940, 100], [10938, 28]] },
+        { id: "d2", tierName: "Oficial", charLvl: "Nv. 20–30", gatherFrom: 75, gatherTo: 150, craftFrom: 75, craftTo: 150,
+          targets: "Equipo verde nv. 21–30 → Soul Dust & Lesser Astral Essence",
+          zonesA: [{ id: "wetlands", note: "Mazmorras de Ventormenta / Gnomeregan" }, { id: "hillsbrad", note: "Drops verdes nv. 22–29" }],
+          zonesH: [{ id: "hillsbrad", note: "Horado Rajacieno (RFK) y Trabalomas" }, { id: "ashenvale", note: "Cavernas de Brazanegra (BFD)" }],
+          trainerTipA: "Al skill 75 ya necesitas Soul Dust (verdes ilvl 26–35).",
+          trainerTipH: "En Forever, cualquier pieza verde de misión que no equipes desencántala al instante.",
+          expertTip: "Compara el precio de venta al NPC vs polvo en AH: las armas suelen dar más esencias (y suben mucho valor).",
+          yields: [[11083, 95], [10998, 22], [11082, 18]] },
+        { id: "d3", tierName: "Experto", charLvl: "Nv. 30–42", gatherFrom: 150, gatherTo: 225, craftFrom: 150, craftTo: 225,
+          targets: "Equipo verde nv. 31–42 → Vision Dust & Mystic Essence",
+          zonesA: [{ id: "stv", note: "Trolls/Piratas + Monasterio Escarlata" }, { id: "arathi", note: "Stromgarde y cofres" }],
+          zonesH: [{ id: "stv", note: "Tuercespina + Monasterio Escarlata (SM)" }, { id: "badlands", note: "Uldaman (ilvl 38–45)" }],
+          trainerTipA: "Entrena Artesano con Annora dentro de Uldaman (o tu instructor en ciudades de Forever).",
+          trainerTipH: "SM Catedral/Armería produce decenas de verdes para Vision Dust.",
+          expertTip: "Usa nuestro preset ✨ Shuffle DE en la pestaña 2 para ver qué equipo crafteable sale más barato fabricar y desencantar.",
+          yields: [[11137, 100], [11134, 24], [11135, 20]] },
+        { id: "d4", tierName: "Experto+", charLvl: "Nv. 42–50", gatherFrom: 225, gatherTo: 265, craftFrom: 225, craftTo: 265,
+          targets: "Equipo verde nv. 43–50 → Dream Dust & Nether Essence",
+          zonesA: [{ id: "tanaris", note: "Zul'Farrak y Maraudon" }, { id: "feralas", note: "Dire Maul exterior y yetis" }],
+          zonesH: [{ id: "tanaris", note: "Zul'Farrak (verdes ilvl 44–50)" }, { id: "hinterlands", note: "Jintha'Alor" }],
+          trainerTipA: "Dream Dust y Greater Nether Essence tienen alta demanda en 225–265.",
+          trainerTipH: "Guarda las Large Radiant / Small Brilliant Shards si planeas recetas de armas.",
+          expertTip: "Las armaduras verdes ilvl 41–50 dan de 2 a 5 Dream Dust con alta eficiencia.",
+          yields: [[11176, 90], [11174, 22], [11175, 18]] },
+        { id: "d5", tierName: "Artesano", charLvl: "Nv. 50–60", gatherFrom: 265, gatherTo: 300, craftFrom: 265, craftTo: 300,
+          targets: "Equipo verde/azul nv. 51–60 → Illusion Dust, Eternal Essence, Shards",
+          zonesA: [{ id: "epl", note: "Stratholme, Scholomance y Mano de Tyr" }, { id: "winterspring", note: "Élite azul y cofres de Cuna del Invierno" }],
+          zonesH: [{ id: "epl", note: "Stratholme / Scholomance / Mano de Tyr" }, { id: "ungoro", note: "Drops de élite y recompensas" }],
+          trainerTipA: "Skill 265–300 consume Illusion Dust y Greater Eternal Essence.",
+          trainerTipH: "A partir del 285 muchos encantamientos de arma/capa se venden con margen neto positivo.",
+          expertTip: "Haz el Shuffle de Sastrería/Peletería ilvl 50+ si Illusion Dust está caro en subasta.",
+          yields: [[16204, 65], [16202, 18], [16203, 14]] },
+      ],
+    };
+
+    function renderZoneMapSvg(zoneId, gatherType = "default") {
+      const z = ZONE_MAPS[zoneId];
+      if (!z) return `<div class="atlas-map-wrap p-3 text-xs text-[var(--muted-foreground)]">Mapa táctico no disponible para ${esc(zoneId)}.</div>`;
+      const route = z.routes?.[gatherType] || z.routes?.default || { loop: [], spots: [], note: "" };
+      const px = (x) => (x * 2.6).toFixed(1);
+      const py = (y) => (y * 1.75).toFixed(1);
+      const ptsStr = (arr) => arr.map(([x, y]) => `${px(x)},${py(y)}`).join(" ");
+      const polyPath = (arr) => arr.length ? ("M" + arr.map(([x, y], i) => `${i ? "L" : ""}${px(x)},${py(y)}`).join(" ") + " Z") : "";
+
+      const gridLines = [25, 50, 75].map(v => `
+        <line x1="${px(v)}" y1="0" x2="${px(v)}" y2="175" stroke="currentColor" stroke-opacity="0.09" stroke-dasharray="2 3" />
+        <line x1="0" y1="${py(v)}" x2="260" y2="${py(v)}" stroke="currentColor" stroke-opacity="0.09" stroke-dasharray="2 3" />
+        <text x="${px(v)}" y="10" text-anchor="middle" fill="currentColor" fill-opacity="0.32" font-size="7.5" font-family="monospace">${v}</text>
+      `).join("");
+
+      const landPath = polyPath(z.land || []);
+      const waterSvgs = (z.water || []).map(w =>
+        `<path d="${polyPath(w)}" fill="var(--secondary, #689fd6)" fill-opacity="0.18" stroke="var(--secondary, #689fd6)" stroke-opacity="0.38" stroke-width="0.9" />`
+      ).join("");
+
+      const loopLine = route.loop?.length >= 2
+        ? `<polyline points="${ptsStr(route.loop)}" fill="none" stroke="var(--primary, #39a9a8)" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" />`
+        : "";
+
+      const hubSvgs = (z.hubs || []).map(([x, y, label, fac]) => {
+        const cx = px(x), cy = py(y);
+        const col = fac === "A" ? "#4b8fd4" : (fac === "H" ? "#c9544d" : "var(--warning, #d99b38)");
+        const anchor = x > 70 ? "end" : (x < 30 ? "start" : "middle");
+        const dx = x > 70 ? -6 : (x < 30 ? 6 : 0);
+        const dy = y < 18 ? 11 : -6;
+        return `
+          <rect x="${(Number(cx) - 3).toFixed(1)}" y="${(Number(cy) - 3).toFixed(1)}" width="6" height="6" rx="1.2" fill="${col}" stroke="var(--card, #141c21)" stroke-width="1" />
+          <text x="${(Number(cx) + dx).toFixed(1)}" y="${(Number(cy) + dy).toFixed(1)}" text-anchor="${anchor}" fill="currentColor" fill-opacity="0.72" font-size="7.8" font-weight="600">${esc(label)}</text>
+        `;
+      }).join("");
+
+      const spotSvgs = (route.spots || []).map(([x, y, label], idx) => {
+        const cx = Number(px(x)), cy = Number(py(y));
+        const anchor = x > 72 ? "end" : (x < 28 ? "start" : "middle");
+        const dy = y > 78 ? -9 : 13;
+        return `
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.5" fill="var(--primary, #39a9a8)" stroke="var(--card, #141c21)" stroke-width="1.3" />
+          <text x="${cx.toFixed(1)}" y="${(cy + 2.6).toFixed(1)}" text-anchor="middle" fill="var(--primary-foreground, #071718)" font-size="7.5" font-weight="800" font-family="monospace">${idx + 1}</text>
+          <text x="${cx.toFixed(1)}" y="${(cy + dy).toFixed(1)}" text-anchor="${anchor}" fill="var(--foreground, #e5edf2)" font-size="7.8" font-weight="700" paint-order="stroke" stroke="var(--card, #141c21)" stroke-width="2.5">${esc(label)}</text>
+        `;
+      }).join("");
+
+      const wayCmds = [`# ${z.name} (${z.lvl})`, ...(route.spots || []).map(([x, y, lbl]) => `/way ${x} ${y} ${lbl}`)].join("\n");
+      const spotChips = (route.spots || []).map(([x, y, lbl], idx) =>
+        `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[10.5px] font-mono tabular"><b class="text-[var(--primary)]">${idx + 1}.</b> ${esc(lbl)} <span class="opacity-70">(${x},${y})</span></span>`
+      ).join("");
+
+      return `
+        <div class="atlas-map-wrap p-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-1.5 font-semibold">
+              <span class="text-[var(--primary)]">🗺️ ${esc(z.name)}</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[10px] font-mono tabular">Mobs ${esc(z.lvl)}</span>
+              <span class="text-[10.5px] text-[var(--muted-foreground)] hidden sm:inline">${esc(z.continent)}</span>
+            </div>
+            <button data-copy-way="${esc(wayCmds)}" class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-[10.5px] font-semibold cursor-pointer transition">📋 Copiar /way TomTom</button>
+          </div>
+          <svg viewBox="0 0 260 175" class="w-full h-44 sm:h-48 rounded-lg bg-[var(--background)]/75 border border-[var(--border)]/70 select-none text-[var(--foreground)]">
+            ${gridLines}
+            ${waterSvgs}
+            ${landPath ? `<path d="${landPath}" fill="var(--content, #1b252c)" fill-opacity="0.72" stroke="var(--border-accent, #3d5260)" stroke-width="1.3" stroke-linejoin="round" />` : ""}
+            ${loopLine}
+            ${hubSvgs}
+            ${spotSvgs}
+          </svg>
+          <div class="flex flex-wrap gap-1">${spotChips}</div>
+          ${route.note ? `<div class="text-[11px] text-[var(--muted-foreground)] leading-snug"><b class="text-[var(--foreground)]">Ruta táctica:</b> ${esc(route.note)}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function wireZoneMapCopyButtons(container) {
+      if (!container) return;
+      container.querySelectorAll("button[data-copy-way]").forEach(btn => {
+        btn.onclick = () => {
+          const txt = btn.dataset.copyWay || "";
+          if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(txt).catch(() => {});
+          }
+          const prev = btn.textContent;
+          btn.textContent = "✓ /way copiado";
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        };
+      });
+    }
     const PROF_SPECS = {
       blacksmithing: [
         { id: "armorsmith", label: "🛡️ Armorsmith (Armaduras)" },
@@ -1114,6 +1864,12 @@
 
     const hasSharedRouteHash = Boolean(typeof location !== "undefined" && location.hash && location.hash.startsWith("#route="));
     const hasSavedRouteConfig = Boolean(persistedRoute && persistedRoute.prof);
+    const VALID_COMPANIONS = new Set(["none", "mining", "herbalism", "skinning", "fishing", "cloth_drops", "disenchant"]);
+    const initProf = PROF_BY_SLUG[persistedRoute.prof] ? persistedRoute.prof : "tailoring";
+    const initSupply = persistedRoute.supplyMode === "self_found" ? "self_found" : "ah";
+    const initCompanion = VALID_COMPANIONS.has(persistedRoute.gatherCompanion)
+      ? persistedRoute.gatherCompanion
+      : (initSupply === "self_found" ? (CRAFT_PAIR_MAP[initProf]?.source || "none") : "none");
 
     const state = {
       house: HOUSE_LABELS[persisted.house] ? persisted.house : "22",
@@ -1123,7 +1879,7 @@
         wizardOpen: !hasSharedRouteHash,
         wizardStep: 1,
         quickControlsOpen: false,
-        prof: PROF_BY_SLUG[persistedRoute.prof] ? persistedRoute.prof : "tailoring",
+        prof: initProf,
         from: persistedRoute.from ?? 1,
         to: persistedRoute.to ?? 300,
         charLevel: persistedRoute.charLevel ?? 60,
@@ -1138,7 +1894,10 @@
         shopConf: persistedRoute.shopConf || "p85",
         excludeReqInf: persistedRoute.excludeReqInf ?? true,
         excludeCooldowns: persistedRoute.excludeCooldowns ?? true,
-        supplyMode: persistedRoute.supplyMode === "self_found" ? "self_found" : "ah",
+        supplyMode: initSupply,
+        gatherCompanion: initCompanion,
+        dualViewMode: persistedRoute.dualViewMode === "classic" ? "classic" : "dual",
+        selectedPhaseZone: {},
         profSpec: persistedRoute.profSpec || "none",
         dedicatedStudyDays: persistedRoute.dedicatedStudyDays ?? 0,
         useDisenchant1to50: persistedRoute.useDisenchant1to50 ?? false,
@@ -1217,6 +1976,8 @@
         excludeReqInf: r.excludeReqInf,
         excludeCooldowns: r.excludeCooldowns,
         supplyMode: r.supplyMode,
+        gatherCompanion: r.gatherCompanion,
+        dualViewMode: r.dualViewMode,
         profSpec: r.profSpec,
         dedicatedStudyDays: r.dedicatedStudyDays,
         useDisenchant1to50: r.useDisenchant1to50,
@@ -2042,8 +2803,13 @@
       const isSafeMode = cfg.algo === "safe_margin";
       const isMinCrafts = cfg.algo === "min_crafts";
       const isCheapLevel = cfg.algo === "cheap_level";
-      const isSelfFound = cfg.supplyMode === "self_found" && Boolean(CRAFT_PAIR_MAP[cfg.prof]);
       const pairInfo = CRAFT_PAIR_MAP[cfg.prof] || null;
+      const isSelfFound = cfg.supplyMode === "self_found" && Boolean(pairInfo);
+      const effectiveCompanion = isSelfFound
+        ? (pairInfo?.source || "none")
+        : ((cfg.gatherCompanion && cfg.gatherCompanion !== "none" && cfg.gatherCompanion !== pairInfo?.source) ? cfg.gatherCompanion : "none");
+      const isNaturalPair = Boolean(effectiveCompanion !== "none" && effectiveCompanion === pairInfo?.source);
+      const isDualRoute = Boolean(effectiveCompanion !== "none" && EXPERT_GATHER_PHASES[effectiveCompanion]);
       const applyBarter = Number(cfg.bartering || 0) > 0;
       const includeDeposit = cfg.sellMode === "ah";
       const userFaction = HOUSE_LABELS[state.house]?.faction || null;
@@ -3143,6 +3909,10 @@
         guide: cfg.prof === "mining" ? (DATA.gatheringGuides?.mining || null) : null,
         isSelfFound,
         pairInfo,
+        gatherCompanion: effectiveCompanion,
+        isNaturalPair,
+        isDualRoute,
+        companionMeta: GATHER_COMPANION_META[effectiveCompanion] || null,
         supplyMode: cfg.supplyMode,
         profSpec: cfg.profSpec,
         start,
@@ -3207,6 +3977,8 @@
 
     function renderHeader() {
       crateRatesCache.clear();
+      const hFaction = HOUSE_LABELS[state.house]?.faction === "Alliance" ? "alliance" : "horde";
+      document.documentElement?.setAttribute?.("data-faction", hFaction);
       $("header-logo").innerHTML = `<img src="${iconSrc(136249)}" class="w-full h-full object-cover" alt="WoW Forever" />`;
       $("sel-house").value = state.house;
       $("sel-metric").value = String(state.metric);
@@ -3271,6 +4043,20 @@
       $("view-prices").classList.toggle("hidden", state.tab !== "prices");
     }
 
+    function applyGatherCompanion(compId) {
+      const cfg = state.route;
+      const clean = VALID_COMPANIONS.has(compId) ? compId : "none";
+      const natural = CRAFT_PAIR_MAP[cfg.prof]?.source || "none";
+      cfg.gatherCompanion = clean;
+      if (clean === "none") {
+        cfg.supplyMode = "ah";
+      } else if (clean === natural) {
+        cfg.supplyMode = "self_found";
+      } else {
+        cfg.supplyMode = "ah";
+      }
+    }
+
     function syncRouteControls() {
       const cfg = state.route;
       $("r-from").value = cfg.from;
@@ -3282,15 +4068,32 @@
       $("r-rank-cap-pill").className = cap < cfg.to ? "text-[11px] text-[var(--warning)] font-semibold" : "text-[11px] text-[var(--muted-foreground)]";
 
       const isPureGather = Boolean(GATHER_BY_SLUG[cfg.prof] && cfg.prof !== "mining");
+      const pairInfo = CRAFT_PAIR_MAP[cfg.prof];
       const supplyWrap = $("r-supply-wrap");
       const supplySel = $("r-supply-mode");
       if (supplyWrap && supplySel) {
-        supplyWrap.classList.toggle("hidden", isPureGather || !CRAFT_PAIR_MAP[cfg.prof]);
+        supplyWrap.classList.toggle("hidden", isPureGather || !pairInfo);
         const sfOpt = supplySel.querySelector('option[value="self_found"]');
-        if (sfOpt && CRAFT_PAIR_MAP[cfg.prof]) {
-          sfOpt.textContent = CRAFT_PAIR_MAP[cfg.prof].label;
+        if (sfOpt && pairInfo) {
+          sfOpt.textContent = pairInfo.label;
         }
         supplySel.value = cfg.supplyMode === "self_found" ? "self_found" : "ah";
+      }
+
+      const compWrap = $("r-companion-wrap");
+      const compSel = $("r-gather-companion");
+      if (compWrap && compSel) {
+        compWrap.classList.toggle("hidden", isPureGather);
+        const natSrc = pairInfo?.source || "none";
+        compSel.querySelectorAll("option").forEach(opt => {
+          if (opt.value === "cloth_drops" || opt.value === "disenchant") {
+            opt.hidden = opt.value !== natSrc;
+          }
+        });
+        const effComp = cfg.supplyMode === "self_found"
+          ? natSrc
+          : ((cfg.gatherCompanion && cfg.gatherCompanion !== "none" && cfg.gatherCompanion !== natSrc) ? cfg.gatherCompanion : "none");
+        compSel.value = effComp;
       }
 
       const specList = PROF_SPECS[cfg.prof] || [];
@@ -3461,6 +4264,11 @@
         btn.onclick = () => {
           state.route.prof = btn.dataset.rprof;
           if (!PROF_SPECS[state.route.prof]) state.route.profSpec = "none";
+          const nat = CRAFT_PAIR_MAP[state.route.prof]?.source || "none";
+          if (state.route.supplyMode === "self_found") state.route.gatherCompanion = nat;
+          else if ((state.route.gatherCompanion === "cloth_drops" || state.route.gatherCompanion === "disenchant") && state.route.gatherCompanion !== nat) {
+            state.route.gatherCompanion = "none";
+          }
           state.expandedSteps.clear();
           saveRouteConfig();
           renderRoute();
@@ -3547,6 +4355,7 @@
         return;
       }
 
+      const expertPhases = EXPERT_GATHER_PHASES[res.prof] || [];
       let totalEstValue = 0;
       const bracketCards = g.brackets.map((b, idx) => {
         let bVal = 0;
@@ -3565,25 +4374,49 @@
         }).join("");
         totalEstValue += bVal;
         const tip = b.smeltTip || b.lureTip || "";
+        const ph = expertPhases[idx] || expertPhases.find(ep => ep.gatherFrom < b.to && ep.gatherTo > b.from) || null;
+        const facZones = ph ? (userFaction === "Alliance" ? ph.zonesA : ph.zonesH) : [];
+        const pKey = `gather:${res.prof}:${idx}`;
+        const activeZId = (facZones.some(z => z.id === state.route.selectedPhaseZone[pKey]) ? state.route.selectedPhaseZone[pKey] : facZones[0]?.id) || null;
+        const activeZMeta = facZones.find(z => z.id === activeZId);
+
         return `
-          <div class="panel-card p-4 space-y-2.5">
+          <div class="panel-card p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
                 <span class="px-2 py-0.5 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] font-mono tabular text-xs font-bold">${b.from} → ${b.to}</span>
+                ${ph?.charLvl ? `<span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[11px] font-mono tabular">${esc(ph.charLvl)}</span>` : ""}
                 <h3 class="font-bold text-sm">${esc(b.nodes)}</h3>
               </div>
               <span class="text-xs font-semibold text-[var(--success)]">Valor AH est.: ${fmtMoneyPlain(bVal)}</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-              <div class="p-2.5 rounded-xl border ${userFaction === 'Alliance' ? 'bg-[var(--primary)]/5 border-[var(--primary)]/40' : 'bg-[var(--content)]/50 border-[var(--border)]'}">
-                <span class="font-bold">🛡️ Alianza:</span> <span class="text-[var(--muted-foreground)]">${esc(b.zonesA)}</span>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+              <div class="${activeZId ? "lg:col-span-6" : "lg:col-span-12"} space-y-2 text-xs">
+                <div class="p-2.5 rounded-xl border ${userFaction === 'Alliance' ? 'bg-[var(--primary)]/5 border-[var(--primary)]/40 faction-stripe' : 'bg-[var(--content)]/50 border-[var(--border)]'}">
+                  <span class="font-bold">🛡️ Alianza:</span> <span class="text-[var(--muted-foreground)]">${esc(b.zonesA)}</span>
+                </div>
+                <div class="p-2.5 rounded-xl border ${userFaction === 'Horde' ? 'bg-[var(--primary)]/5 border-[var(--primary)]/40 faction-stripe' : 'bg-[var(--content)]/50 border-[var(--border)]'}">
+                  <span class="font-bold">⚔️ Horda:</span> <span class="text-[var(--muted-foreground)]">${esc(b.zonesH)}</span>
+                </div>
+                ${tip ? `<div class="text-xs text-[var(--muted-foreground)]">💡 <b>Consejo Forever:</b> ${esc(tip)}</div>` : ''}
+                ${ph?.expertTip ? `<div class="text-xs text-[var(--muted-foreground)]">🎯 <b>Táctica experta:</b> ${esc(ph.expertTip)}</div>` : ''}
+                ${yieldChips ? `<div class="flex flex-wrap items-center gap-1.5 pt-1"><span class="text-[11px] text-[var(--muted-foreground)] mr-1">Cosecha típica:</span>${yieldChips}</div>` : ''}
               </div>
-              <div class="p-2.5 rounded-xl border ${userFaction === 'Horde' ? 'bg-[var(--primary)]/5 border-[var(--primary)]/40' : 'bg-[var(--content)]/50 border-[var(--border)]'}">
-                <span class="font-bold">⚔️ Horda:</span> <span class="text-[var(--muted-foreground)]">${esc(b.zonesH)}</span>
-              </div>
+              ${activeZId ? `
+                <div class="lg:col-span-6 space-y-2">
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <span class="text-[var(--muted-foreground)] font-semibold mr-0.5">Mapa (${userFaction === "Alliance" ? "Alianza" : "Horda"}):</span>
+                    ${facZones.map(z => `
+                      <button data-gzone-key="${esc(pKey)}" data-gzone-id="${esc(z.id)}" class="px-2 py-1 rounded-lg border cursor-pointer transition ${z.id === activeZId ? "bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)] font-bold" : "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]"}">
+                        ${esc(ZONE_MAPS[z.id]?.name || z.id)}
+                      </button>
+                    `).join("")}
+                  </div>
+                  ${activeZMeta?.note ? `<div class="text-[11px] text-[var(--muted-foreground)] faction-stripe pl-2">${esc(activeZMeta.note)}</div>` : ""}
+                  ${renderZoneMapSvg(activeZId, res.prof)}
+                </div>
+              ` : ""}
             </div>
-            ${tip ? `<div class="text-xs text-[var(--muted-foreground)]">💡 <b>Consejo Forever:</b> ${esc(tip)}</div>` : ''}
-            ${yieldChips ? `<div class="flex flex-wrap items-center gap-1.5 pt-1"><span class="text-[11px] text-[var(--muted-foreground)] mr-1">Cosecha típica:</span>${yieldChips}</div>` : ''}
           </div>
         `;
       }).join("");
@@ -3626,11 +4459,19 @@
       slot.querySelectorAll("[data-open-item]").forEach(el => {
         el.onclick = () => openItemModal(Number(el.dataset.openItem));
       });
+      slot.querySelectorAll("button[data-gzone-key]").forEach(b => {
+        b.onclick = () => {
+          state.route.selectedPhaseZone[b.dataset.gzoneKey] = b.dataset.gzoneId;
+          renderGatherGuide(res);
+        };
+      });
+      wireZoneMapCopyButtons(slot);
       const pairBtn = $("btn-pair-self-found");
       if (pairBtn && pairMeta) {
         pairBtn.onclick = () => {
           state.route.prof = pairMeta.slug;
-          state.route.supplyMode = "self_found";
+          applyGatherCompanion(CRAFT_PAIR_MAP[pairMeta.slug]?.source || res.prof);
+          state.route.dualViewMode = "dual";
           if (!PROF_SPECS[pairMeta.slug]) state.route.profSpec = "none";
           state.expandedSteps.clear();
           saveRouteConfig();
@@ -3819,8 +4660,15 @@
         pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--primary)]/12 border border-[var(--primary)]/35 text-[var(--primary)] font-semibold">Guía de recolección</span>`);
       } else {
         pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--primary)]/12 border border-[var(--primary)]/35 text-[var(--primary)] font-semibold">${esc(ALGO_SHORT_LABELS[cfg.algo] || cfg.algo)}</span>`);
-        if (CRAFT_PAIR_MAP[cfg.prof]) {
-          pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">${cfg.supplyMode === "self_found" ? esc(CRAFT_PAIR_MAP[cfg.prof].short + " (Autoabastecido)") : "🏪 Subasta (AH)"}</span>`);
+        const natSrc = CRAFT_PAIR_MAP[cfg.prof]?.source || "none";
+        const effComp = cfg.supplyMode === "self_found"
+          ? natSrc
+          : ((cfg.gatherCompanion && cfg.gatherCompanion !== "none" && cfg.gatherCompanion !== natSrc) ? cfg.gatherCompanion : "none");
+        if (effComp !== "none" && GATHER_COMPANION_META[effComp]) {
+          const isNat = effComp === natSrc;
+          pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--success)]/12 border border-[var(--success)]/35 text-[var(--success)] font-semibold">${esc(GATHER_COMPANION_META[effComp].label)}${isNat ? " · Autoabastecido" : " · Financiación"}</span>`);
+        } else {
+          pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">🏪 Subasta (AH)</span>`);
         }
         if (cfg.profSpec && cfg.profSpec !== "none") {
           pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">${esc(SPEC_BADGE_MAP[cfg.profSpec]?.label || cfg.profSpec)}</span>`);
@@ -4062,21 +4910,26 @@
         `;
       } else {
         const pairInfo = CRAFT_PAIR_MAP[cfg.prof];
+        const natSrc = pairInfo?.source || "none";
+        const effComp = cfg.supplyMode === "self_found"
+          ? natSrc
+          : ((cfg.gatherCompanion && cfg.gatherCompanion !== "none" && cfg.gatherCompanion !== natSrc) ? cfg.gatherCompanion : "none");
+        const crossCompanions = ["mining", "herbalism", "skinning", "fishing"].filter(c => c !== natSrc && cfg.prof !== c);
         const specs = PROF_SPECS[cfg.prof] || [];
         const supplyDescSf = cfg.prof === "mining"
           ? "Picas tus propias menas y fundes barras mientras avanzas por zonas (sin comprar menas en AH)."
-          : "Aprovechas materiales recogidos en paralelo y reduces al mínimo el oro gastado en Subasta.";
+          : "Hoja de ruta doble: zonas con mapas para recoger los materiales y pasos de crafteo que los consumen.";
         const hLabel = HOUSE_LABELS[state.house]?.label || state.house;
-        const supplySummary = pairInfo
-          ? (cfg.supplyMode === "self_found" ? pairInfo.short + " (Autoabastecido)" : "Subasta (AH)")
-          : "Subasta (AH)";
+        const supplySummary = effComp !== "none" && GATHER_COMPANION_META[effComp]
+          ? `${GATHER_COMPANION_META[effComp].short}${effComp === natSrc ? " (Hoja doble autoabastecida)" : " (Hoja doble + financiación)"}`
+          : "Solo crafteo (Subasta AH)";
 
         bodyHtml = `
           <div class="panel-card p-4 sm:p-6 space-y-5">
             <div class="flex items-center justify-between gap-3">
               <div class="space-y-1">
                 <h3 class="font-display text-base sm:text-lg font-bold">Paso 3 · ¿Cómo prefieres subir ${esc(pMeta.es)}?</h3>
-                <p class="text-xs text-[var(--muted-foreground)]">Elige de dónde salen los materiales y qué debe priorizar el optimizador.</p>
+                <p class="text-xs text-[var(--muted-foreground)]">Combina crafteo y recolección para generar una hoja de ruta doble por zonas y niveles, o usa solo Subasta.</p>
               </div>
               <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold shrink-0">
                 <img src="${iconSrc(pMeta.ic)}" width="20" height="20" class="wow-icon" alt="" />
@@ -4084,21 +4937,34 @@
               </div>
             </div>
 
-            ${pairInfo ? `
-              <div class="space-y-2">
-                <div class="text-xs font-bold">A · Origen de materiales</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <button data-wiz-supply="ah" class="wiz-card ${cfg.supplyMode !== "self_found" ? "wiz-card-active" : ""} p-3.5 text-left space-y-1 cursor-pointer">
-                    <div class="text-xs font-bold">🏪 Comprar en Subasta (AH)</div>
-                    <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">Compras los materiales al mejor precio actual (o vendedor NPC si es más barato).</div>
-                  </button>
-                  <button data-wiz-supply="self_found" class="wiz-card ${cfg.supplyMode === "self_found" ? "wiz-card-active" : ""} p-3.5 text-left space-y-1 cursor-pointer">
-                    <div class="text-xs font-bold">${esc(pairInfo.label)}</div>
+            <div class="space-y-2.5">
+              <div class="text-xs font-bold">A · ¿Complementar con profesión de recolección? (Hoja de ruta doble)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button data-wiz-companion="none" class="wiz-card ${effComp === "none" ? "wiz-card-active" : ""} p-3.5 text-left space-y-1 cursor-pointer">
+                  <div class="text-xs font-bold">🏪 Solo Crafteo (Subasta AH)</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">Ruta directa comprando materiales al mejor precio actual o en vendedor NPC.</div>
+                </button>
+                ${pairInfo ? `
+                  <button data-wiz-companion="${esc(natSrc)}" class="wiz-card ${effComp === natSrc ? "wiz-card-active" : ""} p-3.5 text-left space-y-1 cursor-pointer">
+                    <div class="text-xs font-bold flex items-center justify-between gap-2">
+                      <span>🗺️ Doble · ${esc(pMeta.es)} + ${esc(pairInfo.short)}</span>
+                      <span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--success)]/18 text-[var(--success)] font-semibold">Sinergia</span>
+                    </div>
                     <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${supplyDescSf}</div>
                   </button>
-                </div>
+                ` : ""}
               </div>
-            ` : ""}
+              ${crossCompanions.length ? `
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs">
+                  <span class="text-[11px] text-[var(--muted-foreground)] mr-1">O financia con otra recolección (hoja doble + mapas):</span>
+                  ${crossCompanions.map(cid => {
+                    const cm = GATHER_COMPANION_META[cid];
+                    const on = effComp === cid;
+                    return `<button data-wiz-companion="${cid}" class="px-2.5 py-1 rounded-lg border cursor-pointer transition ${on ? "bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)] font-bold" : "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]"}">${esc(cm.label)}</button>`;
+                  }).join("")}
+                </div>
+              ` : ""}
+            </div>
 
             <div class="space-y-2">
               <div class="text-xs font-bold">B · Objetivo de la ruta</div>
@@ -4189,7 +5055,7 @@
                   ← Volver
                 </button>
                 <button id="wiz-generate-btn" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer shadow-sm">
-                  Ver mi hoja de ruta →
+                  ${effComp !== "none" ? "Ver hoja de ruta doble →" : "Ver mi hoja de ruta →"}
                 </button>
               </div>
             </div>
@@ -4245,6 +5111,11 @@
         b.onclick = () => {
           cfg.prof = b.dataset.wizProf;
           if (!PROF_SPECS[cfg.prof]) cfg.profSpec = "none";
+          const nat = CRAFT_PAIR_MAP[cfg.prof]?.source || "none";
+          if (cfg.supplyMode === "self_found") cfg.gatherCompanion = nat;
+          else if ((cfg.gatherCompanion === "cloth_drops" || cfg.gatherCompanion === "disenchant") && cfg.gatherCompanion !== nat) {
+            cfg.gatherCompanion = "none";
+          }
           state.expandedSteps.clear();
           saveRouteConfig();
           renderRouteWizard();
@@ -4277,9 +5148,10 @@
           renderRouteWizard();
         };
       });
-      slot.querySelectorAll("button[data-wiz-supply]").forEach(b => {
+      slot.querySelectorAll("button[data-wiz-companion]").forEach(b => {
         b.onclick = () => {
-          cfg.supplyMode = b.dataset.wizSupply === "self_found" ? "self_found" : "ah";
+          applyGatherCompanion(b.dataset.wizCompanion);
+          if (cfg.gatherCompanion !== "none") cfg.dualViewMode = "dual";
           saveRouteConfig(); renderRouteWizard();
         };
       });
@@ -4305,6 +5177,203 @@
         cfg.useDisenchant1to50 = Boolean(e.target.checked);
         saveRouteConfig(); renderRouteWizard();
       };
+    }
+
+    function renderDualRoadmap(res) {
+      const dualSlot = $("route-dual-roadmap");
+      if (!dualSlot) return;
+      if (!res || !res.feasible || !res.isDualRoute) {
+        dualSlot.innerHTML = "";
+        dualSlot.classList.add("hidden");
+        return;
+      }
+      const compId = res.gatherCompanion;
+      const allPhases = EXPERT_GATHER_PHASES[compId] || [];
+      const activePhases = allPhases.filter(p => p.craftTo > res.start && p.craftFrom < res.end);
+      const phases = activePhases.length ? activePhases : allPhases.slice(0, 1);
+
+      const phaseStepsMap = new Map(phases.map(p => [p.id, []]));
+      for (let idx = 0; idx < res.steps.length; idx++) {
+        const st = res.steps[idx];
+        let bestPhase = phases[0];
+        let bestScore = -1e9;
+        for (const p of phases) {
+          const ov = Math.min(st.to, p.craftTo) - Math.max(st.from, p.craftFrom);
+          if (ov > 0) {
+            if (ov > bestScore) { bestScore = ov; bestPhase = p; }
+          } else if (bestScore <= 0) {
+            const dist = -Math.min(Math.abs(st.from - p.craftFrom), Math.abs(st.to - p.craftTo));
+            if (dist - 1000 > bestScore) { bestScore = dist - 1000; bestPhase = p; }
+          }
+        }
+        phaseStepsMap.get(bestPhase.id).push({ st, idx });
+      }
+
+      const userFaction = HOUSE_LABELS[state.house]?.faction || "Horde";
+      const compMeta = GATHER_COMPANION_META[compId] || { label: compId, short: compId };
+
+      dualSlot.innerHTML = phases.map((ph, pIdx) => {
+        const entries = phaseStepsMap.get(ph.id) || [];
+        const facZones = userFaction === "Alliance" ? ph.zonesA : ph.zonesH;
+        const pKey = `dual:${res.prof}:${compId}:${ph.id}`;
+        const activeZId = (facZones.some(z => z.id === state.route.selectedPhaseZone[pKey]) ? state.route.selectedPhaseZone[pKey] : facZones[0]?.id) || null;
+        const activeZMeta = facZones.find(z => z.id === activeZId);
+        const trainerTip = userFaction === "Alliance" ? ph.trainerTipA : ph.trainerTipH;
+
+        const phaseMatDemand = new Map();
+        const phaseRanks = [];
+        for (const { st } of entries) {
+          for (const rk of (st.rankBefore || [])) phaseRanks.push(rk);
+          if (!st.isGatherNode && !st.isDisenchantStep) {
+            const mult = st.craftsConf || st.crafts;
+            for (const rg of (st.ev.effReagents || st.ev.reagents || [])) {
+              phaseMatDemand.set(rg.id, (phaseMatDemand.get(rg.id) || 0) + rg.qty * mult);
+            }
+          }
+        }
+
+        let phaseHarvestVal = 0;
+        const yieldChips = (ph.yields || []).map(([id, qty]) => {
+          const info = getItemInfo(id);
+          const ahp = getAhPrice(id) || 0;
+          phaseHarvestVal += ahp * qty;
+          const usedQty = Math.ceil(phaseMatDemand.get(id) || 0);
+          return `
+            <button data-open-item="${id}" data-tip-item="${id}" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-[11px] cursor-pointer transition">
+              <img src="${iconSrc(info.ic)}" width="15" height="15" class="wow-icon" alt="" />
+              <span class="font-mono tabular font-bold">~${qty}×</span>
+              <span class="q-${info.q}">${esc(info.name)}</span>
+              ${(res.isNaturalPair && usedQty > 0) ? `<span class="text-[10px] text-[var(--success)] font-semibold">(usas ~${usedQty})</span>` : (ahp > 0 ? `<span class="text-[10px] text-[var(--muted-foreground)]">(${fmtMoneyPlain(ahp * qty)})</span>` : "")}
+            </button>
+          `;
+        }).join("");
+
+        const stepsHtml = entries.length ? entries.map(({ st, idx }) => {
+          const r = st.ev.r;
+          const cStart = skillColor(r, st.from);
+          const badgeCls = `badge-${cStart}`;
+          const pTxt = st.pStart === st.pEnd ? `${Math.round(st.pStart * 100)}%` : `${Math.round(st.pStart * 100)}%→${Math.round(st.pEnd * 100)}%`;
+          const actionInfo = describeStepAction(st, res, idx);
+          const specB = (r.profSpec && SPEC_BADGE_MAP[r.profSpec]) ? `<span class="text-[10px] px-1.5 py-0.5 rounded ${SPEC_BADGE_MAP[r.profSpec].cls}">${SPEC_BADGE_MAP[r.profSpec].label}</span>` : "";
+          const focusB = r.focus ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">🛠️ ${esc(r.focus)}</span>` : "";
+          const reuseOutB = st.reusedLaterQty > 0.5 ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-medium">📦 Guardas ~${Math.ceil(st.reusedLaterQty)}</span>` : "";
+          const reuseInB = (st.usedFromCraftPool?.length) ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-medium">♻️ Reusa</span>` : "";
+          const gatherInB = (st.usedFromGatherPool?.length) ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] font-medium">⛏️ Mat. propio</span>` : "";
+
+          const rankRow = (st.rankBefore || []).map(rk => `
+            <div class="mb-2 px-2.5 py-1.5 rounded-lg bg-[var(--primary)]/10 border border-[var(--primary)]/30 text-[11px] flex items-center justify-between gap-2">
+              <span><b>SUBIR RANGO:</b> ${esc(rk.name)} (límite ${rk.cap}, PJ nv.${rk.reqLvl})</span>
+              <span class="font-mono font-bold">${rk.effCost > 0 ? fmtMoneyPlain(rk.effCost) : "Gratis"}</span>
+            </div>
+          `).join("");
+
+          const matsLine = st.isGatherNode
+            ? `<span class="text-[var(--success)]">Vetas de campo abierto</span>`
+            : (st.isDisenchantStep
+              ? `<span>Equipo verde nv. 1–20 (~${fmtMoneyPlain(st.ev.matCost)}/u)</span>`
+              : (st.ev.effReagents || st.ev.reagents || []).map(rg => {
+                  const need = Math.ceil(rg.qty * (st.craftsConf || st.crafts));
+                  return `<button data-open-item="${rg.id}" data-tip-item="${rg.id}" class="hover:underline cursor-pointer"><b>${need}×</b> ${esc(rg.info.name)}</button>`;
+                }).join(" · "));
+
+          return `${rankRow}
+            <div class="p-3 rounded-xl bg-[var(--content)]/45 border border-[var(--border)] space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10.5px] font-mono tabular px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-bold">#${idx + 1} · ${st.from}→${st.to}</span>
+                    <button data-open-recipe="${r.s}" ${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} class="font-bold text-xs sm:text-sm q-${r.q} hover:underline text-left cursor-pointer">${esc(r.n)}</button>
+                    <span class="text-[10.5px] px-1.5 py-0.5 rounded ${badgeCls} font-medium">${pTxt}</span>
+                    ${specB}${focusB}${gatherInB}${reuseInB}${reuseOutB}
+                  </div>
+                  <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${matsLine}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-mono tabular font-bold text-xs">×${Math.ceil(st.crafts)}</div>
+                  <div class="text-[11px] font-semibold">${st.netCraft < 0 ? `<span class="text-[var(--success)]">+${fmtMoneyPlain(-st.netCraft)}</span>` : (st.netCraft > 0 ? `<span class="text-[var(--error)]">-${fmtMoneyPlain(st.netCraft)}</span>` : "0c")}</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1 border-t border-[var(--border)]/60">
+                <span class="${actionInfo.tone}">${actionInfo.icon} ${actionInfo.text}</span>
+                ${st.to < 300 ? `<button data-step-done="${st.to}" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] hover:border-[var(--success)] hover:text-[var(--success)] cursor-pointer font-semibold">✓ Ya en ${st.to}</button>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="p-4 rounded-xl bg-[var(--content)]/35 border border-[var(--border)] text-xs text-[var(--muted-foreground)]">Sin crafteos pendientes en este tramo (cubierto por tu habilidad inicial o el paso previo).</div>`;
+
+        return `
+          <div class="panel-card overflow-hidden">
+            <div class="px-4 py-3 bg-[var(--content)]/65 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold">FASE ${pIdx + 1} · ${esc(ph.tierName)}</span>
+                <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[11px] font-mono tabular">👤 ${esc(ph.charLvl)}</span>
+                <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[11px] font-mono tabular">${esc(compMeta.short)} ${ph.gatherFrom}→${ph.gatherTo}</span>
+                <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[11px] font-mono tabular">Crafteo ${ph.craftFrom}→${ph.craftTo}</span>
+                ${phaseRanks.map(rk => `<span class="px-2 py-0.5 rounded bg-[var(--warning)]/15 border border-[var(--warning)]/40 text-[var(--warning)] text-[11px] font-semibold">📘 Entrenar ${esc(rk.name)} (nv.${rk.reqLvl})</span>`).join("")}
+              </div>
+              ${phaseHarvestVal > 0 ? `<span class="text-xs font-semibold text-[var(--success)]">Cosecha fase: ~${fmtMoneyPlain(phaseHarvestVal)} AH</span>` : ""}
+            </div>
+
+            <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <div class="lg:col-span-6 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">1. Dónde recolectar (${userFaction === "Alliance" ? "🛡️ Alianza" : "⚔️ Horda"})</span>
+                  <span class="text-[11px] text-[var(--muted-foreground)]">${esc(ph.targets)}</span>
+                </div>
+
+                ${facZones.length ? `
+                  <div class="flex flex-wrap gap-1.5 text-[11px]">
+                    ${facZones.map(z => {
+                      const zm = ZONE_MAPS[z.id];
+                      const on = z.id === activeZId;
+                      return `<button data-dzone-key="${esc(pKey)}" data-dzone-id="${esc(z.id)}" class="px-2.5 py-1 rounded-lg border cursor-pointer transition ${on ? "bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)] font-bold" : "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]"}">${esc(zm?.name || z.id)}${zm?.lvl ? ` (${zm.lvl})` : ""}</button>`;
+                    }).join("")}
+                  </div>
+                ` : ""}
+
+                ${activeZMeta?.note ? `<div class="text-xs text-[var(--muted-foreground)] faction-stripe pl-2.5 py-0.5">${esc(activeZMeta.note)}</div>` : ""}
+                ${activeZId ? renderZoneMapSvg(activeZId, compId) : ""}
+
+                ${yieldChips ? `<div class="space-y-1 pt-0.5"><div class="text-[11px] font-semibold text-[var(--muted-foreground)]">Botín típico de esta fase:</div><div class="flex flex-wrap gap-1.5">${yieldChips}</div></div>` : ""}
+
+                <div class="p-2.5 rounded-xl bg-[var(--content)]/50 border border-[var(--border)] text-[11px] space-y-1 text-[var(--muted-foreground)]">
+                  <div><b class="text-[var(--foreground)]">🎯 Táctica experta:</b> ${esc(ph.expertTip)}</div>
+                  <div><b class="text-[var(--foreground)]">📘 Instructores:</b> ${esc(trainerTip)}</div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">2. Qué fabricar en esta fase</span>
+                  <span class="text-[11px] text-[var(--muted-foreground)] font-mono tabular">${entries.length} paso(s)</span>
+                </div>
+                <div class="space-y-2">${stepsHtml}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      dualSlot.querySelectorAll("button[data-dzone-key]").forEach(b => {
+        b.onclick = () => {
+          state.route.selectedPhaseZone[b.dataset.dzoneKey] = b.dataset.dzoneId;
+          renderDualRoadmap(res);
+        };
+      });
+      dualSlot.querySelectorAll("[data-open-recipe]").forEach(b => {
+        b.onclick = () => openRecipeModal(Number(b.dataset.openRecipe));
+      });
+      dualSlot.querySelectorAll("[data-open-item]").forEach(b => {
+        b.onclick = () => openItemModal(Number(b.dataset.openItem));
+      });
+      dualSlot.querySelectorAll("button[data-step-done]").forEach(b => {
+        b.onclick = () => {
+          state.route.from = Math.max(1, Math.min(299, Number(b.dataset.stepDone)));
+          saveRouteConfig();
+          renderRoute();
+        };
+      });
+      wireZoneMapCopyButtons(dualSlot);
     }
 
     function renderRoute() {
@@ -4351,7 +5420,11 @@
         $("route-kpis").innerHTML = "";
         $("route-spotlight").innerHTML = "";
         if ($("route-gather-sync-box")) $("route-gather-sync-box").innerHTML = "";
+        if ($("route-funding-banner")) $("route-funding-banner").innerHTML = "";
         if ($("route-ded-study-banner")) $("route-ded-study-banner").innerHTML = "";
+        if ($("route-view-switcher")) $("route-view-switcher").classList.add("hidden");
+        if ($("route-dual-roadmap")) { $("route-dual-roadmap").innerHTML = ""; $("route-dual-roadmap").classList.add("hidden"); }
+        if ($("route-steps-card")) $("route-steps-card").classList.remove("hidden");
         $("route-status-pill").textContent = res.reason === "char_level"
           ? `Nivel de PJ tope ${res.charCap}`
           : `Sin ruta en skill ${res.failedAt}`;
@@ -4454,6 +5527,49 @@
           <div class="text-[11px] text-[var(--muted-foreground)] mt-1">${confShort}${res.rankMilestones.length ? ` · ${res.rankMilestones.length} rango(s)` : ''}${res.intermediatesList.length ? ` · ${res.intermediatesList.length} inter.` : ''}</div>
         </div>
       `;
+
+      const fundingBanner = $("route-funding-banner");
+      if (fundingBanner) {
+        if (res.isDualRoute && !res.isNaturalPair) {
+          const allPh = EXPERT_GATHER_PHASES[res.gatherCompanion] || [];
+          const actPh = allPh.filter(p => p.craftTo > res.start && p.craftFrom < res.end);
+          let totalHarv = 0;
+          for (const ph of actPh) {
+            for (const [id, qty] of (ph.yields || [])) totalHarv += (getAhPrice(id) || 0) * qty;
+          }
+          const combinedNet = totalHarv - res.totalCost;
+          fundingBanner.innerHTML = `
+            <div class="panel-card p-3.5 border-[var(--primary)]/40 bg-[var(--primary)]/[0.04] flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] font-bold">Hoja Doble · Financiación</span>
+                <span>Cosecha est. de <b>${esc(res.companionMeta?.short || res.gatherCompanion)}</b> (${actPh.length} fases): <b class="text-[var(--success)]">+${fmtMoneyPlain(totalHarv)}</b> en tu Subasta AH.</span>
+              </div>
+              <div class="font-semibold">Balance neto combinado: ${fmtMoney(combinedNet, true)}</div>
+            </div>
+          `;
+        } else {
+          fundingBanner.innerHTML = "";
+        }
+      }
+
+      const viewSwitcher = $("route-view-switcher");
+      const showDual = Boolean(res.isDualRoute && state.route.dualViewMode !== "classic");
+      if (viewSwitcher) {
+        viewSwitcher.classList.toggle("hidden", !res.isDualRoute);
+        if (res.isDualRoute) {
+          const bDual = $("btn-view-dual");
+          const bClassic = $("btn-view-classic");
+          if (bDual) bDual.className = `px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${showDual ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
+          if (bClassic) bClassic.className = `px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${!showDual ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
+        }
+      }
+      if ($("route-dual-roadmap")) {
+        $("route-dual-roadmap").classList.toggle("hidden", !showDual);
+        if (showDual) renderDualRoadmap(res);
+      }
+      if ($("route-steps-card")) {
+        $("route-steps-card").classList.toggle("hidden", showDual);
+      }
 
       $("route-status-pill").textContent = state.route.algo === "safe_margin"
         ? `${res.steps.length} pasos · 🔒 ${res.safePoints}/${res.points.length} pts seguros`
@@ -6713,7 +7829,17 @@
       setTimeout(() => { $("btn-share-route").textContent = "🔗 Compartir"; }, 1800);
     };
     $("r-algo").onchange = e => updateRoute(() => { state.route.algo = e.target.value; });
-    if ($("r-supply-mode")) $("r-supply-mode").onchange = e => updateRoute(() => { state.route.supplyMode = e.target.value === "self_found" ? "self_found" : "ah"; });
+    if ($("r-supply-mode")) $("r-supply-mode").onchange = e => updateRoute(() => {
+      state.route.supplyMode = e.target.value === "self_found" ? "self_found" : "ah";
+      state.route.gatherCompanion = state.route.supplyMode === "self_found" ? (CRAFT_PAIR_MAP[state.route.prof]?.source || "none") : "none";
+      if (state.route.gatherCompanion !== "none") state.route.dualViewMode = "dual";
+    });
+    if ($("r-gather-companion")) $("r-gather-companion").onchange = e => updateRoute(() => {
+      applyGatherCompanion(e.target.value);
+      if (state.route.gatherCompanion !== "none") state.route.dualViewMode = "dual";
+    });
+    if ($("btn-view-dual")) $("btn-view-dual").onclick = () => updateRoute(() => { state.route.dualViewMode = "dual"; });
+    if ($("btn-view-classic")) $("btn-view-classic").onclick = () => updateRoute(() => { state.route.dualViewMode = "classic"; });
     if ($("r-prof-spec")) $("r-prof-spec").onchange = e => updateRoute(() => { state.route.profSpec = e.target.value || "none"; });
     if ($("r-ded-study")) $("r-ded-study").onchange = e => updateRoute(() => { state.route.dedicatedStudyDays = Math.max(0, Number(e.target.value) || 0); });
     if ($("r-favor-gold")) $("r-favor-gold").onchange = e => updateRoute(() => { state.route.priceFavorViaCrates = e.target.checked; });
@@ -6885,7 +8011,7 @@
       if (saved === "light") document.documentElement.classList.add("light");
       const btn = document.getElementById("btn-theme-toggle");
       if (btn) {
-        const upd = () => { btn.textContent = document.documentElement.classList.contains("light") ? "🕯️ Obsidiana" : "📜 Pergamino"; };
+        const upd = () => { btn.textContent = document.documentElement.classList.contains("light") ? "🌑 Pizarra" : "🗺️ Atlas claro"; };
         upd();
         btn.onclick = () => {
           document.documentElement.classList.toggle("light");
