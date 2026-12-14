@@ -3094,9 +3094,9 @@
         for (let i = 0; i < allIds.length; i += batchSize) batches.push(allIds.slice(i, i + batchSize));
 
         let doneBatches = 0;
-        for (let i = 0; i < batches.length; i += 2) {
-          const wave = batches.slice(i, i + 2);
-          banner.textContent = `Actualizando mercado #${hk}... (${Math.min((i + wave.length) * batchSize, allIds.length)} / ${allIds.length} ítems${failedBatches ? ` · ${failedBatches} reintento(s) fallido(s)` : ""})`;
+        for (let i = 0; i < batches.length; i += 3) {
+          const wave = batches.slice(i, i + 3);
+          banner.textContent = `Actualizando mercado #${hk}... (${Math.min((i + wave.length) * batchSize, allIds.length)} / ${allIds.length} ítems${failedBatches ? ` · ${failedBatches} lote(s) con fallo` : ""})`;
           await Promise.all(wave.map(async batchIds => {
             try {
               const json = await fetchAhJsonWithRetry(`https://forever-ah.com/v1/houses/${hk}/market?ids=${batchIds.join(",")}&limit=200`, 4, 18000);
@@ -3141,26 +3141,29 @@
         }
 
         let failedCraft = 0;
-        for (const p of PROFS) {
-          banner.textContent = `Actualizando volumen de ventas (${p.name})...`;
-          try {
-            const json = await fetchAhJsonWithRetry(`https://forever-ah.com/v1/houses/${hk}/crafting?profession=${p.id}&limit=1000`, 3, 15000);
-            latestAsOf = pickNewerIso(latestAsOf, json.as_of);
-            latestAsOf = pickNewerIso(latestAsOf, json.house?.last_snapshot);
-            for (const row of (json.rows || [])) {
-              if (row.item?.item_id) {
-                newSold[String(row.item.item_id)] = Math.round((row.sold_per_day || 0) * 100) / 100;
+        for (let i = 0; i < PROFS.length; i += 4) {
+          const wave = PROFS.slice(i, i + 4);
+          banner.textContent = `Actualizando volumen de ventas (${wave.map(p => p.name).join(", ")})...`;
+          await Promise.all(wave.map(async p => {
+            try {
+              const json = await fetchAhJsonWithRetry(`https://forever-ah.com/v1/houses/${hk}/crafting?profession=${p.id}&limit=1000`, 3, 15000);
+              latestAsOf = pickNewerIso(latestAsOf, json.as_of);
+              latestAsOf = pickNewerIso(latestAsOf, json.house?.last_snapshot);
+              for (const row of (json.rows || [])) {
+                if (row.item?.item_id) {
+                  newSold[String(row.item.item_id)] = Math.round((row.sold_per_day || 0) * 100) / 100;
+                }
+              }
+            } catch {
+              failedCraft++;
+              for (const r of DATA.recipes) {
+                if (r.prof !== p.slug || !r.make?.[0]) continue;
+                const sid = String(r.make[0]);
+                if (newSold[sid] === undefined && prevLiveSold[sid] !== undefined) newSold[sid] = prevLiveSold[sid];
               }
             }
-          } catch {
-            failedCraft++;
-            for (const r of DATA.recipes) {
-              if (r.prof !== p.slug || !r.make?.[0]) continue;
-              const sid = String(r.make[0]);
-              if (newSold[sid] === undefined && prevLiveSold[sid] !== undefined) newSold[sid] = prevLiveSold[sid];
-            }
-          }
-          await new Promise(r => setTimeout(r, 100));
+          }));
+          if (i + 4 < PROFS.length) await new Promise(r => setTimeout(r, 100));
         }
 
         const syncedAt = new Date().toISOString();
