@@ -42,8 +42,8 @@
       --link: #2563eb;
     }
     * { box-sizing: border-box; }
-    body { font-size: 13px; }
-    .wow-icon { border-radius: 4px; border: 1px solid var(--border); flex-shrink: 0; background: var(--content); }
+    body { font-size: 13.5px; line-height: 1.45; }
+    .wow-icon { border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; background: var(--content); }
     .q-0 { color: var(--muted-foreground); }
     .q-1 { color: var(--foreground); }
     .q-2 { color: #16a34a; }
@@ -95,24 +95,86 @@
       background-color: var(--card, #ffffff);
       color: var(--foreground, #0f172a);
     }
-    .sign-neg { color: var(--error, #ef4444); font-weight: 900; margin-right: 2px; font-size: 1.1em; }
+    .sign-neg { color: var(--error, #ef4444); font-weight: 900; margin-right: 2px; font-size: 1.08em; }
     .sign-pos { color: var(--success, #22c55e); font-weight: 800; margin-right: 2px; }
     .money-loss {
       display: inline-flex;
       align-items: baseline;
-      padding: 1px 5px;
-      border-radius: 4px;
+      padding: 1px 6px;
+      border-radius: 5px;
       background: rgba(239, 68, 68, 0.12);
       border: 1px solid rgba(239, 68, 68, 0.28);
     }
     .money-gain {
       display: inline-flex;
       align-items: baseline;
-      padding: 1px 5px;
-      border-radius: 4px;
+      padding: 1px 6px;
+      border-radius: 5px;
       background: rgba(34, 197, 94, 0.10);
       border: 1px solid rgba(34, 197, 94, 0.25);
     }
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+    }
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .spotlight-card {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 11%, var(--card)), var(--card) 68%);
+      border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border));
+      border-radius: 16px;
+    }
+    .timeline-node {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+      background: var(--content);
+      color: var(--foreground);
+    }
+    .node-orange { border-color: rgba(234,88,12,.55); background: rgba(234,88,12,.14); color: #ea580c; }
+    .node-yellow { border-color: rgba(202,138,4,.55); background: rgba(202,138,4,.14); color: #ca8a04; }
+    .node-green  { border-color: rgba(22,163,74,.55); background: rgba(22,163,74,.14); color: #16a34a; }
+    .node-grey   { border-color: var(--border); background: var(--content); color: var(--muted-foreground); }
+    html:not(.light) .node-orange { color: #fb923c; }
+    html:not(.light) .node-yellow { color: #facc15; }
+    html:not(.light) .node-green  { color: #4ade80; }
+    .trading-row { transition: background-color 0.12s ease; }
+    .trading-row:hover { background: color-mix(in srgb, var(--content) 65%, transparent); }
+    .trading-row-active {
+      background: color-mix(in srgb, var(--primary) 10%, var(--card)) !important;
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .meter-track {
+      height: 5px;
+      width: 100%;
+      border-radius: 9999px;
+      background: var(--content);
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+    }
+    .meter-fill { height: 100%; border-radius: 9999px; transition: width 0.25s ease; }
+    .popover-menu {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
     /* Authentic WoW In-Game Tooltip */
@@ -121,7 +183,7 @@
       color: #f8fafc;
       border: 1px solid #64748b;
       box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 10px 28px rgba(0,0,0,0.55);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 10px 12px;
       font-size: 12.5px;
       line-height: 1.42;
@@ -146,57 +208,57 @@
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
   <!-- BUILD_STAMP: GH_PAGES_300 -->
-  <div id="app" class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-4">
-    <!-- Top Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div id="header-logo" class="w-9 h-9 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--content)] flex items-center justify-center"></div>
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h1 class="text-base sm:text-lg font-bold tracking-tight">WoW Forever · Optimizador de Profesiones</h1>
-                <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">Habilidad 1–300</span>
-              </div>
-              <p class="text-xs text-[var(--muted-foreground)]">Rutas para subir al menor coste o menos crafteos, rangos, estaciones, intermedios, mecánicas Legacy y análisis anti-picos</p>
-            </div>
+  <div id="app" class="max-w-[1440px] mx-auto px-3 sm:px-6 pb-8 space-y-4">
+    <!-- Top Sticky Header -->
+    <header class="app-header border-b border-[var(--border)] -mx-3 sm:-mx-6 px-3 sm:px-6 py-2.5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <div id="header-logo" class="w-8 h-8 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--content)] flex items-center justify-center shrink-0"></div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight">WoW Forever</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">1–300</span>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <label class="flex items-center gap-1.5 text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1.5">
-            <span class="text-[var(--muted-foreground)]">Servidor EU:</span>
-            <select id="sel-house" class="bg-[var(--content)] font-semibold text-[var(--foreground)] focus:outline-none cursor-pointer">
-              <option value="22">EU Normal · Horda (#114)</option>
-              <option value="18">EU PvP · Alianza (#110)</option>
-            </select>
-          </label>
+        <nav class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--content)] border border-[var(--border)] order-3 lg:order-2 w-full lg:w-auto justify-center" role="tablist">
+          <button data-tab="route" role="tab" aria-selected="true" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer">1. Guía de Subida</button>
+          <button data-tab="profit" role="tab" aria-selected="false" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer">2. Mercado &amp; Rentabilidad</button>
+          <button data-tab="prices" role="tab" aria-selected="false" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer">3. Precios</button>
+        </nav>
 
-          <label class="flex items-center gap-1.5 text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" title="P10 (Precio bajo habitual) evita picos puntuales y precios manipulados mejor que el Mínimo.">
-            <span class="text-[var(--muted-foreground)]">Precio AH:</span>
-            <select id="sel-metric" class="bg-[var(--content)] font-semibold text-[var(--foreground)] focus:outline-none cursor-pointer">
-              <option value="1">Precio bajo habitual (P10)</option>
-              <option value="0">Mínimo actual (Buyout)</option>
-              <option value="2">Mediana</option>
-            </select>
-          </label>
+        <div class="flex flex-wrap items-center gap-1.5 order-2 lg:order-3">
+          <select id="sel-house" aria-label="Servidor EU" class="text-xs font-semibold bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-[var(--foreground)] focus:outline-none cursor-pointer">
+            <option value="22">EU Normal · Horda (#114)</option>
+            <option value="18">EU PvP · Alianza (#110)</option>
+          </select>
+
+          <span id="snapshot-info" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">Snapshot: —</span>
+
+          <details id="hdr-settings-menu" class="relative">
+            <summary title="Ajustes de referencia de precio AH y ediciones manuales" class="list-none px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5">
+              <span>⚙️</span>
+              <span id="hdr-settings-dot" class="hidden w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span>
+            </summary>
+            <div class="popover-menu absolute right-0 mt-1.5 w-72 p-3 space-y-2.5 z-40 text-xs">
+              <div class="font-bold text-[var(--foreground)]">Ajustes de Subasta</div>
+              <label class="block space-y-1">
+                <span class="text-[var(--muted-foreground)] block">Referencia de precio AH:</span>
+                <select id="sel-metric" class="w-full bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 font-semibold text-[var(--foreground)] focus:outline-none cursor-pointer">
+                  <option value="1">Precio bajo habitual (P10)</option>
+                  <option value="0">Mínimo actual (Buyout)</option>
+                  <option value="2">Mediana</option>
+                </select>
+              </label>
+              <p class="text-[11px] text-[var(--muted-foreground)] leading-snug">P10 evita picos puntuales y precios manipulados mejor que el mínimo.</p>
+              <div id="manual-overrides-badge" class="hidden px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--warning)] font-medium"></div>
+            </div>
+          </details>
 
           <button id="btn-theme-toggle" title="Cambiar tema claro/oscuro" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">☀️ Claro</button>
           <button id="btn-sync-api" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition flex items-center gap-1.5 cursor-pointer">
             <span id="sync-spinner" class="hidden animate-spin">⟳</span>
-            <span>Actualizar precios (API)</span>
+            <span>Actualizar precios</span>
           </button>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
-        <nav class="flex flex-wrap gap-1.5" role="tablist">
-          <button data-tab="route" role="tab" aria-selected="true" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer">1. Ruta para Subir (1–300)</button>
-          <button data-tab="profit" role="tab" aria-selected="false" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer">2. Rentabilidad y Crafteos</button>
-          <button data-tab="prices" role="tab" aria-selected="false" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer">3. Materiales y Precios</button>
-        </nav>
-
-        <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
-          <span id="snapshot-info">Snapshot: —</span>
-          <span id="manual-overrides-badge" class="hidden px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--warning)] font-medium"></span>
         </div>
       </div>
 
@@ -204,244 +266,245 @@
       <div id="api-banner" class="hidden text-xs rounded-lg p-2.5 border"></div>
     </header>
 
-    <!-- TAB 1: OPTIMAL LEVELING ROUTE -->
+    <!-- TAB 1: OPTIMAL LEVELING COMPANION -->
     <section id="view-route" class="space-y-4">
-      <div id="route-prof-bar" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"></div>
+      <!-- Clean Profession Selector Strip -->
+      <div id="route-prof-bar" class="flex flex-wrap items-center gap-2"></div>
 
-      <!-- Guided Config Panel (4 clear steps + Advanced) -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
-        <!-- Step 1 & 2: Skill + Character Level + Legacy -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
-          <div class="lg:col-span-6 space-y-1.5">
-            <div class="text-xs font-semibold text-[var(--foreground)]">1. Habilidad actual → objetivo</div>
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="flex items-center gap-1.5 text-xs">
-                <input id="r-from" type="number" min="1" max="299" value="1" class="w-16 px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular" />
-                <span class="text-[var(--muted-foreground)]">→</span>
-                <input id="r-to" type="number" min="2" max="300" value="300" class="w-16 px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular" />
-              </div>
-              <div class="flex flex-wrap items-center gap-1">
-                <button data-range="1,75" class="preset-range text-xs px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">1→75</button>
-                <button data-range="75,150" class="preset-range text-xs px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">75→150</button>
-                <button data-range="150,225" class="preset-range text-xs px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">150→225</button>
-                <button data-range="225,300" class="preset-range text-xs px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">225→300</button>
-                <button data-range="1,300" class="preset-range text-xs px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold">1→300</button>
-                <button id="btn-share-route" title="Copiar enlace directo con esta configuración de ruta" class="text-xs px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">🔗 Compartir</button>
-              </div>
+      <!-- Essential Setup Bar -->
+      <div class="panel-card p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-1.5 text-xs">
+              <span class="text-[var(--muted-foreground)] font-medium">Habilidad:</span>
+              <input id="r-from" type="number" min="1" max="299" value="1" class="w-14 px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-center" />
+              <span class="text-[var(--muted-foreground)]">→</span>
+              <input id="r-to" type="number" min="2" max="300" value="300" class="w-14 px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-center" />
+            </div>
+            <div class="flex flex-wrap items-center gap-1 text-xs">
+              <button data-range="1,75" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">1–75</button>
+              <button data-range="75,150" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">75–150</button>
+              <button data-range="150,225" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">150–225</button>
+              <button data-range="225,300" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">225–300</button>
+              <button data-range="1,300" class="preset-range px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold">1–300</button>
             </div>
           </div>
 
-          <div class="lg:col-span-6 space-y-1.5">
-            <div class="text-xs font-semibold text-[var(--foreground)]">2. Nivel de personaje y talentos Legacy (WoW Forever)</div>
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Limita la ruta al rango máximo que puede entrenar tu personaje (Journeyman nv10, Expert nv20, Artisan nv35).">
-                <span class="text-[var(--muted-foreground)]">Nivel PJ:</span>
-                <input id="r-char-level" type="number" min="1" max="60" value="60" class="w-12 bg-[var(--content)] text-[var(--foreground)] font-mono tabular focus:outline-none text-center" />
-                <span id="r-rank-cap-pill" class="text-[11px] text-[var(--muted-foreground)]">Tope 300</span>
-              </label>
-
-              <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Talento Legacy Working Overtime: +4% a +20% probabilidad extra de subir punto en recetas amarillas y verdes.">
-                <span class="text-[var(--muted-foreground)]">Working Overtime:</span>
-                <select id="r-wo-rank" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
-                  <option value="0">0/5 (+0%)</option>
-                  <option value="1">1/5 (+4%)</option>
-                  <option value="2">2/5 (+8%)</option>
-                  <option value="3">3/5 (+12%)</option>
-                  <option value="4">4/5 (+16%)</option>
-                  <option value="5">5/5 (+20%)</option>
-                </select>
-                <select id="r-wo-mode" title="Blizzard no ha publicado si el bonus es aditivo (+4%..+20%) o multiplicativo (×1.04..×1.20)." class="bg-[var(--content)] text-[var(--muted-foreground)] text-[11px] focus:outline-none cursor-pointer">
-                  <option value="add">Aditivo</option>
-                  <option value="mult">Multip.</option>
-                </select>
-              </label>
-
-              <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Talento Legacy Bartering: reduce un 5% o 10% el precio de materiales, recetas y entrenamientos en NPC.">
-                <span class="text-[var(--muted-foreground)]">Bartering:</span>
-                <select id="r-bartering" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
-                  <option value="0">0%</option>
-                  <option value="5">-5%</option>
-                  <option value="10">-10%</option>
-                </select>
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 3: Objective & Quick Preferences -->
-        <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-semibold text-[var(--foreground)]">3. Objetivo:</span>
-            <select id="r-algo" class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1 text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
-              <option value="cheap_level">Subir al menor coste (recomendado)</option>
-              <option value="min_crafts">Menos crafteos (más rápido)</option>
-              <option value="min_invest">Menor capital inicial (sin vender)</option>
-              <option value="safe_margin">Ganar oro seguro (solo AH 100% hist. &gt; 0)</option>
-              <option value="dp">Ganar oro máximo (óptimo neto)</option>
-              <option value="marginal">Sin coste de recetas (ya las tengo)</option>
-            </select>
-
+          <div class="flex flex-wrap items-center gap-2 text-xs">
             <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1">
-              <span class="text-[var(--muted-foreground)]">Salida:</span>
-              <select id="r-sell" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
-                <option value="ah">Vender en AH (-5% y depósito) o NPC</option>
-                <option value="vendor">Solo Vendedor NPC</option>
-                <option value="none">No vender (coste bruto)</option>
+              <span class="text-[var(--muted-foreground)]">Objetivo:</span>
+              <select id="r-algo" class="bg-[var(--content)] text-[var(--foreground)] font-semibold focus:outline-none cursor-pointer">
+                <option value="cheap_level">Subir al menor coste (recomendado)</option>
+                <option value="min_crafts">Menos crafteos (más rápido)</option>
+                <option value="min_invest">Menor capital inicial (sin vender)</option>
+                <option value="safe_margin">Ganar oro seguro (solo AH 100% hist. &gt; 0)</option>
+                <option value="dp">Ganar oro máximo (óptimo neto)</option>
+                <option value="marginal">Sin coste de recetas (ya las tengo)</option>
               </select>
             </label>
 
-            <label class="flex items-center gap-1.5 cursor-pointer" title="Si fabricar un intermedio (p. ej. Bolts de tela o pólvoras) cuesta menos que comprarlo, lo fabrica y desglosa la compra en materias primas.">
-              <input id="r-use-inter" type="checkbox" checked class="accent-[var(--primary)]" />
-              <span>Fabricar intermedios si compensa</span>
+            <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Limita la ruta al rango máximo que puede entrenar tu personaje (Journeyman nv10, Expert nv20, Artisan nv35).">
+              <span class="text-[var(--muted-foreground)]">Nv. PJ:</span>
+              <input id="r-char-level" type="number" min="1" max="60" value="60" class="w-11 bg-[var(--content)] text-[var(--foreground)] font-mono tabular focus:outline-none text-center font-semibold" />
+              <span id="r-rank-cap-pill" class="text-[11px] text-[var(--muted-foreground)]">Tope 300</span>
             </label>
-          </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <label class="flex items-center gap-1.5 cursor-pointer">
-              <input id="r-vendor-mats" type="checkbox" checked class="accent-[var(--primary)]" />
-              <span>Mats NPC en vendedor</span>
-            </label>
-            <label class="flex items-center gap-1.5 cursor-pointer">
-              <input id="r-hide-opp-faction" type="checkbox" checked class="accent-[var(--primary)]" />
-              <span>Ocultar facción contraria</span>
-            </label>
-            <label class="flex items-center gap-1.5 cursor-pointer" title="Excluye recetas cuyo requisito de habilidad tuvo que inferirse porque ForeverDB no lo especifica.">
-              <input id="r-exclude-reqinf" type="checkbox" checked class="accent-[var(--primary)]" />
-              <span>Excluir req. inferido</span>
-            </label>
+            <button id="btn-share-route" title="Copiar enlace directo con esta configuración" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-medium">🔗 Compartir</button>
           </div>
         </div>
 
-        <!-- Step 4: Workstations -->
-        <div class="pt-2 border-t border-[var(--border)] space-y-1.5 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-semibold text-[var(--foreground)]">4. Estaciones de trabajo disponibles (campamento / ciudad):</span>
-            <div class="flex items-center gap-2">
-              <button id="btn-stations-all" class="text-[var(--link)] hover:underline cursor-pointer">Activar todas</button>
-              <button id="btn-stations-basic" class="text-[var(--link)] hover:underline cursor-pointer">Solo básicas</button>
-            </div>
-          </div>
-          <div id="r-station-filters" class="flex flex-wrap items-center gap-1.5"></div>
-        </div>
+        <!-- Visual 1-300 Progress Bar -->
+        <div id="r-progress-bar" class="space-y-1"></div>
 
         <!-- Advanced Options (Collapsed by default) -->
         <details id="r-advanced-box" class="pt-2 border-t border-[var(--border)] text-xs">
-          <summary class="cursor-pointer font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] select-none">
-            Opciones avanzadas (probabilidad mín., valor del tiempo, liquidez, fuentes y stock mín. de receta)
+          <summary class="cursor-pointer font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] select-none flex items-center justify-between gap-2">
+            <span>⚙️ Opciones avanzadas (talentos Legacy, estaciones, venta, liquidez y fuentes)</span>
+            <span id="r-adv-badge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--primary)] font-medium"></span>
           </summary>
-          <div class="pt-3 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1">
-                <span class="text-[var(--muted-foreground)]">Prob. mín:</span>
-                <select id="r-minprob" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
-                  <option value="0.01">Cualquiera (&gt;0%)</option>
-                  <option value="0.25">≥ 25%</option>
-                  <option value="0.50" selected>≥ 50% (Amarillo+)</option>
-                  <option value="0.999">100% (Solo Naranja)</option>
-                </select>
-              </label>
 
-              <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Penaliza crafteos extra en el modo 'Subir al menor coste' para evitar hacer cientos de verdes baratos.">
-                <span class="text-[var(--muted-foreground)]">Valor de mi tiempo:</span>
-                <select id="r-time-val" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
-                  <option value="0">0 (Solo oro)</option>
-                  <option value="100">1s / crafteo</option>
-                  <option value="200" selected>2s / crafteo</option>
-                  <option value="500">5s / crafteo</option>
-                  <option value="1000">10s / crafteo</option>
-                </select>
-              </label>
+          <div class="pt-3 grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- Subcard 1: Character Talents & Stations -->
+            <div class="bg-[var(--content)]/60 border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+              <div class="font-bold text-[var(--foreground)]">Personaje y estaciones</div>
+              <div class="space-y-2">
+                <label class="flex items-center justify-between gap-2 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" title="Talento Legacy Working Overtime: +4% a +20% probabilidad extra de subir punto en recetas amarillas y verdes.">
+                  <span class="text-[var(--muted-foreground)]">Working Overtime:</span>
+                  <div class="flex items-center gap-1">
+                    <select id="r-wo-rank" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
+                      <option value="0">0/5 (+0%)</option>
+                      <option value="1">1/5 (+4%)</option>
+                      <option value="2">2/5 (+8%)</option>
+                      <option value="3">3/5 (+12%)</option>
+                      <option value="4">4/5 (+16%)</option>
+                      <option value="5">5/5 (+20%)</option>
+                    </select>
+                    <select id="r-wo-mode" title="Bonus aditivo (+4%..+20%) o multiplicativo (×1.04..×1.20)." class="bg-[var(--content)] text-[var(--muted-foreground)] text-[11px] focus:outline-none cursor-pointer">
+                      <option value="add">Adit.</option>
+                      <option value="mult">Mult.</option>
+                    </select>
+                  </div>
+                </label>
 
-              <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Porcentaje de seguridad geométrica para evitar quedarte corto de materiales por mala suerte.">
-                <span class="text-[var(--muted-foreground)]">Lista de compra:</span>
-                <select id="r-shop-conf" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
-                  <option value="mean">Media esperada</option>
-                  <option value="p85" selected>Con margen P85 (seguro)</option>
-                  <option value="p90">Con margen P90 (muy seguro)</option>
-                </select>
-              </label>
+                <label class="flex items-center justify-between gap-2 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" title="Talento Legacy Bartering: reduce un 5% o 10% el precio en NPC.">
+                  <span class="text-[var(--muted-foreground)]">Bartering (desc. NPC):</span>
+                  <select id="r-bartering" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
+                    <option value="0">0%</option>
+                    <option value="5">-5%</option>
+                    <option value="10">-10%</option>
+                  </select>
+                </label>
+              </div>
 
-              <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1">
-                <span class="text-[var(--muted-foreground)]">Stock mín. receta AH:</span>
-                <select id="r-min-rec-stock" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
-                  <option value="0">Sin mínimo</option>
-                  <option value="1">≥ 1</option>
-                  <option value="3" selected>≥ 3</option>
-                  <option value="5">≥ 5</option>
-                </select>
-              </label>
-
-              <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1">
-                <span class="text-[var(--muted-foreground)]">Coste máx. receta AH:</span>
-                <select id="r-max-rec-cost" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
-                  <option value="0">Sin límite</option>
-                  <option value="5000">≤ 50s</option>
-                  <option value="20000">≤ 2g</option>
-                  <option value="50000">≤ 5g</option>
-                  <option value="100000">≤ 10g</option>
-                </select>
-              </label>
+              <div class="space-y-1.5 pt-1 border-t border-[var(--border)]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[var(--muted-foreground)] font-medium">Estaciones disponibles:</span>
+                  <div class="flex items-center gap-2 text-[11px]">
+                    <button id="btn-stations-all" class="text-[var(--link)] hover:underline cursor-pointer">Todas</button>
+                    <button id="btn-stations-basic" class="text-[var(--link)] hover:underline cursor-pointer">Básicas</button>
+                  </div>
+                </div>
+                <div id="r-station-filters" class="flex flex-wrap items-center gap-1.5"></div>
+              </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-semibold text-[var(--foreground)]">No vender más de lo que el mercado absorbe:</span>
-              <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Si el ítem crafteado vende menos de esta cantidad al día en tu servidor, se valora a precio de Vendor NPC para evitar contar ventas irreales.">
-                <span class="text-[var(--muted-foreground)]">Ventas mín./día para AH:</span>
-                <select id="r-min-sold" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
-                  <option value="0">Sin mínimo</option>
-                  <option value="1">≥ 1/día</option>
-                  <option value="2" selected>≥ 2/día</option>
-                  <option value="5">≥ 5/día</option>
-                  <option value="10">≥ 10/día</option>
+            <!-- Subcard 2: Sales & Material Rules -->
+            <div class="bg-[var(--content)]/60 border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+              <div class="font-bold text-[var(--foreground)]">Venta y materiales</div>
+              <label class="flex items-center justify-between gap-2 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1.5">
+                <span class="text-[var(--muted-foreground)]">Salida de objetos:</span>
+                <select id="r-sell" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
+                  <option value="ah">Vender en AH (-5% y dep.) o NPC</option>
+                  <option value="vendor">Solo Vendedor NPC</option>
+                  <option value="none">No vender (coste bruto)</option>
                 </select>
               </label>
 
-              <label class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1" title="Limita cuántas unidades del mismo objeto valora el optimizador a precio de Subasta; el excedente se valora a precio Vendor NPC para diversificar crafteos y no inundar el mercado.">
-                <span class="text-[var(--muted-foreground)]">Tope mercado/ítem:</span>
+              <div class="space-y-1.5 pt-1">
+                <label class="flex items-center gap-2 cursor-pointer" title="Si fabricar un intermedio (p. ej. Bolts de tela) cuesta menos que comprarlo, lo fabrica y desglosa las materias primas.">
+                  <input id="r-use-inter" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span>Fabricar intermedios si compensa</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input id="r-vendor-mats" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span>Comprar mats en vendedor NPC si es más barato</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input id="r-hide-opp-faction" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span>Ocultar vendedores exclusivos de facción contraria</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer" title="Excluye recetas cuyo requisito de habilidad tuvo que inferirse.">
+                  <input id="r-exclude-reqinf" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span>Excluir recetas con requisito inferido</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Subcard 3: Optimizer Tuning & Sources -->
+            <div class="bg-[var(--content)]/60 border border-[var(--border)] rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-[var(--foreground)]">Ajustes finos y fuentes</span>
+                <button id="r-reset-overrides" class="text-[11px] text-[var(--link)] hover:underline hidden cursor-pointer">Restablecer overrides</button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-1.5">
+                <label class="flex items-center justify-between gap-1 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1">
+                  <span class="text-[var(--muted-foreground)]">Prob. mín:</span>
+                  <select id="r-minprob" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
+                    <option value="0.01">&gt;0%</option>
+                    <option value="0.25">≥ 25%</option>
+                    <option value="0.50" selected>≥ 50%</option>
+                    <option value="0.999">100%</option>
+                  </select>
+                </label>
+
+                <label class="flex items-center justify-between gap-1 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1" title="Penaliza crafteos extra para no hacer cientos de verdes baratos.">
+                  <span class="text-[var(--muted-foreground)]">Tiempo:</span>
+                  <select id="r-time-val" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
+                    <option value="0">0 (Solo oro)</option>
+                    <option value="100">1s/cr</option>
+                    <option value="200" selected>2s/cr</option>
+                    <option value="500">5s/cr</option>
+                    <option value="1000">10s/cr</option>
+                  </select>
+                </label>
+
+                <label class="flex items-center justify-between gap-1 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1" title="Colchón estadístico para no quedarte corto de materiales.">
+                  <span class="text-[var(--muted-foreground)]">Compra:</span>
+                  <select id="r-shop-conf" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
+                    <option value="mean">Media</option>
+                    <option value="p85" selected>P85 seguro</option>
+                    <option value="p90">P90 alto</option>
+                  </select>
+                </label>
+
+                <label class="flex items-center justify-between gap-1 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1">
+                  <span class="text-[var(--muted-foreground)]">Stock rec.:</span>
+                  <select id="r-min-rec-stock" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
+                    <option value="0">≥ 0</option>
+                    <option value="1">≥ 1</option>
+                    <option value="3" selected>≥ 3</option>
+                    <option value="5">≥ 5</option>
+                  </select>
+                </label>
+
+                <label class="flex items-center justify-between gap-1 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1">
+                  <span class="text-[var(--muted-foreground)]">Máx. rec.:</span>
+                  <select id="r-max-rec-cost" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
+                    <option value="0">Sin lím.</option>
+                    <option value="5000">≤ 50s</option>
+                    <option value="20000">≤ 2g</option>
+                    <option value="50000">≤ 5g</option>
+                    <option value="100000">≤ 10g</option>
+                  </select>
+                </label>
+
+                <label class="flex items-center justify-between gap-1 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1" title="Ventas mínimas diarias para valorar el ítem a precio AH.">
+                  <span class="text-[var(--muted-foreground)]">Liq. AH:</span>
+                  <select id="r-min-sold" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
+                    <option value="0">0/día</option>
+                    <option value="1">≥ 1/d</option>
+                    <option value="2" selected>≥ 2/d</option>
+                    <option value="5">≥ 5/d</option>
+                    <option value="10">≥ 10/d</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex items-center justify-between gap-2 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1">
+                <span class="text-[var(--muted-foreground)]">Tope venta AH / ítem:</span>
                 <select id="r-market-cap" class="bg-[var(--content)] text-[var(--foreground)] font-medium focus:outline-none cursor-pointer">
                   <option value="0">Sin tope</option>
-                  <option value="1">≤ 1 día de ventas</option>
-                  <option value="2" selected>≤ 2 días de ventas</option>
-                  <option value="5">≤ 5 días de ventas</option>
-                  <option value="10">≤ 10 días de ventas</option>
+                  <option value="1">≤ 1 día ventas</option>
+                  <option value="2" selected>≤ 2 días ventas</option>
+                  <option value="5">≤ 5 días ventas</option>
+                  <option value="10">≤ 10 días ventas</option>
                 </select>
               </label>
 
-              <button id="r-reset-overrides" class="text-xs text-[var(--link)] hover:underline hidden cursor-pointer ml-auto">Restablecer overrides</button>
-            </div>
-
-            <div class="space-y-1.5">
-              <span class="font-semibold text-[var(--foreground)]">Tipos de recetas permitidas en la ruta:</span>
-              <div id="r-acq-filters" class="flex flex-wrap items-center gap-2"></div>
+              <div class="pt-1 border-t border-[var(--border)] space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium block">Fuentes permitidas:</span>
+                <div id="r-acq-filters" class="flex flex-wrap items-center gap-1.5"></div>
+              </div>
             </div>
           </div>
         </details>
       </div>
 
-      <!-- KPIs -->
-      <div id="route-kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+      <!-- 4 Clean Summary KPIs -->
+      <div id="route-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
-      <!-- Scope notice: What is modeled and what is not -->
-      <details class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2 text-xs text-[var(--muted-foreground)]">
-        <summary class="cursor-pointer font-medium text-[var(--foreground)] select-none">ℹ️ Qué modela y qué no modela esta ruta en WoW Forever</summary>
-        <div class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3 leading-relaxed">
-          <div>
-            <b class="text-[var(--success)]">Sí modela:</b> umbrales Forever (Gris/Amarillo/Naranja), rangos por nivel de personaje (Apprentice→Artisan) y entrenadores, estaciones de trabajo (`focus`), Working Overtime (aditivo o multiplicativo elegible), Bartering (-5%/-10%), intermedios fabricados/reutilizados, facción real de vendedores, exclusión SoD/req. inferido, margen geométrico P85/P90, liquidez AH (-5% + depósito 15% NPC) y 31+ días de `🔒 Margen seguro`.
-          </div>
-          <div>
-            <b class="text-[var(--warning)]">No modela todavía:</b> Minería/fundición ni profesiones de recolección (Herboristería, Desuello, Pesca), compra de equipo verde para desencantar, enfriamiento diario de Dedicated Study (+1/día), conversión a Merchant's Favor de Waylaid Crates ni filtros de especialización concreta (Armorsmith/Goblin/etc.). Las ventas/día de Forever AH deben tomarse como techo teórico máximo.
-          </div>
-        </div>
-      </details>
+      <!-- Main Guided Workspace -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <!-- Left Column: Immediate Action Spotlight + Timeline -->
+        <div class="xl:col-span-8 space-y-4">
+          <div id="route-spotlight"></div>
 
-      <!-- Route Main Grid -->
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-        <div class="xl:col-span-8 space-y-3">
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-            <div class="px-4 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <h2 class="font-bold text-sm">Pasos de la Ruta</h2>
-                <span id="route-status-pill" class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]"></span>
+          <div class="panel-card overflow-hidden">
+            <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <h2 class="font-bold text-sm">Hoja de ruta completa</h2>
+                <span id="route-status-pill" class="text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]"></span>
               </div>
               <button id="btn-toggle-point-table" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-medium">
                 Ver desglose punto a punto (1–300)
@@ -450,9 +513,9 @@
             <div id="route-steps" class="divide-y divide-[var(--border)]"></div>
           </div>
 
-          <div id="point-table-wrap" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-            <div class="px-4 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-bold text-sm">Desglose Punto a Punto (Probabilidad exacta % y Top alternativas)</h3>
+          <div id="point-table-wrap" class="hidden panel-card overflow-hidden">
+            <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-sm">Desglose Punto a Punto (Probabilidad % y Top alternativas)</h3>
               <span class="text-xs text-[var(--muted-foreground)]">Fórmula Forever/Classic: P(x) = (Gris - x) / (Gris - Amarillo)</span>
             </div>
             <div class="overflow-x-auto max-h-[520px]">
@@ -471,170 +534,208 @@
               </table>
             </div>
           </div>
-        </div>
 
-        <!-- Side Panel -->
-        <div class="xl:col-span-4 space-y-4">
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-            <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
+          <!-- Compact Scope Footer Notice -->
+          <details class="panel-card px-4 py-2.5 text-xs text-[var(--muted-foreground)]">
+            <summary class="cursor-pointer font-medium text-[var(--foreground)] select-none">ℹ️ Qué modela y qué no modela esta guía en WoW Forever</summary>
+            <div class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3 leading-relaxed">
               <div>
-                <h3 class="font-bold text-sm">Lista de la Compra</h3>
-                <div id="shopping-subtitle" class="text-[11px] text-[var(--muted-foreground)]">Materias primas agrupadas</div>
+                <b class="text-[var(--success)]">Sí modela:</b> umbrales Forever (Gris/Amarillo/Naranja), rangos por nivel de personaje (Apprentice→Artisan) y entrenadores, estaciones de trabajo (<code>focus</code>), Working Overtime, Bartering (-5%/-10%), intermedios fabricados/reutilizados, facción real de vendedores, margen geométrico P85/P90, liquidez AH (-5% + depósito 15% NPC) y <code>🔒 Margen seguro</code>.
               </div>
-              <button id="btn-copy-shopping" class="text-xs px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Copiar</button>
+              <div>
+                <b class="text-[var(--warning)]">No modela todavía:</b> Minería/fundición ni recolección (Herboristería, Desuello, Pesca), desencantar equipo comprado, enfriamiento diario de Dedicated Study (+1/día), conversión a Merchant's Favor de Waylaid Crates ni especializaciones concretas.
+              </div>
             </div>
-            <div id="shopping-list" class="divide-y divide-[var(--border)] max-h-[420px] overflow-y-auto"></div>
-          </div>
-
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-            <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
-              <h3 class="font-bold text-sm">Recetas y Rangos a Aprender</h3>
-              <span id="learn-total-badge" class="text-xs text-[var(--muted-foreground)]"></span>
-            </div>
-            <div id="learn-list" class="divide-y divide-[var(--border)] max-h-[360px] overflow-y-auto"></div>
-          </div>
+          </details>
         </div>
+
+        <!-- Right Sticky Companion Sidebar (Unified Tabs: Shopping vs Learn) -->
+        <aside class="xl:col-span-4 xl:sticky xl:top-20">
+          <div class="panel-card overflow-hidden">
+            <div class="p-2 border-b border-[var(--border)] bg-[var(--content)]/45 grid grid-cols-2 gap-1.5">
+              <button id="side-tab-shop" class="text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">🛒 Lista de la compra</button>
+              <button id="side-tab-learn" class="text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">📘 Recetas y rangos</button>
+            </div>
+
+            <div id="side-panel-shop">
+              <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div id="shopping-subtitle" class="text-[11px] text-[var(--muted-foreground)] truncate">Materias primas agrupadas</div>
+                  <div id="shopping-progress" class="text-xs font-semibold text-[var(--foreground)]"></div>
+                </div>
+                <button id="btn-copy-shopping" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer shrink-0">Copiar</button>
+              </div>
+              <div id="shopping-list" class="divide-y divide-[var(--border)] max-h-[560px] overflow-y-auto"></div>
+            </div>
+
+            <div id="side-panel-learn" class="hidden">
+              <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
+                <span class="text-xs text-[var(--muted-foreground)]">Checklist de entrenamiento</span>
+                <span id="learn-total-badge" class="text-xs font-semibold"></span>
+              </div>
+              <div id="learn-list" class="divide-y divide-[var(--border)] max-h-[560px] overflow-y-auto"></div>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- TAB 2: PROFITABILITY EXPLORER -->
+    <!-- TAB 2: TRADING PLATFORM PROFIT EXPLORER -->
     <section id="view-profit" class="hidden space-y-4">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
-        <div class="flex flex-wrap items-center gap-2" id="profit-prof-chips"></div>
+      <!-- Market Pulse Ribbon -->
+      <div id="profit-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
-        <!-- Craft Strategy Presets (WoW anti-spike filters) -->
-        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border)] text-xs">
-          <span class="font-semibold text-[var(--foreground)] mr-1">Estrategia:</span>
-          <button data-ppreset="all" class="p-preset px-2.5 py-1 rounded-lg border cursor-pointer transition">Todas</button>
-          <button data-ppreset="safe_margin" title="Crafteos cuyo margen neto ha sido > 0 en el 100% de los días del histórico de datos (mín. 5 días, P10 diario con 5% AH) y también hoy." class="p-preset px-2.5 py-1 rounded-lg border cursor-pointer transition">🔒 Margen seguro</button>
-          <button data-ppreset="cheap_mats" title="Rentables aprovechando materiales hoy ≥10% más baratos que su histórico." class="p-preset px-2.5 py-1 rounded-lg border cursor-pointer transition">💎 Mats en oferta</button>
-          <button data-ppreset="shortage" title="Sólidas con menos de 0.75 días de stock actual en AH: oportunidad rápida sin competencia." class="p-preset px-2.5 py-1 rounded-lg border cursor-pointer transition">⚡ Escasez stock</button>
-          <button data-ppreset="healthy_up" title="Rentables y sin tendencia bajista fuerte." class="p-preset px-2.5 py-1 rounded-lg border cursor-pointer transition">📈 Sin caída</button>
-          <button data-ppreset="mirage" title="Trampas de pico temporal: hoy dan beneficio, pero a precio histórico pierden dinero o están infladas." class="p-preset px-2.5 py-1 rounded-lg border cursor-pointer transition">⚠️ Espejismos</button>
-          <button data-ppreset="watchlist" id="p-watchlist-preset" class="p-preset px-2.5 py-1 rounded-lg border cursor-pointer transition">⭐ Favoritas (0)</button>
-        </div>
+      <!-- Screener Toolbar -->
+      <div class="panel-card p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <input id="p-search" type="search" placeholder="Buscar receta, producto o material..." class="flex-1 min-w-[220px] px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 text-xs">
-          <input id="p-search" type="search" placeholder="Buscar receta, ítem o material..." class="lg:col-span-2 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
-
-          <select id="p-acq" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
-            <option value="">Fuente: Todas</option>
-            <option value="trainer">Entrenador / Inicial</option>
-            <option value="vendor">Vendedor (oro)</option>
-            <option value="ah_drop">Subasta / Drop (BoE)</option>
-            <option value="rep">Reputación</option>
-            <option value="currency">Moneda especial / BoP</option>
-            <option value="quest">Misión / Oculta</option>
-          </select>
-
-          <select id="p-min-sold" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
-            <option value="0">Ventas/día: Todas</option>
-            <option value="1">Ventas ≥ 1/día</option>
-            <option value="3">Ventas ≥ 3/día</option>
-            <option value="10">Ventas ≥ 10/día</option>
-            <option value="25">Ventas ≥ 25/día</option>
-          </select>
-
-          <select id="p-quality" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
-            <option value="">Calidad: Todas</option>
-            <option value="1">Común</option>
-            <option value="2">Poco común</option>
-            <option value="3">Raro</option>
-            <option value="4">Épico</option>
-          </select>
-
-          <select id="p-forever" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
-            <option value="">Forever: Todas</option>
-            <option value="new">Nueva en Forever</option>
-            <option value="chg">Modificada vs Classic</option>
-          </select>
-        </div>
-
-        <!-- Skill Range Filter Bar for Profit Explorer -->
-        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)] text-xs">
-          <span class="font-semibold text-[var(--foreground)]">Rango de habilidad:</span>
-          <div class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1">
-            <input id="p-min-skill" type="number" min="1" max="300" value="1" class="w-12 bg-transparent font-mono tabular focus:outline-none text-center" />
-            <span class="text-[var(--muted-foreground)]">→</span>
-            <input id="p-max-skill" type="number" min="1" max="300" value="300" class="w-12 bg-transparent font-mono tabular focus:outline-none text-center" />
-          </div>
-          <select id="p-skill-mode" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
-            <option value="req">Por skill requerido (req)</option>
-            <option value="active">Activas en ese tramo (dan punto)</option>
-          </select>
-          <div class="flex flex-wrap items-center gap-1">
-            <button data-prange="1,300" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold">1–300</button>
-            <button data-prange="1,75" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">1–75</button>
-            <button data-prange="75,150" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">75–150</button>
-            <button data-prange="150,225" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">150–225</button>
-            <button data-prange="225,300" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">225–300</button>
-            <button data-prange="1,150" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">1–150</button>
-            <button data-prange="150,300" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">150–300</button>
-            <button data-prange="250,300" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">250–300</button>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-[var(--border)] text-xs">
-          <select id="p-val-mode" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer font-medium" title="Elige cómo valorar las ventas para evitar falsos beneficios por falta puntual de stock.">
+          <select id="p-val-mode" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer font-medium" title="Elige cómo valorar las ventas para evitar falsos beneficios por falta puntual de stock.">
             <option value="spot">Valoración: Precio actual AH</option>
             <option value="conservative">Valoración: Conservadora (mín. actual / hist.)</option>
             <option value="historical">Valoración: Precio histórico (estable)</option>
           </select>
-          <label class="flex items-center gap-1.5 cursor-pointer">
-            <input id="p-hide-rep-bop" type="checkbox" checked class="accent-[var(--primary)]" />
-            <span>Ocultar Reputación y Moneda/BoP</span>
-          </label>
-          <label class="flex items-center gap-1.5 cursor-pointer">
+
+          <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer select-none">
             <input id="p-only-profit" type="checkbox" class="accent-[var(--primary)]" />
-            <span>Solo rentables (&gt; 0)</span>
+            <span class="font-medium">Solo rentables (&gt;0)</span>
           </label>
-          <label class="flex items-center gap-1.5 cursor-pointer">
-            <input id="p-only-priced" type="checkbox" checked class="accent-[var(--primary)]" />
-            <span>Solo con precio completo</span>
-          </label>
-          <label class="flex items-center gap-1.5 cursor-pointer">
-            <input id="p-ah-cut" type="checkbox" checked class="accent-[var(--primary)]" />
-            <span>Descontar 5% comisión AH</span>
-          </label>
-          <label class="flex items-center gap-1.5 cursor-pointer">
-            <input id="p-vendor-mats" type="checkbox" checked class="accent-[var(--primary)]" />
-            <span>Usar precio vendedor en mats NPC</span>
-          </label>
-          <span id="p-count" class="ml-auto text-[var(--muted-foreground)] font-medium"></span>
+
+          <span id="p-count" class="text-[var(--muted-foreground)] font-semibold px-2 tabular"></span>
         </div>
+
+        <!-- Strategy Signal Presets -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="font-semibold text-[var(--muted-foreground)] mr-1">Señales:</span>
+          <button data-ppreset="all" class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition">Todas</button>
+          <button data-ppreset="safe_margin" title="Crafteos cuyo margen neto ha sido > 0 en el 100% de los días del histórico (mín. 5 días, P10 diario con 5% AH) y también hoy." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition">🔒 Margen seguro</button>
+          <button data-ppreset="cheap_mats" title="Rentables aprovechando materiales hoy ≥10% más baratos que su histórico." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition">💎 Mats en oferta</button>
+          <button data-ppreset="shortage" title="Sólidas con menos de 0.75 días de stock actual en AH." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition">⚡ Escasez stock</button>
+          <button data-ppreset="healthy_up" title="Rentables y sin tendencia bajista fuerte." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition">📈 Sin caída</button>
+          <button data-ppreset="mirage" title="Trampas de pico temporal: hoy dan beneficio, pero a precio histórico pierden dinero o están infladas." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition">⚠️ Espejismos</button>
+          <button data-ppreset="watchlist" id="p-watchlist-preset" class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition">⭐ Favoritas (0)</button>
+        </div>
+
+        <!-- Professions + Collapsible Advanced Screener Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+          <div class="flex flex-wrap items-center gap-1.5" id="profit-prof-chips"></div>
+        </div>
+
+        <details id="p-more-filters-box" class="pt-2 border-t border-[var(--border)] text-xs">
+          <summary class="cursor-pointer font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] select-none flex items-center justify-between gap-2">
+            <span>🎛️ Filtros avanzados de mercado (rango de skill, origen, liquidez, calidad y comisión AH)</span>
+            <span id="p-adv-filter-badge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--primary)]"></span>
+          </summary>
+
+          <div class="pt-3 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+              <select id="p-acq" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="">Fuente: Todas</option>
+                <option value="trainer">Entrenador / Inicial</option>
+                <option value="vendor">Vendedor (oro)</option>
+                <option value="ah_drop">Subasta / Drop (BoE)</option>
+                <option value="rep">Reputación</option>
+                <option value="currency">Moneda especial / BoP</option>
+                <option value="quest">Misión / Oculta</option>
+              </select>
+
+              <select id="p-min-sold" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="0">Ventas/día: Todas</option>
+                <option value="1">Ventas ≥ 1/día</option>
+                <option value="3">Ventas ≥ 3/día</option>
+                <option value="10">Ventas ≥ 10/día</option>
+                <option value="25">Ventas ≥ 25/día</option>
+              </select>
+
+              <select id="p-quality" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="">Calidad: Todas</option>
+                <option value="1">Común</option>
+                <option value="2">Poco común</option>
+                <option value="3">Raro</option>
+                <option value="4">Épico</option>
+              </select>
+
+              <select id="p-forever" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="">Forever: Todas</option>
+                <option value="new">Nueva en Forever</option>
+                <option value="chg">Modificada vs Classic</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-[var(--muted-foreground)]">Skill:</span>
+              <div class="flex items-center gap-1 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1">
+                <input id="p-min-skill" type="number" min="1" max="300" value="1" class="w-11 bg-[var(--content)] font-mono tabular focus:outline-none text-center" />
+                <span class="text-[var(--muted-foreground)]">→</span>
+                <input id="p-max-skill" type="number" min="1" max="300" value="300" class="w-11 bg-[var(--content)] font-mono tabular focus:outline-none text-center" />
+              </div>
+              <select id="p-skill-mode" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
+                <option value="req">Por skill requerido (req)</option>
+                <option value="active">Activas en ese tramo (dan punto)</option>
+              </select>
+              <div class="flex flex-wrap items-center gap-1">
+                <button data-prange="1,300" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold">1–300</button>
+                <button data-prange="1,75" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">1–75</button>
+                <button data-prange="75,150" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">75–150</button>
+                <button data-prange="150,225" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">150–225</button>
+                <button data-prange="225,300" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">225–300</button>
+                <button data-prange="250,300" class="p-preset-range px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">250–300</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input id="p-hide-rep-bop" type="checkbox" checked class="accent-[var(--primary)]" />
+                <span>Ocultar Reputación y Moneda/BoP</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input id="p-only-priced" type="checkbox" checked class="accent-[var(--primary)]" />
+                <span>Solo con precio completo</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input id="p-ah-cut" type="checkbox" checked class="accent-[var(--primary)]" />
+                <span>Descontar 5% comisión AH</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input id="p-vendor-mats" type="checkbox" checked class="accent-[var(--primary)]" />
+                <span>Usar precio vendedor en mats NPC</span>
+              </label>
+            </div>
+          </div>
+        </details>
       </div>
 
-      <div id="profit-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
-
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse">
-            <thead class="bg-[var(--content)] text-left text-[var(--muted-foreground)] border-b border-[var(--border)]">
-              <tr>
-                <th data-psort="name" class="p-sort py-2.5 px-3 cursor-pointer hover:text-[var(--foreground)]">Receta / Profesión</th>
-                <th data-psort="req" class="p-sort py-2.5 px-3 cursor-pointer hover:text-[var(--foreground)]">Skill (Req / A / V / G)</th>
-                <th class="py-2.5 px-3">Origen y Coste Receta</th>
-                <th data-psort="cost" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]">Coste Mats</th>
-                <th data-psort="rev" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]">Venta (Neto)</th>
-                <th data-psort="profit" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]">Beneficio</th>
-                <th data-psort="roi" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]">ROI %</th>
-                <th data-psort="safe" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]" title="Ordena por el mínimo entre beneficio actual e histórico, evitando trampas por falta de stock.">Fiabilidad / Colchón</th>
-                <th data-psort="sold" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]">Liquidez (Ventas/d · Stock)</th>
-                <th data-psort="daily" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]">Benef./día</th>
-              </tr>
-            </thead>
-            <tbody id="profit-tbody" class="divide-y divide-[var(--border)]"></tbody>
-          </table>
+      <!-- Trading Split Workspace: Screener Table + Sticky Live Inspector -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+        <div class="xl:col-span-8 panel-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead class="bg-[var(--content)] text-left text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                <tr>
+                  <th data-psort="name" class="p-sort py-2.5 px-3 cursor-pointer hover:text-[var(--foreground)]">Activo / Receta</th>
+                  <th class="py-2.5 px-2 text-center">30d</th>
+                  <th data-psort="cost" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]">Coste / Venta</th>
+                  <th data-psort="profit" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]">Beneficio</th>
+                  <th data-psort="roi" class="p-sort py-2.5 px-2.5 text-right cursor-pointer hover:text-[var(--foreground)]">ROI %</th>
+                  <th data-psort="safe" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]" title="Ordena por el mínimo entre beneficio actual e histórico, evitando trampas por falta de stock.">Señal</th>
+                  <th data-psort="daily" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]">Oro/día · Liq.</th>
+                </tr>
+              </thead>
+              <tbody id="profit-tbody" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+          <div id="profit-pagination" class="px-4 py-2.5 border-t border-[var(--border)] flex items-center justify-between text-xs"></div>
         </div>
-        <div id="profit-pagination" class="px-4 py-2.5 border-t border-[var(--border)] flex items-center justify-between text-xs"></div>
+
+        <aside id="profit-inspector" class="hidden xl:block xl:col-span-4 xl:sticky xl:top-20"></aside>
       </div>
     </section>
 
     <!-- TAB 3: MATERIALS & PRICE EDITOR -->
     <section id="view-prices" class="hidden space-y-4">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="panel-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <input id="m-search" type="search" placeholder="Buscar material, ítem o patrón..." class="w-64 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          <input id="m-search" type="search" placeholder="Buscar material, ítem o patrón..." class="w-64 px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
           <select id="m-filter" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
             <option value="all">Todos los ítems</option>
             <option value="reagent">Solo Materiales</option>
@@ -647,11 +748,11 @@
             <input id="m-only-active" type="checkbox" class="accent-[var(--primary)]" />
             <span>Solo con subastas activas</span>
           </label>
-          <span id="m-count" class="text-[var(--muted-foreground)] font-medium ml-1"></span>
+          <span id="m-count" class="text-[var(--muted-foreground)] font-semibold ml-1 tabular"></span>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <button id="m-clear-edits" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--error)] cursor-pointer">Limpiar ediciones manuales</button>
-          <button id="m-export" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Exportar precios JSON</button>
+          <button id="m-clear-edits" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--error)] cursor-pointer">Limpiar ediciones</button>
+          <button id="m-export" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Exportar JSON</button>
           <label class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
             Importar JSON
             <input id="m-import" type="file" accept=".json" class="hidden" />
@@ -659,13 +760,14 @@
         </div>
       </div>
 
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-        <div class="overflow-x-auto max-h-[650px]">
+      <div class="panel-card overflow-hidden">
+        <div class="overflow-x-auto max-h-[660px]">
           <table class="w-full text-xs border-collapse">
             <thead class="bg-[var(--content)] sticky top-0 z-10 text-left text-[var(--muted-foreground)] border-b border-[var(--border)]">
               <tr>
                 <th class="py-2.5 px-3">Ítem</th>
                 <th class="py-2.5 px-3">Tipo</th>
+                <th class="py-2.5 px-2 text-center">30d</th>
                 <th class="py-2.5 px-3 text-right">Vendor (Compra / Venta)</th>
                 <th class="py-2.5 px-3 text-right">AH Mínimo</th>
                 <th class="py-2.5 px-3 text-right">AH P10</th>
@@ -681,8 +783,8 @@
     </section>
 
     <!-- RECIPE / ITEM PROFILE MODAL -->
-    <div id="recipe-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-5">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 space-y-4 shadow-2xl">
+    <div id="recipe-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+      <div class="panel-card max-w-3xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4 shadow-2xl">
         <div class="flex items-start justify-between gap-3">
           <div id="modal-header" class="flex items-center gap-3"></div>
           <button id="modal-close" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Cerrar ✕</button>
@@ -694,7 +796,7 @@
     <!-- FLOATING HOVER WOW TOOLTIP -->
     <div id="hover-wow-tip" class="hidden fixed z-[60] pointer-events-none" style="max-width:340px;"></div>
 
-    <footer class="text-center text-[11px] text-[var(--muted-foreground)] pt-2 pb-4 border-t border-[var(--border)]">
+    <footer class="text-center text-[11px] text-[var(--muted-foreground)] pt-3 pb-4 border-t border-[var(--border)]">
       Datos y tooltips de profesiones: <a href="https://foreverdb.net" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">ForeverDB</a> ·
       Precios en vivo de subasta: <a href="https://forever-ah.com" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">Forever AH</a>
     </footer>
@@ -845,6 +947,8 @@
         order: "desc",
         page: 1,
         pageSize: 50,
+        selectedSpellId: null,
+        batchQty: 10,
       },
       prices: {
         q: "",
@@ -853,6 +957,8 @@
         page: 1,
         pageSize: 50,
       },
+      routeSideTab: "shop",
+      checkedShopItems: new Set(),
       liveMarket: persisted.liveMarket || {},
       liveDailyHist: persisted.liveDailyHist || {},
       manualPrices: persisted.manualPrices || {},
@@ -2139,13 +2245,13 @@
         refIso = liveHouse.as_of || liveHouse.synced_at || null;
         const ahStr = fmtSyncDateTime(liveHouse.as_of);
         const syncStr = liveHouse.synced_at ? fmtSyncDateTime(liveHouse.synced_at) : null;
-        $("snapshot-info").innerHTML = `<span class="text-[var(--success)] font-semibold">● En vivo</span> · AH: <b>${esc(ahStr)}</b>${syncStr ? ` <span class="opacity-80">(Act. ${esc(syncStr)})</span>` : ""}`;
-        $("snapshot-info").title = `Último escaneo de subasta en Forever AH: ${ahStr}${syncStr ? ` · Sincronizado: ${syncStr}` : ""}`;
+        $("snapshot-info").innerHTML = `<span class="w-2 h-2 rounded-full bg-[var(--success)] shrink-0"></span><span class="font-semibold text-[var(--foreground)]">En vivo</span><span>· ${esc(ahStr)}</span>`;
+        $("snapshot-info").title = `Último escaneo AH en Forever AH: ${ahStr}${syncStr ? ` · Sincronizado: ${syncStr}` : ""}`;
       } else if (baseHouse?.as_of) {
         refIso = baseHouse.as_of;
         const baseStr = fmtSyncDateTime(baseHouse.as_of);
-        $("snapshot-info").innerHTML = `● Snapshot base: ${esc(baseStr)}`;
-        $("snapshot-info").title = "Snapshot base incluido. Pulsa Actualizar precios (API) para sincronizar en vivo.";
+        $("snapshot-info").innerHTML = `<span class="w-2 h-2 rounded-full bg-[var(--muted-foreground)] shrink-0"></span><span>Base · ${esc(baseStr)}</span>`;
+        $("snapshot-info").title = "Snapshot base incluido. Pulsa Actualizar precios para sincronizar en vivo.";
       } else {
         $("snapshot-info").textContent = "Snapshot: —";
         $("snapshot-info").title = "";
@@ -2158,7 +2264,7 @@
         const ageDays = Math.floor(ageHours / 24);
         staleBar.innerHTML = `
           <span>⏱️ <b>Precios con ${ageDays >= 1 ? `${ageDays} día(s)` : `${Math.round(ageHours)}h`} de antigüedad</b> (${esc(fmtSyncDateTime(refIso))}). Sincroniza para ver precios actuales de subasta.</span>
-          <button id="btn-stale-sync" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Actualizar ahora</button>
+          <button id="btn-stale-sync" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Actualizar ahora</button>
         `;
         staleBar.classList.remove("hidden");
         const bSync = $("btn-stale-sync");
@@ -2169,19 +2275,21 @@
 
       const manualCount = Object.keys(state.manualPrices[state.house] || {}).length;
       if (manualCount > 0) {
-        $("manual-overrides-badge").textContent = `${manualCount} precio(s) manual(es)`;
+        $("manual-overrides-badge").textContent = `${manualCount} precio(s) manual(es) activos`;
         $("manual-overrides-badge").classList.remove("hidden");
+        $("hdr-settings-dot")?.classList.remove("hidden");
       } else {
         $("manual-overrides-badge").classList.add("hidden");
+        $("hdr-settings-dot")?.classList.add("hidden");
       }
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
         const active = btn.dataset.tab === state.tab;
         btn.setAttribute("aria-selected", active ? "true" : "false");
-        btn.className = `tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer ${
+        btn.className = `tab-btn text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer ${
           active
-            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
-            : "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm"
+            : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]/70"
         }`;
       });
 
@@ -2197,7 +2305,7 @@
       $("r-char-level").value = cfg.charLevel;
       const cap = maxSkillForCharLevel(cfg.prof, cfg.charLevel);
       const pMeta = PROF_BY_SLUG[cfg.prof];
-      $("r-rank-cap-pill").textContent = pMeta?.secondary ? "Secundaria (300)" : `Tope ${cap}`;
+      $("r-rank-cap-pill").textContent = pMeta?.secondary ? "Sec. (300)" : `Tope ${cap}`;
       $("r-rank-cap-pill").className = cap < cfg.to ? "text-[11px] text-[var(--warning)] font-semibold" : "text-[11px] text-[var(--muted-foreground)]";
       $("r-wo-rank").value = String(cfg.workingOvertime);
       $("r-wo-mode").value = cfg.woMode;
@@ -2215,6 +2323,57 @@
       $("r-max-rec-cost").value = String(cfg.maxRecipeCost);
       $("r-min-sold").value = String(cfg.minSoldForAh);
       $("r-market-cap").value = String(cfg.marketCapDays);
+
+      // Highlight matching range preset button
+      document.querySelectorAll(".preset-range").forEach(b => {
+        const [f, t] = b.dataset.range.split(",").map(Number);
+        const match = cfg.from === f && cfg.to === t;
+        b.className = `preset-range px-2 py-1 rounded-lg border cursor-pointer transition ${
+          match
+            ? "bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)] font-semibold"
+            : "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]"
+        }`;
+      });
+
+      // Render 1-300 visual progress bar
+      const sStart = Math.max(1, Math.min(299, Number(cfg.from) || 1));
+      const sEnd = Math.min(Math.max(sStart + 1, Number(cfg.to) || 300), cap);
+      const donePct = ((sStart - 1) / 299) * 100;
+      const spanPct = Math.max(1.5, ((sEnd - sStart) / 299) * 100);
+      $("r-progress-bar").innerHTML = `
+        <div class="flex items-center justify-between text-[11px] text-[var(--muted-foreground)]">
+          <span>Tramo planificado: <b class="text-[var(--foreground)]">${sStart} → ${sEnd}</b> (${sEnd - sStart} puntos)</span>
+          <span class="hidden sm:inline font-mono tabular">Rangos: 75 Aprendiz · 150 Oficial · 225 Experto · 300 Artesano</span>
+        </div>
+        <div class="relative h-2 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+          <div class="absolute top-0 bottom-0 left-0 bg-[var(--success)]/30" style="width:${donePct.toFixed(1)}%"></div>
+          <div class="absolute top-0 bottom-0 bg-[var(--primary)] rounded-full" style="left:${donePct.toFixed(1)}%;width:${spanPct.toFixed(1)}%"></div>
+          <span class="absolute top-0 bottom-0 w-px bg-[var(--border)]" style="left:25%"></span>
+          <span class="absolute top-0 bottom-0 w-px bg-[var(--border)]" style="left:50%"></span>
+          <span class="absolute top-0 bottom-0 w-px bg-[var(--border)]" style="left:75%"></span>
+        </div>
+      `;
+
+      // Active advanced settings indicator pill
+      const advNotes = [];
+      if (cfg.workingOvertime > 0) advNotes.push(`WO ${cfg.workingOvertime}/5`);
+      if (cfg.bartering > 0) advNotes.push(`Barter -${cfg.bartering}%`);
+      if (cfg.sellMode !== "ah") advNotes.push(cfg.sellMode === "vendor" ? "Solo NPC" : "Sin venta");
+      if (!cfg.useIntermediates) advNotes.push("Sin intermedios");
+      if (cfg.shopConf !== "p85") advNotes.push(cfg.shopConf === "p90" ? "P90" : "Media");
+      const extraStations = [...cfg.allowedStations].filter(s => !BASIC_STATIONS.has(s)).length;
+      if (extraStations > 0) advNotes.push(`+${extraStations} est.`);
+      const ovCnt = state.knownRecipes.size + state.excludedRecipes.size;
+      if (ovCnt > 0) advNotes.push(`${ovCnt} overrides`);
+      const advBadge = $("r-adv-badge");
+      if (advBadge) {
+        if (advNotes.length) {
+          advBadge.textContent = advNotes.join(" · ");
+          advBadge.classList.remove("hidden");
+        } else {
+          advBadge.classList.add("hidden");
+        }
+      }
     }
 
     function renderStationFilters() {
@@ -2256,25 +2415,24 @@
     }
 
     function renderRouteProfBar() {
-      const counts = {};
-      for (const r of DATA.recipes) counts[r.prof] = (counts[r.prof] || 0) + 1;
-
-      $("route-prof-bar").innerHTML = PROFS.map(p => {
+      const prim = PROFS.filter(p => !p.secondary);
+      const sec = PROFS.filter(p => p.secondary);
+      const btnHtml = (p) => {
         const active = state.route.prof === p.slug;
         return `
-          <button data-rprof="${p.slug}" class="flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition cursor-pointer ${
+          <button data-rprof="${p.slug}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs transition cursor-pointer ${
             active
-              ? "bg-[var(--card)] border-[var(--primary)] ring-1 ring-[var(--primary)]"
-              : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)] opacity-85 hover:opacity-100"
+              ? "bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--foreground)] font-bold shadow-sm"
+              : "bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)]"
           }">
-            <img src="${iconSrc(p.ic)}" width="32" height="32" class="wow-icon" alt="${p.name}" />
-            <div class="min-w-0">
-              <div class="font-bold text-xs truncate">${p.name}</div>
-              <div class="text-xs text-[var(--muted-foreground)] truncate">${p.es} · ${counts[p.slug] || 0} rec.${p.secondary ? ' · Secundaria' : ''}</div>
-            </div>
+            <img src="${iconSrc(p.ic)}" width="20" height="20" class="wow-icon" alt="" />
+            <span>${p.es}</span>
           </button>
         `;
-      }).join("");
+      };
+      $("route-prof-bar").innerHTML = prim.map(btnHtml).join("") +
+        `<span class="hidden sm:inline-block h-5 w-px bg-[var(--border)] mx-0.5"></span>` +
+        sec.map(btnHtml).join("");
 
       $("route-prof-bar").querySelectorAll("button[data-rprof]").forEach(btn => {
         btn.onclick = () => {
@@ -2320,11 +2478,150 @@
       });
     }
 
+    function describeStepAction(st, res, idx) {
+      const r = st.ev.r;
+      if (!r.make || !r.make[0]) {
+        return { text: "Aplica los encantamientos y continúa al siguiente paso", icon: "✨", tone: "text-[var(--muted-foreground)]" };
+      }
+      const outId = r.make[0];
+      const reusedLater = res.steps.slice(idx + 1).some(later => {
+        const list = later.ev.effReagents || later.ev.reagents || [];
+        return list.some(rg => rg.id === outId);
+      });
+      if (reusedLater) {
+        return { text: "Guárdalos en la bolsa: se reutilizan como material más adelante", icon: "📦", tone: "text-[var(--primary)] font-medium" };
+      }
+      if (state.route.sellMode === "none") {
+        return { text: "Guárdalos o consúmelos (modo sin venta)", icon: "🎒", tone: "text-[var(--muted-foreground)]" };
+      }
+      if (st.ahUnits > 0.1 && st.vendorUnits > 0.1) {
+        return { text: `Vende ~${Math.round(st.ahUnits)} en Subasta (AH) y el resto en NPC (+${fmtMoneyPlain(st.rev)})`, icon: "💰", tone: "text-[var(--success)] font-medium" };
+      }
+      if (st.ahUnits > 0.1) {
+        return { text: `Vende en Subasta AH (~${fmtMoneyPlain(st.rev)} recuperados · ${st.ev.soldPerDay.toFixed(1)}/d)`, icon: "💰", tone: "text-[var(--success)] font-medium" };
+      }
+      if (st.rev > 0) {
+        return { text: `Vende al Vendedor NPC al terminar (+${fmtMoneyPlain(st.rev)} seguros)`, icon: "🪙", tone: "text-[var(--muted-foreground)]" };
+      }
+      return { text: "Consumo propio / objeto ligado", icon: "🎒", tone: "text-[var(--muted-foreground)]" };
+    }
+
+    function renderRouteSideTabs() {
+      const isShop = state.routeSideTab !== "learn";
+      const tabShop = $("side-tab-shop");
+      const tabLearn = $("side-tab-learn");
+      if (tabShop && tabLearn) {
+        tabShop.className = `text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer ${
+          isShop
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm"
+            : "bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]"
+        }`;
+        tabLearn.className = `text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer ${
+          !isShop
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm"
+            : "bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]"
+        }`;
+      }
+      $("side-panel-shop")?.classList.toggle("hidden", !isShop);
+      $("side-panel-learn")?.classList.toggle("hidden", isShop);
+    }
+
+    function renderRouteSpotlight(res) {
+      const slot = $("route-spotlight");
+      if (!slot) return;
+      if (!res || !res.feasible || !res.steps.length) {
+        slot.innerHTML = "";
+        return;
+      }
+      const st = res.steps[0];
+      const r = st.ev.r;
+      const cStart = skillColor(r, st.from);
+      const actionInfo = describeStepAction(st, res, 0);
+      const meanQty = Math.ceil(st.crafts);
+      const safeQty = Math.ceil(st.craftsConf || st.crafts);
+      const qtyLabel = (res.shopConf !== "mean" && safeQty > meanQty)
+        ? `~${meanQty} veces <span class="text-[var(--muted-foreground)] font-normal">(lleva mats para ${safeQty} por seguridad)</span>`
+        : `~${meanQty} veces`;
+
+      const probExplain = st.pStart >= 0.999 && st.pEnd >= 0.999
+        ? "Receta naranja: sube 1 punto seguro en cada crafteo (100%)"
+        : `Receta ${cStart}: empieza al ${Math.round(st.pStart * 100)}% y termina al ${Math.round(st.pEnd * 100)}% por crafteo`;
+
+      const miniTasks = [];
+      if (st.rankBefore && st.rankBefore.length) {
+        for (const rk of st.rankBefore) {
+          miniTasks.push(`<li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-bold shrink-0 mt-0.5">RANGO</span><span>Visita al entrenador para aprender <b>${esc(rk.name)}</b> (límite ${rk.cap} · req. PJ nv.${rk.reqLvl}${rk.effCost > 0 ? ` · ${fmtMoneyPlain(rk.effCost)}` : ""}).</span></li>`);
+        }
+      }
+      if (!st.ev.learn.known && st.ev.learn.source !== "auto") {
+        miniTasks.push(`<li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[10px] font-bold shrink-0 mt-0.5">RECETA</span><span>Aprende <b>${esc(r.n)}</b> (${esc(st.ev.learn.label)}${st.ev.learn.cost ? ` · ${fmtMoneyPlain(st.ev.learn.cost)}` : " · Gratis"}).</span></li>`);
+      }
+      if (r.focus) {
+        miniTasks.push(`<li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[10px] font-bold shrink-0 mt-0.5">LUGAR</span><span>Acércate a <b>${esc(r.focus)}</b> para poder fabricarla.</span></li>`);
+      }
+      miniTasks.push(`<li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded badge-${cStart} text-[10px] font-bold shrink-0 mt-0.5">CRAFTEAR</span><span>Fabrica <b class="q-${r.q}">${esc(r.n)}</b> <b>${qtyLabel}</b> desde skill <b>${st.from}</b> hasta <b>${st.to}</b>. <span class="text-[var(--muted-foreground)]">(${probExplain}.)</span></span></li>`);
+      miniTasks.push(`<li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[10px] font-bold shrink-0 mt-0.5">DESPUÉS</span><span class="${actionInfo.tone}">${actionInfo.icon} ${actionInfo.text}.</span></li>`);
+
+      const stepMats = (st.ev.effReagents || st.ev.reagents || []).map(rg => {
+        const needed = Math.ceil(rg.qty * (st.craftsConf || st.crafts));
+        return `
+          <button data-open-item="${rg.id}" data-tip-item="${rg.id}" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs cursor-pointer transition">
+            <img src="${iconSrc(rg.info.ic)}" width="16" height="16" class="wow-icon" alt="" />
+            <span class="font-bold font-mono tabular">${needed}×</span>
+            <span class="q-${rg.info.q}">${esc(rg.info.name)}</span>
+          </button>
+        `;
+      }).join("");
+
+      slot.innerHTML = `
+        <div class="spotlight-card p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${iconSrc(r.ic)}" width="42" height="42" class="wow-icon cursor-pointer shadow-sm" ${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} data-open-recipe="${r.s}" alt="" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--primary)]">🎯 Qué hacer ahora · Paso 1 de ${res.steps.length}</span>
+                  <span class="text-[11px] font-mono tabular px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-semibold">Skill ${st.from} → ${st.to} (+${st.to - st.from})</span>
+                </div>
+                <button data-open-recipe="${r.s}" class="font-bold text-base q-${r.q} hover:underline text-left cursor-pointer mt-0.5">${esc(r.n)}</button>
+              </div>
+            </div>
+
+            <div class="text-right shrink-0 text-xs">
+              <div class="text-[var(--muted-foreground)]">Balance del paso</div>
+              <div class="text-sm font-bold">${st.netCraft < 0 ? `<span class="text-[var(--success)]">Ganas ${fmtMoney(-st.netCraft, true)}</span>` : (st.netCraft > 0 ? `<span class="text-[var(--error)]">Coste ${fmtMoney(-st.netCraft, true)}</span>` : fmtMoney(0))}</div>
+            </div>
+          </div>
+
+          <ol class="space-y-1.5 text-xs leading-relaxed">${miniTasks.join("")}</ol>
+
+          <div class="pt-2 border-t border-[var(--border)]/70 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] text-[var(--muted-foreground)] font-medium mr-1">Materiales del paso:</span>
+              ${stepMats}
+            </div>
+            ${st.to < 300 ? `<button data-step-done="${st.to}" class="ml-auto px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-xs hover:opacity-90 transition cursor-pointer shadow-sm">✓ Ya llegué a skill ${st.to} · Siguiente paso</button>` : ''}
+          </div>
+        </div>
+      `;
+
+      slot.querySelectorAll("[data-open-recipe]").forEach(el => { el.onclick = () => openRecipeModal(Number(el.dataset.openRecipe)); });
+      slot.querySelectorAll("[data-open-item]").forEach(el => { el.onclick = () => openItemModal(Number(el.dataset.openItem)); });
+      slot.querySelectorAll("button[data-step-done]").forEach(b => {
+        b.onclick = () => {
+          state.route.from = Math.max(1, Math.min(299, Number(b.dataset.stepDone)));
+          saveRouteConfig();
+          renderRoute();
+        };
+      });
+    }
+
     function renderRoute() {
       syncRouteControls();
       renderRouteProfBar();
       renderStationFilters();
       renderAcqFilters();
+      renderRouteSideTabs();
 
       const hasOverrides = state.knownRecipes.size > 0 || state.excludedRecipes.size > 0;
       $("r-reset-overrides").classList.toggle("hidden", !hasOverrides);
@@ -2337,18 +2634,20 @@
 
       if (!res.feasible) {
         $("route-kpis").innerHTML = "";
+        $("route-spotlight").innerHTML = "";
         $("route-status-pill").textContent = res.reason === "char_level"
           ? `Nivel de PJ tope ${res.charCap}`
           : `Sin ruta en skill ${res.failedAt}`;
         const helpMsg = res.reason === "char_level"
           ? `Tu nivel de personaje (${state.route.charLevel}) solo permite subir hasta skill <b>${res.charCap}</b> (ya estás en ${res.start}). Sube el nivel de personaje para calcular más allá.`
-          : `Prueba activando más estaciones de trabajo, reduciendo el stock mínimo de receta AH, relajando la probabilidad mínima o marcando más fuentes.`;
+          : `Prueba activando más estaciones de trabajo en Opciones avanzadas, reduciendo el stock mínimo de receta AH o relajando la probabilidad mínima.`;
         $("route-steps").innerHTML = `
           <div class="p-6 text-center space-y-2">
             <p class="font-semibold text-[var(--error)]">${res.reason === "char_level" ? "Límite de nivel de personaje alcanzado" : `No se encontró ninguna receta elegible en el punto de habilidad ${res.failedAt}.`}</p>
             <p class="text-xs text-[var(--muted-foreground)]">${helpMsg}</p>
           </div>`;
         $("shopping-list").innerHTML = "";
+        $("shopping-progress").textContent = "";
         $("learn-list").innerHTML = "";
         $("learn-total-badge").textContent = "";
         $("point-table-body").innerHTML = "";
@@ -2356,139 +2655,106 @@
       }
 
       const netBalance = -res.totalCost;
-      const netLabel = netBalance > 0 ? "Beneficio Neto" : (netBalance < 0 ? "Coste Neto Final" : "Balance Neto");
+      const netLabel = netBalance > 0 ? "Beneficio neto estimado" : (netBalance < 0 ? "Coste neto final" : "Balance neto");
       const netColor = netBalance > 0 ? "text-[var(--success)]" : (netBalance < 0 ? "text-[var(--error)]" : "text-[var(--foreground)]");
-      const invHighlight = state.route.algo === "min_invest" ? "border-[var(--primary)] ring-1 ring-[var(--primary)]" : "border-[var(--border)]";
-      const netHighlight = (state.route.algo === "dp" || state.route.algo === "safe_margin" || state.route.algo === "cheap_level") ? "border-[var(--primary)] ring-1 ring-[var(--primary)]" : "border-[var(--border)]";
+      const invHighlight = state.route.algo === "min_invest" ? "border-[var(--primary)] ring-1 ring-[var(--primary)]" : "";
+      const netHighlight = (state.route.algo === "dp" || state.route.algo === "safe_margin" || state.route.algo === "cheap_level") ? "border-[var(--primary)] ring-1 ring-[var(--primary)]" : "";
+      const confShort = res.shopConf === "p90" ? "Margen P90" : (res.shopConf === "p85" ? "Margen P85" : "Media exacta");
 
       $("route-kpis").innerHTML = `
-        <div class="bg-[var(--card)] border ${invHighlight} rounded-xl p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Capital Inicial Necesario</div>
-          <div class="text-base font-bold mt-0.5">${fmtMoney(res.totalInvest)}</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Mats + Recetas + Rangos</div>
+        <div class="panel-card ${invHighlight} p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">1. Capital inicial necesario</div>
+          <div class="text-base font-bold mt-1">${fmtMoney(res.totalInvest)}</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] mt-1">Mats ${fmtMoneyPlain(res.totalGrossMat)} + Aprendizaje ${fmtMoneyPlain(res.learnCost)}</div>
         </div>
-        <div class="bg-[var(--card)] border ${netHighlight} rounded-xl p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">${netLabel}</div>
-          <div class="text-base font-bold mt-0.5 ${netColor}">${fmtMoney(netBalance, true)}</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Ventas − (Mats + Recetas)</div>
+        <div class="panel-card ${netHighlight} p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">2. ${netLabel}</div>
+          <div class="text-base font-bold mt-1 ${netColor}">${fmtMoney(netBalance, true)}</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] mt-1">Recuperas ~${fmtMoneyPlain(res.totalRev)} al vender</div>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Coste de Materiales</div>
-          <div class="text-base font-bold mt-0.5">${fmtMoney(res.totalGrossMat)}</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${res.shoppingList.length} ítems${res.intermediatesList.length ? ` · ${res.intermediatesList.length} inter.` : ''}</div>
+        <div class="panel-card p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">3. Crafteos y pasos</div>
+          <div class="text-base font-bold mt-1 font-mono tabular">${Math.ceil(res.totalCrafts).toLocaleString()} <span class="text-xs font-normal text-[var(--muted-foreground)]">crafteos · ${res.steps.length} pasos</span></div>
+          <div class="text-[11px] text-[var(--muted-foreground)] mt-1">Tramo ${res.start} → ${res.end}${res.cappedByCharLevel ? ` (tope nv.${state.route.charLevel})` : ''}</div>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Recetas y Rangos NPC</div>
-          <div class="text-base font-bold mt-0.5">${fmtMoney(res.learnCost)}</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${res.distinctRecipes} rec.${res.rankMilestones.length ? ` + ${res.rankMilestones.length} rango(s)` : ''}</div>
-        </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Recuperación por Ventas</div>
-          <div class="text-base font-bold mt-0.5">${fmtMoney(res.totalRev)}</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${state.route.algo === "safe_margin" ? "Solo AH en 🔒 Seguro" : "Tras 5% AH + depósito 15%"}</div>
-        </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Crafteos Esperados</div>
-          <div class="text-base font-bold mt-0.5 font-mono tabular">${Math.ceil(res.totalCrafts).toLocaleString()}</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Skill ${res.start} → ${res.end}${res.cappedByCharLevel ? ` (tope nv.${state.route.charLevel})` : ''}</div>
+        <div class="panel-card p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">4. Preparación</div>
+          <div class="text-base font-bold mt-1">${res.shoppingList.length} ítems · ${res.distinctRecipes} recetas</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] mt-1">${confShort}${res.rankMilestones.length ? ` · ${res.rankMilestones.length} rango(s)` : ''}${res.intermediatesList.length ? ` · ${res.intermediatesList.length} inter.` : ''}</div>
         </div>
       `;
 
       $("route-status-pill").textContent = state.route.algo === "safe_margin"
-        ? `${res.steps.length} tramos · ${Math.ceil(res.totalCrafts)} crafteos · 🔒 ${res.safePoints}/${res.points.length} pts seguros`
-        : `${res.steps.length} tramos · ${Math.ceil(res.totalCrafts)} crafteos${res.lowProbPoints ? ` · ⚠️ ${res.lowProbPoints} pt(s) baja prob.` : ''}`;
+        ? `${res.steps.length} pasos · 🔒 ${res.safePoints}/${res.points.length} pts seguros`
+        : `${res.steps.length} pasos · ${Math.ceil(res.totalCrafts)} crafteos${res.lowProbPoints ? ` · ⚠️ ${res.lowProbPoints} pt(s) baja prob.` : ''}`;
+
+      renderRouteSpotlight(res);
 
       $("route-steps").innerHTML = res.steps.map((st, idx) => {
         const r = st.ev.r;
-        const avgProb = (st.pts.length / st.crafts) * 100;
         const cStart = skillColor(r, st.from);
-        const cEnd = skillColor(r, st.to - 1);
         const badgeCls = `badge-${cStart}`;
         const pTxt = st.pStart === st.pEnd
           ? `${Math.round(st.pStart * 100)}%`
-          : `${Math.round(st.pStart * 100)}% → ${Math.round(st.pEnd * 100)}%`;
+          : `${Math.round(st.pStart * 100)}%→${Math.round(st.pEnd * 100)}%`;
         const isOpen = state.expandedSteps.has(idx);
+        const actionInfo = describeStepAction(st, res, idx);
 
         const rankHtml = (st.rankBefore && st.rankBefore.length) ? st.rankBefore.map(rk => `
-          <div class="px-3 sm:px-4 py-2 bg-[var(--primary)]/10 border-b border-[var(--primary)]/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="px-4 py-2.5 bg-[var(--primary)]/10 border-b border-[var(--primary)]/25 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
-              <span class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">RANGO</span>
-              <span class="font-semibold">Aprender <b>${esc(rk.name)}</b> (límite ${rk.cap}) antes de pasar de ${rk.prevCap}</span>
-              <span class="text-[var(--muted-foreground)]">· Req: skill ${rk.reqSkill}, PJ nv.${rk.reqLvl}${rk.note ? ` · ${esc(rk.note)}` : ''}</span>
+              <span class="px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-bold">SUBIR RANGO</span>
+              <span class="font-semibold">Aprende <b>${esc(rk.name)}</b> (límite ${rk.cap}) antes de seguir</span>
+              <span class="text-[var(--muted-foreground)]">· Req: skill ${rk.reqSkill}, PJ nv.${rk.reqLvl}</span>
             </div>
             <span class="font-mono font-bold">${rk.effCost > 0 ? fmtMoney(rk.effCost) : 'Misión / Gratis'}</span>
           </div>
         `).join("") : "";
 
-        // Liquidity badge for crafted item
-        let liqBadge = "";
-        if (r.make && r.make[0]) {
-          const sold = st.ev.soldPerDay;
-          const totalOut = st.crafts * (r.make[1] || 1);
-          if (sold > 0) {
-            const daysSupply = totalOut / sold;
-            const daysCls = daysSupply <= 1 ? "badge-green" : (daysSupply <= 3 ? "badge-yellow" : "badge-orange");
-            liqBadge = `<span class="text-xs px-1.5 py-0.5 rounded ${daysCls} font-mono tabular" title="Volumen diario en AH: ${sold.toFixed(1)}/día · Stock actual: ${st.ev.outStock}">AH ${sold.toFixed(1)}/d · ${daysSupply.toFixed(1)}d oferta</span>`;
-          } else {
-            liqBadge = `<span class="text-xs px-1.5 py-0.5 rounded badge-grey">AH 0 ventas/d (Vendor)</span>`;
-          }
-          if (st.vendorUnits > 0.1 && st.ahUnits > 0.1) {
-            liqBadge += ` <span class="text-xs text-[var(--warning)] font-medium">(Topado AH: ${Math.round(st.ahUnits)} AH + ${Math.round(st.vendorUnits)} NPC)</span>`;
-          }
-        }
-        let safeBadge = "";
-        if (st.ev.isSafeMargin) {
-          safeBadge = `<span class="text-xs px-1.5 py-0.5 rounded badge-safe font-medium" title="Margen neto > 0 en el 100% del histórico (${st.ev.histMargin.posDays}/${st.ev.histMargin.totalDays} días, peor día: +${fmtMoneyPlain(st.ev.histMargin.worstProfit)})">🔒 Seguro (${st.ev.histMargin.posDays}/${st.ev.histMargin.totalDays}d)</span>`;
-        } else if (state.route.algo === "safe_margin" && r.make?.[0] && st.ev.soldPerDay >= state.route.minSoldForAh) {
-          safeBadge = `<span class="text-xs text-[var(--muted-foreground)]">(Valorado NPC · no segura)</span>`;
-        }
-        const focusBadge = r.focus ? `<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]" title="Requiere estación de trabajo">🛠️ ${esc(r.focus)}</span>` : "";
-        const lowProbBadge = st.hasLowProbFallback ? `<span class="text-xs px-1.5 py-0.5 rounded badge-orange" title="Ninguna receta alcanza la probabilidad mínima aquí; se usa la mejor disponible (>0%).">⚠️ Prob. &lt; mín</span>` : "";
+        const focusBadge = r.focus ? `<span class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">🛠️ ${esc(r.focus)}</span>` : "";
+        const safeBadge = st.ev.isSafeMargin
+          ? `<span class="text-[11px] px-1.5 py-0.5 rounded badge-safe font-medium">🔒 Seguro ${st.ev.histMargin.posDays}/${st.ev.histMargin.totalDays}d</span>`
+          : "";
+        const lowProbBadge = st.hasLowProbFallback ? `<span class="text-[11px] px-1.5 py-0.5 rounded badge-orange">⚠️ Prob. &lt; mín</span>` : "";
 
         return `${rankHtml}
-          <div class="p-3 sm:px-4 hover:bg-[var(--content)]/40 transition">
+          <div class="p-3.5 sm:px-4 hover:bg-[var(--content)]/35 transition ${idx === 0 ? 'bg-[var(--primary)]/[0.04]' : ''}">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="text-center px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono tabular shrink-0">
-                  <div class="text-xs font-bold">${st.from} → ${st.to}</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">+${st.to - st.from} pts</div>
-                </div>
-                <img src="${iconSrc(r.ic)}" width="34" height="34" class="wow-icon cursor-pointer" ${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} data-open-recipe="${r.s}" alt="" />
-                <div class="min-w-0">
+              <div class="flex items-start gap-3 min-w-0 flex-1">
+                <div class="timeline-node node-${cStart} mt-0.5">${idx + 1}</div>
+                <img src="${iconSrc(r.ic)}" width="34" height="34" class="wow-icon cursor-pointer mt-0.5" ${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} data-open-recipe="${r.s}" alt="" />
+                <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[11px] font-mono tabular px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-bold">${st.from}→${st.to}</span>
                     <button data-open-recipe="${r.s}" ${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} class="font-bold text-sm q-${r.q} hover:underline text-left cursor-pointer">${esc(r.n)}</button>
-                    ${r.isNew ? '<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-semibold">Nueva</span>' : ''}
-                    <span class="text-xs px-1.5 py-0.5 rounded ${badgeCls} font-medium">${pTxt} (${cStart === cEnd ? cStart : `${cStart}→${cEnd}`})</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded ${badgeCls} font-medium">${pTxt}</span>
                     ${focusBadge}
-                    ${lowProbBadge}
-                    ${liqBadge}
                     ${safeBadge}
+                    ${lowProbBadge}
                   </div>
-                  <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-[var(--muted-foreground)] mt-0.5">
-                    <span>Req <b>${r.req}</b> · <b>${esc(st.ev.learn.badge)}</b>${st.ev.learn.known ? ' (Ya conocida)' : (st.ev.learn.cost ? `: ${fmtMoneyPlain(st.ev.learn.cost)}` : ' (Gratis)')}</span>
-                    <span>Media prob: <b>${avgProb.toFixed(0)}%</b></span>
-                    <span>Rangos: <span class="diff-orange">${r.req}</span>/<span class="diff-yellow">${r.y}</span>/<span class="diff-green">${r.gr}</span>/<span class="diff-grey">${r.g}</span></span>
+                  <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs mt-1">
+                    <span class="${actionInfo.tone}">${actionInfo.icon} ${actionInfo.text}</span>
+                    <span class="text-[var(--muted-foreground)]">· ${esc(st.ev.learn.badge)}${st.ev.learn.known ? ' (Ya la tienes)' : (st.ev.learn.cost ? `: ${fmtMoneyPlain(st.ev.learn.cost)}` : '')}</span>
                   </div>
                 </div>
               </div>
 
-              <div class="flex flex-wrap items-center gap-3 ml-auto">
+              <div class="flex flex-wrap items-center gap-3 ml-auto shrink-0">
                 <div class="text-right">
-                  <div class="font-bold font-mono tabular">×${st.crafts.toFixed(1)} <span class="text-[var(--muted-foreground)] font-normal">crafteos</span>${res.shopConf !== "mean" && st.craftsConf > st.crafts + 0.5 ? ` <span class="text-[11px] font-normal text-[var(--muted-foreground)]" title="Margen de seguridad (${res.shopConf.toUpperCase()})">(≤${Math.ceil(st.craftsConf)})</span>` : ''}</div>
-                  <div class="text-xs">
+                  <div class="font-bold font-mono tabular text-xs">×${Math.ceil(st.crafts)} <span class="text-[var(--muted-foreground)] font-normal">crafteos</span>${res.shopConf !== "mean" && Math.ceil(st.craftsConf) > Math.ceil(st.crafts) ? ` <span class="text-[11px] font-normal text-[var(--muted-foreground)]">(≤${Math.ceil(st.craftsConf)})</span>` : ''}</div>
+                  <div class="text-xs mt-0.5">
                     ${st.netCraft < 0
                       ? `<span class="text-[var(--success)] font-semibold">Ganas ${fmtMoney(-st.netCraft, true)}</span>`
                       : (st.netCraft > 0
                         ? `<span class="text-[var(--error)] font-semibold">Pierdes ${fmtMoney(-st.netCraft, true)}</span>`
                         : `<span class="text-[var(--muted-foreground)]">Equilibrio ${fmtMoney(0)}</span>`)}
                   </div>
-                  ${state.route.algo === "min_invest" ? `<div class="text-xs text-[var(--muted-foreground)] mt-0.5">Inversión mats: ${fmtMoney(st.grossMat)}</div>` : ''}
                 </div>
                 <div class="flex items-center gap-1">
-                  ${st.to < 300 ? `<button data-step-done="${st.to}" title="Avanzar tu habilidad actual hasta ${st.to} y recalcular lo que te falta" class="text-xs px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] hover:text-[var(--success)] cursor-pointer">✓ Hecho</button>` : ''}
-                  <button data-known="${r.s}" title="Marcar como ya aprendida (coste aprendizaje = 0)" class="text-xs px-2 py-1 rounded border cursor-pointer ${state.knownRecipes.has(r.s) ? 'bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">✓ Sé</button>
-                  <button data-exclude="${r.s}" title="Excluir esta receta y recalcular ruta" class="text-xs px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--error)] hover:text-[var(--error)] cursor-pointer">✕</button>
-                  <button data-expand="${idx}" class="text-xs px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${isOpen ? '▲' : '▼'}</button>
+                  ${st.to < 300 ? `<button data-step-done="${st.to}" title="Avanzar tu habilidad actual hasta ${st.to} y recalcular" class="text-xs px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] hover:text-[var(--success)] cursor-pointer font-medium">✓ Hecho</button>` : ''}
+                  <button data-known="${r.s}" title="Marcar como ya aprendida (coste aprendizaje = 0)" class="text-xs px-2 py-1 rounded-lg border cursor-pointer ${state.knownRecipes.has(r.s) ? 'bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">✓ Sé</button>
+                  <button data-exclude="${r.s}" title="Excluir esta receta y recalcular ruta" class="text-xs px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--error)] hover:text-[var(--error)] cursor-pointer">✕</button>
+                  <button data-expand="${idx}" class="text-xs px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${isOpen ? 'Ocultar ▲' : 'Detalles ▼'}</button>
                 </div>
               </div>
             </div>
@@ -2568,35 +2834,46 @@
       }
 
       const confTxt = res.shopConf === "p90" ? "Margen P90 (muy seguro)" : (res.shopConf === "p85" ? "Margen P85 (seguro)" : "Media esperada");
-      $("shopping-subtitle").textContent = `${confTxt}${res.intermediatesList.length ? ` · ${res.intermediatesList.length} intermedios desglosados` : ''}`;
+      $("shopping-subtitle").textContent = `${confTxt}${res.intermediatesList.length ? ` · ${res.intermediatesList.length} intermedios` : ''}`;
 
-      const renderShopRow = (m) => `
-        <div class="px-4 py-2 flex items-center justify-between gap-2 hover:bg-[var(--content)]/40 transition">
+      const checkedCount = res.shoppingList.filter(m => state.checkedShopItems.has(m.id)).length;
+      $("shopping-progress").textContent = res.shoppingList.length
+        ? `${checkedCount}/${res.shoppingList.length} comprados · Total ${fmtMoneyPlain(res.shoppingList.reduce((a, b) => a + b.subtotal, 0))}`
+        : "";
+
+      const renderShopRow = (m) => {
+        const isDone = state.checkedShopItems.has(m.id);
+        return `
+        <div class="px-3.5 py-2 flex items-center justify-between gap-2 hover:bg-[var(--content)]/40 transition ${isDone ? 'opacity-50' : ''}">
           <div class="flex items-center gap-2 min-w-0">
-            <img src="${iconSrc(m.info.ic)}" width="24" height="24" class="wow-icon cursor-pointer" data-tip-item="${m.id}" data-open-item="${m.id}" alt="" />
+            <input type="checkbox" data-shop-check="${m.id}" ${isDone ? 'checked' : ''} class="accent-[var(--success)] cursor-pointer shrink-0" title="Marcar como comprado" />
+            <img src="${iconSrc(m.info.ic)}" width="22" height="22" class="wow-icon cursor-pointer" data-tip-item="${m.id}" data-open-item="${m.id}" alt="" />
             <div class="min-w-0">
-              <button data-open-item="${m.id}" data-tip-item="${m.id}" class="font-medium truncate q-${m.info.q} hover:underline text-left block max-w-full cursor-pointer">${esc(m.info.name)}</button>
-              <div class="text-xs text-[var(--muted-foreground)]">${m.source === 'vendor' ? 'Vendedor NPC' : m.source === 'manual' ? 'Manual' : 'Subasta (AH)'} · ${fmtMoney(m.unitPrice)}/u</div>
+              <button data-open-item="${m.id}" data-tip-item="${m.id}" class="font-medium truncate q-${m.info.q} hover:underline text-left block max-w-full cursor-pointer ${isDone ? 'line-through' : ''}">${esc(m.info.name)}</button>
+              <div class="text-[11px] text-[var(--muted-foreground)]">${m.source === 'vendor' ? 'NPC' : m.source === 'manual' ? 'Manual' : 'AH'} · ${fmtMoneyPlain(m.unitPrice)}/u</div>
             </div>
           </div>
           <div class="text-right shrink-0">
-            <div class="font-bold font-mono tabular">×${Math.ceil(m.qty)}</div>
-            <div class="text-xs">${fmtMoney(m.subtotal)}</div>
+            <div class="font-bold font-mono tabular text-xs">×${Math.ceil(m.qty)}</div>
+            <div class="text-[11px]">${fmtMoney(m.subtotal)}</div>
           </div>
         </div>
       `;
+      };
       const ahItems = res.shoppingList.filter(m => m.group !== "vendor");
       const npcItems = res.shoppingList.filter(m => m.group === "vendor");
+      const ahSum = ahItems.reduce((a, b) => a + b.subtotal, 0);
+      const npcSum = npcItems.reduce((a, b) => a + b.subtotal, 0);
       let shopHtml = "";
       if (res.intermediatesList.length) {
-        shopHtml += `<div class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide bg-[var(--content)] text-[var(--primary)]">Intermedios a fabricar primero (ya desglosados arriba)</div>`;
+        shopHtml += `<div class="px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide bg-[var(--content)] text-[var(--primary)]">Intermedios a fabricar primero (ya desglosados)</div>`;
         shopHtml += res.intermediatesList.map(im => `
-          <div class="px-4 py-2 flex items-center justify-between gap-2 hover:bg-[var(--content)]/40 transition">
+          <div class="px-3.5 py-2 flex items-center justify-between gap-2 hover:bg-[var(--content)]/40 transition">
             <div class="flex items-center gap-2 min-w-0">
-              <img src="${iconSrc(im.info.ic)}" width="24" height="24" class="wow-icon cursor-pointer" data-tip-item="${im.id}" data-open-item="${im.id}" alt="" />
+              <img src="${iconSrc(im.info.ic)}" width="22" height="22" class="wow-icon cursor-pointer" data-tip-item="${im.id}" data-open-item="${im.id}" alt="" />
               <div class="min-w-0">
                 <button data-open-item="${im.id}" data-tip-item="${im.id}" class="font-medium truncate q-${im.info.q} hover:underline text-left block max-w-full cursor-pointer">${esc(im.info.name)}</button>
-                <div class="text-xs text-[var(--muted-foreground)]">Fabricar (${esc(im.recipe.n)}) · ${fmtMoney(im.unitPrice)}/u vs AH</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">Fabricar (${esc(im.recipe.n)})</div>
               </div>
             </div>
             <div class="text-right shrink-0 font-bold font-mono tabular">×${Math.ceil(im.qty)}</div>
@@ -2604,64 +2881,86 @@
         `).join("");
       }
       if (ahItems.length) {
-        shopHtml += `<div class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide bg-[var(--content)] text-[var(--muted-foreground)]">Comprar en Subasta (AH) (${ahItems.length})</div>`;
+        shopHtml += `<div class="px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide bg-[var(--content)] text-[var(--muted-foreground)] flex justify-between"><span>Comprar en Subasta (${ahItems.length})</span><span>${fmtMoneyPlain(ahSum)}</span></div>`;
         shopHtml += ahItems.map(renderShopRow).join("");
       }
       if (npcItems.length) {
-        shopHtml += `<div class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide bg-[var(--content)] text-[var(--muted-foreground)]">Comprar en Vendedor NPC (${npcItems.length})</div>`;
+        shopHtml += `<div class="px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide bg-[var(--content)] text-[var(--muted-foreground)] flex justify-between"><span>Vendedor NPC (${npcItems.length})</span><span>${fmtMoneyPlain(npcSum)}</span></div>`;
         shopHtml += npcItems.map(renderShopRow).join("");
       }
       $("shopping-list").innerHTML = shopHtml || '<div class="p-4 text-xs text-[var(--muted-foreground)]">Sin materiales.</div>';
 
+      $("shopping-list").querySelectorAll("input[data-shop-check]").forEach(cb => {
+        cb.onchange = () => {
+          const id = Number(cb.dataset.shopCheck);
+          if (cb.checked) state.checkedShopItems.add(id);
+          else state.checkedShopItems.delete(id);
+          renderRoute();
+        };
+      });
       $("shopping-list").querySelectorAll("[data-open-item]").forEach(el => {
         el.onclick = () => openItemModal(Number(el.dataset.openItem));
       });
 
       $("learn-total-badge").innerHTML = `Total: ${fmtMoney(res.learnCost)}`;
       const rankListHtml = res.rankMilestones.map(rk => `
-        <div class="px-4 py-2 flex items-center justify-between gap-2 bg-[var(--primary)]/5 hover:bg-[var(--content)]/40 transition">
+        <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[var(--primary)]/5 hover:bg-[var(--content)]/40 transition">
           <div class="min-w-0">
             <div class="font-semibold text-[var(--primary)]">Rango ${esc(rk.name)} (hasta ${rk.cap})</div>
-            <div class="text-xs text-[var(--muted-foreground)] truncate">Req skill ${rk.reqSkill} · PJ nv.${rk.reqLvl}${rk.note ? ` · ${esc(rk.note)}` : ''}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">Req skill ${rk.reqSkill} · PJ nv.${rk.reqLvl}${rk.note ? ` · ${esc(rk.note)}` : ''}</div>
           </div>
-          <div class="text-right shrink-0 font-medium">${rk.effCost > 0 ? fmtMoney(rk.effCost) : '<span class="text-[var(--muted-foreground)]">Misión/Gratis</span>'}</div>
+          <div class="text-right shrink-0 font-medium">${rk.effCost > 0 ? fmtMoney(rk.effCost) : '<span class="text-[var(--muted-foreground)]">Gratis</span>'}</div>
         </div>
       `).join("");
       $("learn-list").innerHTML = rankListHtml + res.learnList.map(l => {
         const tipAttr = l.ev.learn.itemId ? `data-tip-item="${l.ev.learn.itemId}"` : `data-tip-spell="${l.ev.r.s}"`;
         const clickAttr = l.ev.learn.itemId ? `data-open-item="${l.ev.learn.itemId}"` : `data-open-recipe="${l.ev.r.s}"`;
+        const known = state.knownRecipes.has(l.ev.r.s);
         return `
-        <div class="px-4 py-2 flex items-center justify-between gap-2 hover:bg-[var(--content)]/40 transition">
+        <div class="px-3.5 py-2 flex items-center justify-between gap-2 hover:bg-[var(--content)]/40 transition">
           <div class="flex items-center gap-2 min-w-0">
-            <img src="${iconSrc(l.ev.r.ic)}" width="24" height="24" class="wow-icon cursor-pointer" ${tipAttr} ${clickAttr} alt="" />
+            <button data-known-side="${l.ev.r.s}" title="Marcar como ya aprendida" class="text-[11px] px-1.5 py-0.5 rounded border cursor-pointer shrink-0 ${known ? 'bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">✓</button>
+            <img src="${iconSrc(l.ev.r.ic)}" width="22" height="22" class="wow-icon cursor-pointer" ${tipAttr} ${clickAttr} alt="" />
             <div class="min-w-0">
               <button ${clickAttr} ${tipAttr} class="font-medium truncate hover:underline text-left block max-w-full cursor-pointer">${esc(l.ev.r.n)}</button>
-              <div class="text-xs text-[var(--muted-foreground)] truncate">Req ${l.ev.r.req} (usada en ${l.firstUsedAt}) · ${esc(l.ev.learn.label)}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] truncate">Req ${l.ev.r.req} (paso ${l.firstUsedAt}) · ${esc(l.ev.learn.label)}</div>
             </div>
           </div>
-          <div class="text-right shrink-0 font-medium">
-            ${l.ev.learn.known ? '<span class="text-[var(--success)]">Ya conocida</span>' : (l.ev.learn.cost ? fmtMoney(l.ev.learn.cost) : '<span class="text-[var(--muted-foreground)]">Gratis</span>')}
+          <div class="text-right shrink-0 font-medium text-xs">
+            ${l.ev.learn.known ? '<span class="text-[var(--success)]">Conocida</span>' : (l.ev.learn.cost ? fmtMoney(l.ev.learn.cost) : '<span class="text-[var(--muted-foreground)]">Gratis</span>')}
           </div>
         </div>
       `;
       }).join("");
+      $("learn-list").querySelectorAll("button[data-known-side]").forEach(btn => {
+        btn.onclick = () => {
+          const id = Number(btn.dataset.knownSide);
+          if (state.knownRecipes.has(id)) state.knownRecipes.delete(id);
+          else state.knownRecipes.add(id);
+          savePersisted();
+          renderRoute();
+        };
+      });
       $("learn-list").querySelectorAll("[data-open-item]").forEach(el => { el.onclick = () => openItemModal(Number(el.dataset.openItem)); });
       $("learn-list").querySelectorAll("[data-open-recipe]").forEach(el => { el.onclick = () => openRecipeModal(Number(el.dataset.openRecipe)); });
     }
 
     function renderStepDetails(st) {
+      const r = st.ev.r;
       const matsList = st.ev.effReagents || st.ev.reagents;
+      const avgProb = (st.pts.length / st.crafts) * 100;
+      const stepMult = st.craftsConf || st.crafts;
       const matsHtml = matsList.map(rg => {
         const unitP = rg.effUnitPrice ?? rg.unitPrice;
-        const srcTxt = rg.effSource === "craft" ? "fabricar intermedio" : rg.source;
+        const srcTxt = rg.effSource === "craft" ? "intermedio" : rg.source;
         return `
         <div class="flex items-center justify-between gap-2 py-1">
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
             <img src="${iconSrc(rg.info.ic)}" width="18" height="18" class="wow-icon cursor-pointer" data-tip-item="${rg.id}" data-open-item="${rg.id}" alt="" />
-            <button data-open-item="${rg.id}" data-tip-item="${rg.id}" class="hover:underline text-left cursor-pointer">${rg.qty}× ${esc(rg.info.name)}</button>
-            <span class="text-[var(--muted-foreground)]">(${srcTxt})</span>
+            <button data-open-item="${rg.id}" data-tip-item="${rg.id}" class="hover:underline text-left cursor-pointer truncate"><b>${rg.qty}×</b> ${esc(rg.info.name)}</button>
+            <span class="text-[11px] text-[var(--muted-foreground)] shrink-0">(${srcTxt} · total ~${Math.ceil(rg.qty * stepMult)})</span>
           </div>
-          <div>${fmtMoney(unitP != null ? unitP * rg.qty : null)}</div>
+          <div class="shrink-0">${fmtMoney(unitP != null ? unitP * rg.qty : null)}</div>
         </div>
       `;
       }).join("");
@@ -2672,38 +2971,92 @@
         return `
           <div class="flex items-center justify-between gap-2 py-0.5 text-xs">
             <span class="font-mono tabular">Skill ${pt.x}→${pt.x+1}: <b class="diff-${col}">${(pt.best.p*100).toFixed(1)}%</b> (${pt.best.expCrafts.toFixed(2)} cr.)</span>
-            <span class="text-[var(--muted-foreground)]">${alt ? `Alt: ${esc(alt.ev.r.n)} (+${fmtMoneyPlain(alt.rankMetric - pt.best.rankMetric)})` : 'Sin alternativa'}</span>
+            <span class="text-[var(--muted-foreground)] truncate">${alt ? `Alt: ${esc(alt.ev.r.n)} (+${fmtMoneyPlain(alt.rankMetric - pt.best.rankMetric)})` : 'Sin alternativa'}</span>
           </div>
         `;
       }).join("");
 
+      const liqNote = (r.make && r.make[0])
+        ? (st.ev.soldPerDay > 0
+          ? `Liquidez AH: <b>${st.ev.soldPerDay.toFixed(1)}/día</b> · Stock actual: <b>${st.ev.outStock}</b>`
+          : `Sin ventas registradas en AH (valorado a NPC)`)
+        : "Servicio / Encantamiento";
+
       return `
-        <div class="mt-3 pt-3 border-t border-[var(--border)] grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div class="bg-[var(--content)] rounded-lg p-2.5 border border-[var(--border)]">
-            <div class="font-semibold mb-1">Coste/crafteo: ${fmtMoney(st.ev.effMatCost ?? st.ev.matCost)} · Retorno medio tramo: ${fmtMoney(st.rev / st.crafts)}</div>
-            <div class="divide-y divide-[var(--border)]">${matsHtml}</div>
+        <div class="mt-3 pt-3 border-t border-[var(--border)] space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
+            <span>Prob. media: <b class="text-[var(--foreground)]">${avgProb.toFixed(0)}%</b> · Rangos: <span class="diff-orange font-semibold">${r.req}</span>/<span class="diff-yellow font-semibold">${r.y}</span>/<span class="diff-green font-semibold">${r.gr}</span>/<span class="diff-grey font-semibold">${r.g}</span></span>
+            <span>${liqNote}</span>
           </div>
-          <div class="bg-[var(--content)] rounded-lg p-2.5 border border-[var(--border)] max-h-48 overflow-y-auto">
-            <div class="font-semibold mb-1">Probabilidad por punto y mejor alternativa</div>
-            ${ptsHtml}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-[var(--content)] rounded-xl p-3 border border-[var(--border)]">
+              <div class="font-semibold mb-1.5">Materiales/crafteo: ${fmtMoney(st.ev.effMatCost ?? st.ev.matCost)} · Retorno medio: ${fmtMoney(st.rev / st.crafts)}</div>
+              <div class="divide-y divide-[var(--border)]">${matsHtml}</div>
+            </div>
+            <div class="bg-[var(--content)] rounded-xl p-3 border border-[var(--border)] max-h-48 overflow-y-auto">
+              <div class="font-semibold mb-1.5">Probabilidad por punto y alternativa</div>
+              ${ptsHtml}
+            </div>
           </div>
         </div>
       `;
     }
 
     // =========================================================================
-    // TAB 2: PROFITABILITY EXPLORER
+    // TAB 2: PROFITABILITY EXPLORER (TRADING PLATFORM VIEW)
     // =========================================================================
+    function renderMiniSparklineSvg(itemId, hk = state.house, tone = "auto") {
+      if (!itemId) return '<span class="text-[var(--muted-foreground)] text-[11px]">—</span>';
+      const merged = getMergedDailyHist(hk);
+      const raw = merged.p?.[String(itemId)];
+      if (!Array.isArray(raw) || raw.length < 2) {
+        return '<span class="text-[var(--muted-foreground)] text-[11px]">—</span>';
+      }
+      const vals = raw.slice(-30).filter(v => v > 0);
+      if (vals.length < 2) return '<span class="text-[var(--muted-foreground)] text-[11px]">—</span>';
+
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const W = 68, H = 22, P = 2.5;
+      const span = Math.max(1, maxV - minV);
+      const pts = vals.map((v, i) => {
+        const x = P + (i / (vals.length - 1)) * (W - P * 2);
+        const y = maxV === minV ? H / 2 : (P + (1 - (v - minV) / span) * (H - P * 2));
+        return [x, y];
+      });
+      const linePath = pts.map((pt, i) => `${i === 0 ? "M" : "L"}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
+      const lastPt = pts[pts.length - 1];
+      const firstPt = pts[0];
+      const areaPath = `${linePath} L${lastPt[0].toFixed(1)},${(H - 1).toFixed(1)} L${firstPt[0].toFixed(1)},${(H - 1).toFixed(1)} Z`;
+
+      let color = "#64748b";
+      if (tone === "spike") color = "#f59e0b";
+      else if (tone === "down") color = "#ef4444";
+      else if (tone === "up") color = "#22c55e";
+      else {
+        const delta = vals[vals.length - 1] - vals[0];
+        color = delta > vals[0] * 0.05 ? "#22c55e" : (delta < -vals[0] * 0.05 ? "#ef4444" : "#3b82f6");
+      }
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="inline-block overflow-visible align-middle" aria-hidden="true">
+          <path d="${areaPath}" fill="${color}" fill-opacity="0.14" />
+          <path d="${linePath}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="2" fill="${color}" />
+        </svg>
+      `;
+    }
+
     function renderProfitProfChips() {
       const allOn = state.profit.profs.size === PROFS.length;
       $("profit-prof-chips").innerHTML = `
-        <button id="p-prof-all" class="text-xs px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${allOn ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">Todas (${PROFS.length})</button>
+        <button id="p-prof-all" class="text-[11px] px-2.5 py-1 rounded-full border font-semibold cursor-pointer ${allOn ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">Todas (${PROFS.length})</button>
       ` + PROFS.map(p => {
         const on = state.profit.profs.has(p.slug);
         return `
-          <button data-pprof="${p.slug}" class="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg border cursor-pointer ${on ? 'bg-[var(--card)] border-[var(--primary)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] opacity-60'}">
-            <img src="${iconSrc(p.ic)}" width="16" height="16" class="wow-icon" alt="" />
-            <span>${p.name}</span>
+          <button data-pprof="${p.slug}" class="flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full border cursor-pointer transition ${on ? 'bg-[var(--card)] border-[var(--primary)] font-semibold text-[var(--foreground)]' : 'bg-[var(--content)] border-[var(--border)] opacity-55 hover:opacity-90'}">
+            <img src="${iconSrc(p.ic)}" width="14" height="14" class="wow-icon" alt="" />
+            <span>${p.es}</span>
           </button>
         `;
       }).join("");
@@ -2792,6 +3145,126 @@
       };
     }
 
+    function renderProfitInspector(ev) {
+      const slot = $("profit-inspector");
+      if (!slot) return;
+      if (!ev) {
+        slot.innerHTML = `
+          <div class="panel-card p-6 text-center text-xs text-[var(--muted-foreground)]">
+            Selecciona una receta de la tabla para ver su gráfico de mercado, consistencia histórica y simulador de lote.
+          </div>`;
+        return;
+      }
+      const r = ev.r;
+      const pMeta = PROF_BY_SLUG[r.prof];
+      const outId = r.make?.[0] || ev.learn.itemId || null;
+      const qty = Math.max(1, Number(state.profit.batchQty) || 10);
+      const outUnits = qty * (r.make?.[1] || 1);
+      const batchCost = ev.dispMatCost != null ? ev.dispMatCost * qty : null;
+      const batchProfit = ev.dispProfit != null ? ev.dispProfit * qty : null;
+      const supplyDaysBatch = ev.soldPerDay > 0 ? (outUnits / ev.soldPerDay).toFixed(2) : null;
+      const breakEvenCrafts = (ev.learn.cost && ev.dispProfit > 0) ? Math.ceil(ev.learn.cost / ev.dispProfit) : null;
+
+      slot.innerHTML = `
+        <div class="panel-card p-4 space-y-3.5 text-xs">
+          <!-- Inspector Asset Header -->
+          <div class="flex items-start justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${iconSrc(r.ic)}" width="38" height="38" class="wow-icon cursor-pointer" ${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} data-insp-modal="${r.s}" alt="" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button data-insp-modal="${r.s}" class="font-bold text-sm q-${r.q} hover:underline text-left cursor-pointer truncate">${esc(r.n)}</button>
+                  <button data-insp-watch="${ev.watchId}" title="${ev.watched ? 'Quitar de favoritas' : 'Guardar en favoritas'}" class="text-sm leading-none cursor-pointer ${ev.watched ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)] opacity-50 hover:opacity-100'}">${ev.watched ? '★' : '☆'}</button>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-[var(--muted-foreground)] mt-0.5">
+                  <span>${pMeta.es} · Skill ${r.req}</span>
+                  <span class="px-1.5 py-0.5 rounded ${ev.rel.cls} font-medium">${ev.rel.label}</span>
+                </div>
+              </div>
+            </div>
+            <button data-insp-modal="${r.s}" title="Abrir ficha completa estilo WoW" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer text-[11px] font-semibold shrink-0">Ficha ⤢</button>
+          </div>
+
+          <!-- 4-Cell Trading Strip -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
+              <div class="text-[11px] text-[var(--muted-foreground)]">Beneficio / craft</div>
+              <div class="text-sm font-bold mt-0.5">${fmtMoney(ev.dispProfit, true)}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">ROI: <b class="${ev.dispRoi >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${ev.dispRoi != null ? `${ev.dispRoi >= 0 ? '+' : '-'}${Math.abs(ev.dispRoi).toFixed(0)}%` : '—'}</b>${ev.breakEvenDropPct > 0 ? ` · Colchón -${ev.breakEvenDropPct}%` : ''}</div>
+            </div>
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
+              <div class="text-[11px] text-[var(--muted-foreground)]">Potencial diario</div>
+              <div class="text-sm font-bold mt-0.5">${ev.dispDaily !== 0 ? fmtMoney(ev.dispDaily, true) : '—'}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5 font-mono tabular">${ev.soldPerDay > 0 ? `${ev.soldPerDay.toFixed(1)}/d · Stock ${ev.outStock}` : '0 ventas/día'}</div>
+            </div>
+          </div>
+
+          <!-- Embedded Live Chart Slot -->
+          ${outId ? `<div id="inspector-history-slot"></div>` : `<div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 text-center text-[var(--muted-foreground)]">Servicio / Encantamiento sin ítem comerciable en AH.</div>`}
+
+          <!-- Quick Order / Batch Calculator -->
+          <div class="bg-[var(--content)]/65 border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-[var(--foreground)]">Simulador rápido de lote</span>
+              <div class="flex items-center gap-1">
+                ${[1, 5, 10, 25].map(q => `<button data-insp-q="${q}" class="px-2 py-0.5 rounded-md border text-[11px] font-mono tabular cursor-pointer ${qty === q ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]'}">×${q}</button>`).join("")}
+                <input id="insp-qty-input" type="number" min="1" max="500" value="${qty}" class="w-12 px-1.5 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-center font-mono tabular text-[11px]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-[var(--border)]">
+              <div><span class="text-[var(--muted-foreground)]">Capital lote:</span> <b>${fmtMoney(batchCost)}</b></div>
+              <div class="text-right"><span class="text-[var(--muted-foreground)]">Neto lote:</span> <b>${fmtMoney(batchProfit, true)}</b></div>
+            </div>
+            ${supplyDaysBatch ? `<div class="text-[11px] text-[var(--muted-foreground)]">Impacto mercado: <b>${outUnits} uds = ${supplyDaysBatch} días</b> de demanda AH.</div>` : ''}
+
+            <div class="divide-y divide-[var(--border)] max-h-40 overflow-y-auto pt-1 border-t border-[var(--border)]">
+              ${ev.reagents.map(rg => `
+                <div class="py-1 flex items-center justify-between gap-2 text-[11px]">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <img src="${iconSrc(rg.info.ic)}" width="16" height="16" class="wow-icon cursor-pointer" data-insp-item="${rg.id}" data-tip-item="${rg.id}" alt="" />
+                    <button data-insp-item="${rg.id}" data-tip-item="${rg.id}" class="hover:underline text-left truncate cursor-pointer"><b>${rg.qty * qty}×</b> ${esc(rg.info.name)}</button>
+                  </div>
+                  <span class="shrink-0 font-mono tabular">${fmtMoney(rg.subtotal != null ? rg.subtotal * qty : null)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="text-[11px] text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+            <span>Origen: <b class="text-[var(--foreground)]">${esc(ev.learn.badge)}</b>${ev.learn.cost ? ` (${fmtMoneyPlain(ev.learn.cost)})` : ''}</span>
+            ${breakEvenCrafts ? `<span class="text-[var(--success)] font-medium">Amortizas receta en ${breakEvenCrafts} cr.</span>` : ''}
+          </div>
+        </div>
+      `;
+
+      slot.querySelectorAll("[data-insp-modal]").forEach(b => { b.onclick = () => openRecipeModal(Number(b.dataset.inspModal)); });
+      slot.querySelectorAll("[data-insp-item]").forEach(b => { b.onclick = () => openItemModal(Number(b.dataset.inspItem)); });
+      slot.querySelectorAll("button[data-insp-watch]").forEach(btn => {
+        btn.onclick = () => {
+          const wid = Number(btn.dataset.inspWatch);
+          if (state.watchlist.has(wid)) state.watchlist.delete(wid);
+          else state.watchlist.add(wid);
+          savePersisted();
+          renderProfit();
+        };
+      });
+      slot.querySelectorAll("button[data-insp-q]").forEach(b => {
+        b.onclick = () => {
+          state.profit.batchQty = Number(b.dataset.inspQ) || 10;
+          renderProfitInspector(ev);
+        };
+      });
+      const qInp = $("insp-qty-input");
+      if (qInp) {
+        qInp.onchange = () => {
+          state.profit.batchQty = Math.max(1, Math.min(500, Number(qInp.value) || 1));
+          renderProfitInspector(ev);
+        };
+      }
+      if (outId) mountPriceHistory("inspector-history-slot", outId);
+    }
+
     function renderProfit() {
       renderProfitProfChips();
       const pf = state.profit;
@@ -2800,13 +3273,32 @@
       $("p-watchlist-preset").textContent = `⭐ Favoritas (${state.watchlist.size})`;
       document.querySelectorAll(".p-preset").forEach(btn => {
         const active = pf.preset === btn.dataset.ppreset;
-        btn.className = `p-preset px-2.5 py-1 rounded-lg border cursor-pointer transition ${
+        btn.className = `p-preset px-2.5 py-1 rounded-full border cursor-pointer transition ${
           active
-            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold"
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold shadow-sm"
             : "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
         }`;
       });
       $("p-val-mode").value = pf.valMode;
+
+      // Active advanced filter count indicator
+      const advActive = [];
+      if (pf.acq) advActive.push("origen");
+      if (pf.minSold > 0) advActive.push(`≥${pf.minSold}/d`);
+      if (pf.quality) advActive.push("calidad");
+      if (pf.forever) advActive.push("Forever");
+      if (pf.minSkill !== 1 || pf.maxSkill !== 300) advActive.push(`${pf.minSkill}-${pf.maxSkill}`);
+      if (!pf.hideRepBop) advActive.push("+Rep/BoP");
+      if (!pf.ahCut) advActive.push("0% AH");
+      const advFilterBadge = $("p-adv-filter-badge");
+      if (advFilterBadge) {
+        if (advActive.length) {
+          advFilterBadge.textContent = advActive.join(" · ");
+          advFilterBadge.classList.remove("hidden");
+        } else {
+          advFilterBadge.classList.add("hidden");
+        }
+      }
 
       let rows = [];
       const minSk = Math.max(1, Math.min(300, Number(pf.minSkill) || 1));
@@ -2878,29 +3370,36 @@
       const bestSolidDaily = nonMirageProfitable.length ? [...nonMirageProfitable].sort((a, b) => b.dispDaily - a.dispDaily)[0] : null;
 
       $("profit-kpis").innerHTML = `
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Recetas filtradas</div>
-          <div class="text-base font-bold font-mono tabular mt-0.5">${rows.length}</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5"><span class="text-[var(--success)] font-semibold">${safeMarginCount} seguras</span> · <span class="${mirageRows.length ? 'text-[var(--warning)]' : ''}">${mirageRows.length} espejismos</span></div>
-        </div>
-        <button ${bestSolidCraft ? `data-open-pkpi="${bestSolidCraft.r.s}"` : ''} class="bg-[var(--card)] border border-[var(--border)] ${bestSolidCraft ? 'hover:border-[var(--primary)] cursor-pointer' : ''} rounded-xl p-3 text-left transition">
-          <div class="text-xs text-[var(--muted-foreground)]">Mejor beneficio fiable / craft</div>
-          <div class="text-base font-bold mt-0.5">${bestSolidCraft ? fmtMoney(bestSolidCraft.dispProfit, true) : '—'}</div>
-          <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${bestSolidCraft ? `${esc(bestSolidCraft.r.n)}${bestSolidCraft.breakEvenDropPct ? ` (colchón -${bestSolidCraft.breakEvenDropPct}%)` : ''}` : '—'}</div>
+        <button data-kpi-preset="safe_margin" class="panel-card hover:border-[var(--primary)] p-3.5 text-left transition cursor-pointer">
+          <div class="text-xs text-[var(--muted-foreground)] flex items-center justify-between"><span>🔒 Margen Seguro (100% días &gt;0)</span><span class="text-[11px] text-[var(--primary)]">Filtrar →</span></div>
+          <div class="text-base font-bold font-mono tabular mt-1 text-[var(--success)]">${safeMarginCount} <span class="text-xs font-normal text-[var(--muted-foreground)]">de ${rows.length} recetas</span></div>
+          <div class="text-[11px] text-[var(--muted-foreground)] mt-1">Rentables cada día del histórico</div>
         </button>
-        <button ${bestSolidDaily ? `data-open-pkpi="${bestSolidDaily.r.s}"` : ''} class="bg-[var(--card)] border border-[var(--border)] ${bestSolidDaily ? 'hover:border-[var(--primary)] cursor-pointer' : ''} rounded-xl p-3 text-left transition">
-          <div class="text-xs text-[var(--muted-foreground)]">Mejor beneficio fiable / día</div>
-          <div class="text-base font-bold mt-0.5">${bestSolidDaily && bestSolidDaily.dispDaily > 0 ? fmtMoney(bestSolidDaily.dispDaily, true) : '—'}</div>
-          <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${bestSolidDaily && bestSolidDaily.dispDaily > 0 ? `${esc(bestSolidDaily.r.n)} (${bestSolidDaily.soldPerDay.toFixed(1)}/d)` : 'Sin datos de ventas'}</div>
+        <button ${bestSolidCraft ? `data-open-pkpi="${bestSolidCraft.r.s}"` : ''} class="panel-card ${bestSolidCraft ? 'hover:border-[var(--primary)] cursor-pointer' : ''} p-3.5 text-left transition">
+          <div class="text-xs text-[var(--muted-foreground)]">🏆 Top Beneficio fiable / craft</div>
+          <div class="text-base font-bold mt-1">${bestSolidCraft ? fmtMoney(bestSolidCraft.dispProfit, true) : '—'}</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-1">${bestSolidCraft ? `${esc(bestSolidCraft.r.n)}${bestSolidCraft.dispRoi != null ? ` (+${Math.round(bestSolidCraft.dispRoi)}% ROI)` : ''}` : '—'}</div>
         </button>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Oportunidades tácticas</div>
-          <div class="text-base font-bold font-mono tabular mt-0.5">${cheapMatsCount} <span class="text-xs font-normal text-[var(--success)]">mats baratos</span> · ${shortageCount} <span class="text-xs font-normal text-[var(--warning)]">escasez</span></div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${pf.ahCut ? '5% AH' : '0%'} · ${pf.valMode === 'conservative' ? 'Modo conservador' : (pf.valMode === 'historical' ? 'Modo histórico' : 'Precio actual')}</div>
+        <button ${bestSolidDaily ? `data-open-pkpi="${bestSolidDaily.r.s}"` : ''} class="panel-card ${bestSolidDaily ? 'hover:border-[var(--primary)] cursor-pointer' : ''} p-3.5 text-left transition">
+          <div class="text-xs text-[var(--muted-foreground)]">📈 Top Potencial Oro / día</div>
+          <div class="text-base font-bold mt-1">${bestSolidDaily && bestSolidDaily.dispDaily > 0 ? fmtMoney(bestSolidDaily.dispDaily, true) : '—'}</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-1">${bestSolidDaily && bestSolidDaily.dispDaily > 0 ? `${esc(bestSolidDaily.r.n)} (${bestSolidDaily.soldPerDay.toFixed(1)}/d)` : 'Sin datos de ventas'}</div>
+        </button>
+        <div class="panel-card p-3.5 space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)]">⚡ Radar de señales</div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <button data-kpi-preset="cheap_mats" class="px-2 py-0.5 rounded-full badge-green font-semibold cursor-pointer">💎 ${cheapMatsCount} oferta</button>
+            <button data-kpi-preset="shortage" class="px-2 py-0.5 rounded-full badge-yellow font-semibold cursor-pointer">⚡ ${shortageCount} escasez</button>
+            <button data-kpi-preset="mirage" class="px-2 py-0.5 rounded-full badge-orange font-semibold cursor-pointer">⚠️ ${mirageRows.length} espej.</button>
+          </div>
+          <div class="text-[11px] text-[var(--muted-foreground)]">${pf.ahCut ? 'Comisión 5% AH' : 'Sin comisión'} · ${pf.valMode === 'conservative' ? 'Conservador' : (pf.valMode === 'historical' ? 'Histórico' : 'Precio actual')}</div>
         </div>
       `;
 
       $("p-count").textContent = `${rows.length} recetas`;
+
+      let selectedEv = rows.find(e => e.r.s === pf.selectedSpellId) || rows[0] || null;
+      if (selectedEv) pf.selectedSpellId = selectedEv.r.s;
 
       const totalPages = Math.max(1, Math.ceil(rows.length / pf.pageSize));
       if (pf.page > totalPages) pf.page = totalPages;
@@ -2912,71 +3411,86 @@
         const profColor = ev.dispProfit === null ? "" : (ev.dispProfit >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
         const supplyDays = ev.supplyDays;
         const supCls = supplyDays == null ? "" : (supplyDays < 0.75 ? "text-[var(--success)] font-semibold" : (supplyDays > 3 ? "text-[var(--warning)]" : ""));
-        const evoCue = (ev.evo?.vsHistPct != null && Math.abs(ev.evo.vsHistPct) >= 25 && ev.revSource === 'ah')
-          ? (ev.evo.vsHistPct >= 35
-            ? ` <span class="text-[var(--warning)] font-semibold" title="Precio actual +${Math.round(ev.evo.vsHistPct)}% sobre su valor histórico">· ▲+${Math.round(ev.evo.vsHistPct)}%</span>`
-            : ` <span class="text-[var(--link)]" title="Precio actual ${Math.round(ev.evo.vsHistPct)}% bajo su valor histórico">· ▼${Math.round(ev.evo.vsHistPct)}%</span>`)
+        const sparkTone = ev.isMirage ? "spike" : (ev.isDecaying ? "down" : (ev.isSafeMargin || (ev.dispProfit > 0 && !ev.isMirage) ? "up" : "auto"));
+        const outItemId = r.make?.[0] || ev.learn.itemId || null;
+        const sparkSvg = renderMiniSparklineSvg(outItemId, state.house, sparkTone);
+        const evoDelta = (ev.evo?.vsHistPct != null && Math.abs(ev.evo.vsHistPct) >= 12 && ev.revSource === 'ah')
+          ? `<div class="text-[10px] font-mono tabular ${ev.evo.vsHistPct >= 35 ? 'text-[var(--warning)] font-semibold' : (ev.evo.vsHistPct <= -15 ? 'text-[var(--link)]' : 'text-[var(--muted-foreground)]')}">${ev.evo.vsHistPct > 0 ? '+' : ''}${Math.round(ev.evo.vsHistPct)}% hist</div>`
           : '';
+        const isSel = selectedEv && selectedEv.r.s === r.s;
+        const safetyPct = ev.histMargin && ev.histMargin.totalDays > 0
+          ? Math.round((ev.histMargin.posDays / ev.histMargin.totalDays) * 100)
+          : null;
+        const safetyBarColor = ev.isSafeMargin ? "bg-[var(--success)]" : (safetyPct != null && safetyPct >= 65 ? "bg-[var(--warning)]" : "bg-[var(--muted-foreground)]");
+
         return `
-          <tr data-open-recipe="${r.s}" ${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} class="hover:bg-[var(--content)]/50 cursor-pointer transition">
-            <td class="py-2 px-3">
+          <tr data-open-recipe="${r.s}" ${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} class="trading-row ${isSel ? 'trading-row-active' : ''} cursor-pointer">
+            <td class="py-2.5 px-3">
               <div class="flex items-center gap-2">
-                <button data-pwatch="${ev.watchId}" title="${ev.watched ? 'Quitar de favoritas' : 'Guardar en favoritas'}" class="text-sm leading-none px-1 py-0.5 rounded hover:bg-[var(--content)] cursor-pointer ${ev.watched ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)] opacity-45 hover:opacity-100'}">${ev.watched ? '★' : '☆'}</button>
+                <button data-pwatch="${ev.watchId}" title="${ev.watched ? 'Quitar de favoritas' : 'Guardar en favoritas'}" class="text-sm leading-none px-0.5 rounded hover:bg-[var(--content)] cursor-pointer ${ev.watched ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)] opacity-45 hover:opacity-100'}">${ev.watched ? '★' : '☆'}</button>
                 <img src="${iconSrc(r.ic)}" width="28" height="28" class="wow-icon" alt="" />
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="font-semibold q-${r.q}">${esc(r.n)}</span>
-                    ${r.isNew ? '<span class="text-xs px-1 rounded bg-[var(--primary)]/15 text-[var(--primary)]">Nueva</span>' : ''}
-                    ${r.make && r.make[1] > 1 ? `<span class="text-xs text-[var(--muted-foreground)]">×${r.make[1]}</span>` : ''}
+                    ${r.isNew ? '<span class="text-[10px] px-1 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-semibold">Nueva</span>' : ''}
+                    ${r.make && r.make[1] > 1 ? `<span class="text-[11px] text-[var(--muted-foreground)]">×${r.make[1]}</span>` : ''}
                   </div>
-                  <div class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+                  <div class="flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">
                     <img src="${iconSrc(pMeta.ic)}" width="12" height="12" class="rounded-sm" alt="" />
-                    <span>${pMeta.name}</span>
+                    <span>${pMeta.es} · Req ${r.req}</span>
+                    <span>· ${esc(ev.learn.badge)}</span>
                   </div>
                 </div>
               </div>
             </td>
-            <td class="py-2 px-3 font-mono tabular whitespace-nowrap">
-              <span class="font-bold">${r.req}</span>
-              <span class="text-[var(--muted-foreground)]">/</span>
-              <span class="diff-yellow">${r.y ?? '—'}</span>
-              <span class="text-[var(--muted-foreground)]">/</span>
-              <span class="diff-green">${r.gr ?? '—'}</span>
-              <span class="text-[var(--muted-foreground)]">/</span>
-              <span class="diff-grey">${r.g ?? '—'}</span>
+            <td class="py-2.5 px-2 text-center whitespace-nowrap">
+              <div>${sparkSvg}</div>
+              ${evoDelta}
             </td>
-            <td class="py-2 px-3">
-              <div>${esc(ev.learn.badge)}</div>
-              <div class="text-[var(--muted-foreground)]">${ev.learn.cost ? fmtMoney(ev.learn.cost) : (r.acq === 'ah_drop' ? 'Sin stock AH' : 'Gratis')}</div>
+            <td class="py-2.5 px-3 text-right">
+              <div>${ev.completeOut ? (ev.revSource === 'enchant' ? '<span class="text-[var(--muted-foreground)]">Servicio</span>' : fmtMoney(ev.dispRev)) : '—'}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">Mats: ${fmtMoneyPlain(ev.dispMatCost)}${ev.matDiscountPct != null && Math.abs(ev.matDiscountPct) >= 10 ? ` <span class="${ev.matDiscountPct < 0 ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">(${ev.matDiscountPct > 0 ? '+' : ''}${Math.round(ev.matDiscountPct)}%)</span>` : ''}</div>
             </td>
-            <td class="py-2 px-3 text-right">
-              <div>${fmtMoney(ev.dispMatCost)}</div>
-              ${ev.matDiscountPct != null && Math.abs(ev.matDiscountPct) >= 8 ? `<div class="text-[11px] ${ev.matDiscountPct < 0 ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${ev.matDiscountPct > 0 ? '+' : ''}${Math.round(ev.matDiscountPct)}% vs hist</div>` : ''}
-            </td>
-            <td class="py-2 px-3 text-right">
-              <div>${ev.completeOut ? (ev.revSource === 'enchant' ? '<span class="text-[var(--muted-foreground)]">Encantam.</span>' : fmtMoney(ev.dispRev)) : '—'}</div>
-              <div class="text-[var(--muted-foreground)]">${ev.revSource === 'ah' ? `AH${evoCue}` : ev.revSource === 'vendor' ? 'Vendor' : ev.revSource === 'enchant' ? 'Servicio' : '—'}</div>
-            </td>
-            <td class="py-2 px-3 text-right">
+            <td class="py-2.5 px-3 text-right">
               <div class="font-bold ${profColor}">${fmtMoney(ev.dispProfit, true)}</div>
               ${ev.profitHist != null && ev.revSource === 'ah' ? `<div class="text-[11px] text-[var(--muted-foreground)]">Hist: ${fmtMoneyPlain(ev.profitHist)}</div>` : ''}
             </td>
-            <td class="py-2 px-3 text-right font-mono tabular font-semibold ${profColor}">${ev.dispRoi !== null ? `${ev.dispRoi >= 0 ? '+' : '-'}${Math.abs(ev.dispRoi).toFixed(0)}%` : '—'}</td>
-            <td class="py-2 px-3 text-right" title="${esc(ev.rel.tip)}">
+            <td class="py-2.5 px-2.5 text-right">
+              <div class="font-mono tabular font-semibold ${profColor}">${ev.dispRoi !== null ? `${ev.dispRoi >= 0 ? '+' : '-'}${Math.abs(ev.dispRoi).toFixed(0)}%` : '—'}</div>
+              ${ev.breakEvenDropPct > 0 ? `<div class="text-[10px] text-[var(--muted-foreground)]">Colchón -${ev.breakEvenDropPct}%</div>` : ''}
+            </td>
+            <td class="py-2.5 px-3 text-right" title="${esc(ev.rel.tip)}">
               <div class="inline-flex items-center justify-end gap-1 flex-wrap"><span class="px-1.5 py-0.5 rounded ${ev.rel.cls} font-medium">${ev.rel.label}</span>${ev.extraBadges.map(b => `<span class="px-1.5 py-0.5 rounded ${b.cls} font-medium" title="${esc(b.tip)}">${b.label}</span>`).join('')}</div>
-              <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${ev.histMargin ? `<span class="${ev.isSafeMargin ? 'text-[var(--success)] font-semibold' : ''}">${ev.histMargin.posDays}/${ev.histMargin.totalDays}d &gt;0</span>${ev.breakEvenDropPct > 0 ? ` · Colchón -${ev.breakEvenDropPct}%` : ''}` : (ev.breakEvenDropPct > 0 ? `Colchón -${ev.breakEvenDropPct}%` : (ev.evo?.trendPct != null ? `Tend. ${ev.evo.trendPct > 0 ? '+' : ''}${ev.evo.trendPct}%` : '—'))}</div>
+              ${safetyPct !== null ? `<div class="meter-track mt-1 w-20 ml-auto"><div class="meter-fill ${safetyBarColor}" style="width:${safetyPct}%"></div></div>` : ''}
             </td>
-            <td class="py-2 px-3 text-right font-mono tabular">
-              <div>${ev.soldPerDay > 0 ? `${ev.soldPerDay.toFixed(1)}/d` : '0/d'}</div>
-              <div class="text-[var(--muted-foreground)] ${supCls}">${r.make ? `stock ${ev.outStock}${supplyDays !== null ? ` (${supplyDays.toFixed(1)}d)` : ''}` : '—'}</div>
+            <td class="py-2.5 px-3 text-right font-mono tabular">
+              <div class="font-semibold ${ev.dispDaily > 0 ? 'text-[var(--success)]' : (ev.dispDaily < 0 ? 'text-[var(--error)]' : '')}">${ev.dispDaily !== 0 ? fmtMoney(ev.dispDaily, true) : '—'}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] ${supCls}">${ev.soldPerDay > 0 ? `${ev.soldPerDay.toFixed(1)}/d` : '0/d'}${r.make ? ` · ${ev.outStock} stk` : ''}${supplyDays !== null ? ` (${supplyDays.toFixed(1)}d)` : ''}</div>
             </td>
-            <td class="py-2 px-3 text-right font-semibold ${ev.dispDaily > 0 ? 'text-[var(--success)]' : (ev.dispDaily < 0 ? 'text-[var(--error)]' : '')}">${ev.dispDaily !== 0 ? fmtMoney(ev.dispDaily, true) : '—'}</td>
           </tr>
         `;
-      }).join("") : `<tr><td colspan="10" class="p-6 text-center text-[var(--muted-foreground)]">No hay recetas que coincidan con estos filtros.</td></tr>`;
+      }).join("") : `<tr><td colspan="7" class="p-8 text-center text-[var(--muted-foreground)]">No hay recetas que coincidan con estos filtros.</td></tr>`;
 
       $("profit-kpis").querySelectorAll("button[data-open-pkpi]").forEach(btn => {
-        btn.onclick = () => openRecipeModal(Number(btn.dataset.openPkpi));
+        btn.onclick = () => {
+          const sid = Number(btn.dataset.openPkpi);
+          state.profit.selectedSpellId = sid;
+          const isDesktop = typeof window !== "undefined" && window.innerWidth >= 1280;
+          if (isDesktop) renderProfit();
+          else openRecipeModal(sid);
+        };
+      });
+      $("profit-kpis").querySelectorAll("button[data-kpi-preset]").forEach(btn => {
+        btn.onclick = () => {
+          const p = btn.dataset.kpiPreset;
+          state.profit.preset = p;
+          state.profit.page = 1;
+          if (["safe_margin", "cheap_mats", "shortage", "healthy_up"].includes(p)) {
+            state.profit.sort = "daily";
+            state.profit.order = "desc";
+          }
+          renderProfit();
+        };
       });
       $("profit-tbody").querySelectorAll("button[data-pwatch]").forEach(btn => {
         btn.onclick = (e) => {
@@ -2989,14 +3503,30 @@
         };
       });
       $("profit-tbody").querySelectorAll("tr[data-open-recipe]").forEach(tr => {
-        tr.onclick = () => openRecipeModal(Number(tr.dataset.openRecipe));
+        tr.onclick = () => {
+          const sid = Number(tr.dataset.openRecipe);
+          const isDesktop = typeof window !== "undefined" && window.innerWidth >= 1280;
+          if (isDesktop) {
+            state.profit.selectedSpellId = sid;
+            $("profit-tbody").querySelectorAll("tr.trading-row").forEach(el => {
+              el.classList.toggle("trading-row-active", Number(el.dataset.openRecipe) === sid);
+            });
+            const found = rows.find(e => e.r.s === sid);
+            if (found) renderProfitInspector(found);
+          } else {
+            openRecipeModal(sid);
+          }
+        };
+        tr.ondblclick = () => openRecipeModal(Number(tr.dataset.openRecipe));
       });
+
+      renderProfitInspector(selectedEv);
 
       $("profit-pagination").innerHTML = `
         <span class="text-[var(--muted-foreground)]">Página ${pf.page} de ${totalPages}</span>
         <div class="flex items-center gap-1.5">
-          <button id="p-prev" ${pf.page <= 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--border)] disabled:opacity-40 cursor-pointer">Anterior</button>
-          <button id="p-next" ${pf.page >= totalPages ? 'disabled' : ''} class="px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--border)] disabled:opacity-40 cursor-pointer">Siguiente</button>
+          <button id="p-prev" ${pf.page <= 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] disabled:opacity-40 cursor-pointer">Anterior</button>
+          <button id="p-next" ${pf.page >= totalPages ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] disabled:opacity-40 cursor-pointer">Siguiente</button>
         </div>
       `;
       $("p-prev").onclick = () => { if (pf.page > 1) { pf.page--; renderProfit(); } };
@@ -3058,17 +3588,18 @@
         const m = it.m;
         const vBuy = (it.info.vendorSold && it.info.buy > 0) ? Math.round(it.info.buy / it.info.bqty) : null;
         return `
-          <tr class="hover:bg-[var(--content)]/40">
+          <tr class="trading-row">
             <td class="py-1.5 px-3">
               <div class="flex items-center gap-2">
                 <img src="${iconSrc(it.info.ic)}" width="24" height="24" class="wow-icon cursor-pointer" data-tip-item="${it.id}" data-open-item="${it.id}" alt="" />
                 <div>
                   <button data-open-item="${it.id}" data-tip-item="${it.id}" class="font-medium q-${it.info.q} hover:underline text-left cursor-pointer">${esc(it.info.name)}</button>
-                  <div class="text-xs text-[var(--muted-foreground)]">ID ${it.id}</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">ID ${it.id}</div>
                 </div>
               </div>
             </td>
             <td class="py-1.5 px-3 text-[var(--muted-foreground)]">${it.roles.join(", ") || "—"}</td>
+            <td class="py-1.5 px-2 text-center whitespace-nowrap">${renderMiniSparklineSvg(it.id, state.house, "auto")}</td>
             <td class="py-1.5 px-3 text-right">
               ${vBuy !== null ? `<span class="text-[var(--success)] font-medium">Compra ${fmtMoney(vBuy)}</span>` : '—'}
               ${it.info.sell > 0 ? `<div class="text-[var(--muted-foreground)]">Venta ${fmtMoney(it.info.sell)}</div>` : ''}
@@ -3081,15 +3612,15 @@
             <td class="py-1.5 px-3 text-right font-mono tabular">${m ? (m[3] || 0).toLocaleString() : '0'}</td>
             <td class="py-1.5 px-3 text-right">
               <div class="inline-flex items-center gap-1.5">
-                <button data-open-item="${it.id}" title="Ver evolución de precio y perfil del ítem" class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">📈</button>
+                <button data-open-item="${it.id}" title="Ver evolución de precio y perfil del ítem" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">📈</button>
                 <input data-edit-price="${it.id}" type="number" min="0" placeholder="Auto" value="${it.manual !== undefined ? it.manual : ''}"
-                  class="w-24 px-2 py-1 rounded bg-[var(--content)] border ${it.manual !== undefined ? 'border-[var(--warning)]' : 'border-[var(--border)]'} text-right font-mono tabular focus:outline-none focus:border-[var(--primary)]" />
+                  class="w-24 px-2 py-1 rounded-lg bg-[var(--content)] border ${it.manual !== undefined ? 'border-[var(--warning)]' : 'border-[var(--border)]'} text-right font-mono tabular focus:outline-none focus:border-[var(--primary)]" />
                 ${it.manual !== undefined ? `<button data-clear-one="${it.id}" class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] cursor-pointer">✕</button>` : ''}
               </div>
             </td>
           </tr>
         `;
-      }).join("") : `<tr><td colspan="7" class="p-6 text-center text-[var(--muted-foreground)]">No hay ítems que coincidan con este filtro.</td></tr>`;
+      }).join("") : `<tr><td colspan="8" class="p-6 text-center text-[var(--muted-foreground)]">No hay ítems que coincidan con este filtro.</td></tr>`;
 
       $("prices-pagination").innerHTML = `
         <span class="text-[var(--muted-foreground)]">Página ${pr.page} de ${totalPages} (${items.length} ítems)</span>
@@ -3316,7 +3847,7 @@
     // PRICE EVOLUTION & VOLATILITY SUMMARY + INTERACTIVE HISTORY CHART
     // =========================================================================
     const historyCache = new Map();
-    let historyRenderSeq = 0;
+    const historyRenderSeqMap = new Map();
     let selectedHistoryRange = "7d";
 
     function getPriceEvolutionMeta(itemId, hk = state.house) {
@@ -3569,7 +4100,8 @@
     function mountPriceHistory(containerId, itemId) {
       const slot = $(containerId);
       if (!slot || !itemId) return;
-      const reqToken = ++historyRenderSeq;
+      const reqToken = (historyRenderSeqMap.get(containerId) || 0) + 1;
+      historyRenderSeqMap.set(containerId, reqToken);
       const evo = getPriceEvolutionMeta(itemId);
       const info = getItemInfo(itemId);
 
@@ -3640,8 +4172,7 @@
       const spreadEl = slot.querySelector("[data-hist-spread]");
       const footerEl = slot.querySelector("[data-hist-footer]");
 
-      fetchItemHistory(itemId, selectedHistoryRange).then(data => {
-        if (reqToken !== historyRenderSeq) return;
+      const applyChartData = (data) => {
         const stats = renderHistorySvg(chartEl, data.points, evo.histVal, selectedHistoryRange);
         if (stats) {
           const vCls = stats.iqrPct >= 35 ? "badge-orange" : (stats.iqrPct >= 15 ? "badge-yellow" : "badge-green");
@@ -3654,8 +4185,19 @@
             <span class="font-mono tabular">Mediana: ${fmtMoneyPlain(stats.med7d)} · Rango total: ${fmtMoneyPlain(stats.periodMin)}–${fmtMoneyPlain(stats.periodMax)}${stats.eveVsMornPct != null ? ` · Noche vs Mañana: ${stats.eveVsMornPct > 0 ? '+' : ''}${stats.eveVsMornPct}%` : ''}</span>
           `;
         }
+      };
+
+      const cacheKey = `${state.house}:${itemId}:${selectedHistoryRange}`;
+      if (historyCache.has(cacheKey)) {
+        applyChartData(historyCache.get(cacheKey));
+        return;
+      }
+
+      fetchItemHistory(itemId, selectedHistoryRange).then(data => {
+        if (historyRenderSeqMap.get(containerId) !== reqToken) return;
+        applyChartData(data);
       }).catch(() => {
-        if (reqToken !== historyRenderSeq) return;
+        if (historyRenderSeqMap.get(containerId) !== reqToken) return;
         chartEl.innerHTML = `<div class="text-[11px] text-[var(--muted-foreground)] py-2 text-center">Resumen calculado desde el último snapshot. La gráfica horaria/diaria en vivo está disponible en la Web o en el Plugin MCP.</div>`;
       });
     }
@@ -4288,6 +4830,8 @@
       $("btn-toggle-point-table").textContent = state.route.showPointTable ? "Ocultar desglose punto a punto" : "Ver desglose punto a punto (1–300)";
       if (state.route.showPointTable) renderRoute();
     };
+    $("side-tab-shop").onclick = () => { state.routeSideTab = "shop"; renderRouteSideTabs(); };
+    $("side-tab-learn").onclick = () => { state.routeSideTab = "learn"; renderRouteSideTabs(); };
     $("btn-copy-shopping").onclick = () => {
       if (!state.lastRouteResult?.shoppingList) return;
       const res = state.lastRouteResult;
@@ -4412,6 +4956,10 @@
 
     $("modal-close").onclick = () => $("recipe-modal").classList.add("hidden");
     $("recipe-modal").onclick = e => { if (e.target === $("recipe-modal")) $("recipe-modal").classList.add("hidden"); };
+    document.addEventListener("click", e => {
+      const hdrMenu = $("hdr-settings-menu");
+      if (hdrMenu && hdrMenu.open && !hdrMenu.contains(e.target)) hdrMenu.open = false;
+    });
 
     (function initWebTheme() {
       const saved = (() => { try { return localStorage.getItem("wow_forever_theme"); } catch { return null; } })();
