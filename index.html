@@ -7,99 +7,114 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icons/icon-192.png" type="image/png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-  <meta name="theme-color" content="#111116" />
+  <meta name="theme-color" content="#160D17" />
   <link rel="stylesheet" href="./fonts/fonts.css" />
   <link rel="stylesheet" href="./styles.css" />
   <style>
     :root {
       color-scheme: dark;
-      --background: #111116;
-      --card: #181820;
-      --content: #21212c;
-      --border: #2d2d3b;
-      --border-accent: #45455c;
-      --foreground: #f2f2f7;
-      --muted-foreground: #9696ab;
-      --primary: #9b7bf7;
-      --primary-foreground: #120d21;
-      --secondary: #60a5fa;
-      --success: #34c784;
-      --warning: #eab308;
-      --error: #f06565;
-      --link: #b49cfa;
-      --faction-accent: #d9534f;
+      --background: #160D17;
+      --card: #1F111E;
+      --content: #2B1522;
+      --border: #431B29;
+      --border-accent: #6E232C;
+      --foreground: #FDF5EB;
+      --muted-foreground: #C4A2A0;
+      --primary: #FF6928;
+      --primary-foreground: #160D17;
+      --secondary: #FFD787;
+      --ember: #B42F1A;
+      --eclipse: #531522;
+      --success: #4CD68A;
+      --warning: #FFD787;
+      --error: #FF6259;
+      --link: #FFD787;
+      --faction-accent: #B42F1A;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    html[data-faction="alliance"] { --faction-accent: #4c8bf5; }
-    html[data-faction="horde"] { --faction-accent: #d9534f; }
+    html[data-faction="alliance"] { --faction-accent: #5B9BF8; }
+    html[data-faction="horde"] { --faction-accent: #B42F1A; }
     html.light {
       color-scheme: light;
-      --background: #f3f2f7;
-      --card: #fcfcfd;
-      --content: #eae8f2;
-      --border: #d7d4e3;
-      --border-accent: #b5afd0;
-      --foreground: #171622;
-      --muted-foreground: #605d75;
-      --primary: #6241c7;
-      --primary-foreground: #ffffff;
-      --secondary: #2563eb;
-      --success: #168053;
-      --warning: #b4690e;
-      --error: #c53030;
-      --link: #5b3cc4;
-      --faction-accent: #b83232;
+      --background: #FBF4EB;
+      --card: #FFFBF6;
+      --content: #F4E6D8;
+      --border: #E4C9B8;
+      --border-accent: #CC9A84;
+      --foreground: #160D17;
+      --muted-foreground: #6B474D;
+      --primary: #B42F1A;
+      --primary-foreground: #FFFBF6;
+      --secondary: #C84B14;
+      --ember: #B42F1A;
+      --eclipse: #531522;
+      --success: #157A4F;
+      --warning: #B05A0A;
+      --error: #B91C1C;
+      --link: #B42F1A;
+      --faction-accent: #B42F1A;
     }
-    html.light[data-faction="alliance"] { --faction-accent: #2563eb; }
-    html.light[data-faction="horde"] { --faction-accent: #b83232; }
+    html.light[data-faction="alliance"] { --faction-accent: #1D5FD6; }
+    html.light[data-faction="horde"] { --faction-accent: #B42F1A; }
     :root {
       color-scheme: dark;
-      --background: #111116;
-      --card: #181820;
-      --content: #21212c;
-      --border: #2d2d3b;
-      --border-accent: #45455c;
-      --foreground: #f2f2f7;
-      --muted-foreground: #9696ab;
-      --primary: #9b7bf7;
-      --primary-foreground: #120d21;
-      --secondary: #60a5fa;
-      --success: #34c784;
-      --warning: #eab308;
-      --error: #f06565;
-      --link: #b49cfa;
-      --faction-accent: #d9534f;
+      --background: #160D17;
+      --card: #1F111E;
+      --content: #2B1522;
+      --border: #431B29;
+      --border-accent: #6E232C;
+      --foreground: #FDF5EB;
+      --muted-foreground: #C4A2A0;
+      --primary: #FF6928;
+      --primary-foreground: #160D17;
+      --secondary: #FFD787;
+      --ember: #B42F1A;
+      --eclipse: #531522;
+      --success: #4CD68A;
+      --warning: #FFD787;
+      --error: #FF6259;
+      --link: #FFD787;
+      --faction-accent: #B42F1A;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    html[data-faction="alliance"] { --faction-accent: #4c8bf5; }
-    html[data-faction="horde"] { --faction-accent: #d9534f; }
+    html[data-faction="alliance"] { --faction-accent: #5B9BF8; }
+    html[data-faction="horde"] { --faction-accent: #B42F1A; }
     html.light {
       color-scheme: light;
-      --background: #f3f2f7;
-      --card: #fcfcfd;
-      --content: #eae8f2;
-      --border: #d7d4e3;
-      --border-accent: #b5afd0;
-      --foreground: #171622;
-      --muted-foreground: #605d75;
-      --primary: #6241c7;
-      --primary-foreground: #ffffff;
-      --secondary: #2563eb;
-      --success: #168053;
-      --warning: #b4690e;
-      --error: #c53030;
-      --link: #5b3cc4;
-      --faction-accent: #b83232;
+      --background: #FBF4EB;
+      --card: #FFFBF6;
+      --content: #F4E6D8;
+      --border: #E4C9B8;
+      --border-accent: #CC9A84;
+      --foreground: #160D17;
+      --muted-foreground: #6B474D;
+      --primary: #B42F1A;
+      --primary-foreground: #FFFBF6;
+      --secondary: #C84B14;
+      --ember: #B42F1A;
+      --eclipse: #531522;
+      --success: #157A4F;
+      --warning: #B05A0A;
+      --error: #B91C1C;
+      --link: #B42F1A;
+      --faction-accent: #B42F1A;
     }
-    html.light[data-faction="alliance"] { --faction-accent: #2563eb; }
-    html.light[data-faction="horde"] { --faction-accent: #b83232; }
+    html.light[data-faction="alliance"] { --faction-accent: #1D5FD6; }
+    html.light[data-faction="horde"] { --faction-accent: #B42F1A; }
     * { box-sizing: border-box; }
     body {
       font-size: 13.5px;
       line-height: 1.45;
       background-color: var(--background);
-      background-image: radial-gradient(ellipse 75% 38% at 50% -12%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 62%);
+      background-image:
+        radial-gradient(ellipse 70% 42% at 50% -10%, rgba(255, 105, 40, 0.16) 0%, rgba(180, 47, 26, 0.14) 36%, rgba(83, 21, 34, 0.16) 64%, transparent 82%),
+        radial-gradient(circle 42rem at 92% 96%, rgba(83, 21, 34, 0.24), transparent 72%);
       background-attachment: fixed;
+    }
+    html.light body {
+      background-image:
+        radial-gradient(ellipse 75% 40% at 50% -10%, rgba(255, 215, 135, 0.42) 0%, rgba(255, 105, 40, 0.10) 45%, transparent 75%),
+        radial-gradient(circle 36rem at 90% 95%, rgba(180, 47, 26, 0.06), transparent 70%);
     }
     code, .font-mono {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -118,51 +133,53 @@
     html:not(.light) .q-2 { color: #4ade80; }
     html:not(.light) .q-3 { color: #60a5fa; }
     html:not(.light) .q-4 { color: #c084fc; }
-    .diff-orange { color: #c2551a; }
-    .diff-yellow { color: #a16207; }
-    .diff-green  { color: #168053; }
+    .diff-orange { color: #B42F1A; }
+    .diff-yellow { color: #A16207; }
+    .diff-green  { color: #157A4F; }
     .diff-grey   { color: var(--muted-foreground); }
-    html:not(.light) .diff-orange { color: #fb923c; }
-    html:not(.light) .diff-yellow { color: #facc15; }
-    html:not(.light) .diff-green  { color: #4ade80; }
-    .badge-orange { background: rgba(194,85,26,.12); color: #b54d17; border: 1px solid rgba(194,85,26,.34); }
-    .badge-yellow { background: rgba(180,105,14,.12); color: #92560c; border: 1px solid rgba(180,105,14,.34); }
-    .badge-green  { background: rgba(22,128,83,.12); color: #156e47; border: 1px solid rgba(22,128,83,.34); }
-    .badge-grey   { background: rgba(96,93,117,.13); color: var(--muted-foreground); border: 1px solid var(--border); }
-    .badge-safe   { background: rgba(22,128,83,.15); color: #136340; border: 1px solid rgba(22,128,83,.42); }
-    .badge-cd     { background: rgba(124,58,237,.13); color: #6d28d9; border: 1px solid rgba(124,58,237,.35); }
-    html:not(.light) .badge-orange { background: rgba(251,146,60,.14); color: #fdba74; border: 1px solid rgba(251,146,60,.35); }
-    html:not(.light) .badge-yellow { background: rgba(250,204,21,.13); color: #fde047; border: 1px solid rgba(250,204,21,.34); }
-    html:not(.light) .badge-green  { background: rgba(52,199,132,.14); color: #6ee7b7; border: 1px solid rgba(52,199,132,.35); }
-    html:not(.light) .badge-safe   { background: rgba(52,199,132,.18); color: #6ee7b7; border: 1px solid rgba(52,199,132,.44); }
-    html:not(.light) .badge-cd     { background: rgba(167,139,250,.16); color: #c4b5fd; border: 1px solid rgba(167,139,250,.38); }
-    .gold-c { color: #a16207; }
-    .silver-c { color: #605d75; }
-    .copper-c { color: #9c4d1f; }
-    html:not(.light) .gold-c { color: #facc15; }
-    html:not(.light) .silver-c { color: #cbd5e1; }
-    html:not(.light) .copper-c { color: #fdba74; }
+    html:not(.light) .diff-orange { color: #FF6928; }
+    html:not(.light) .diff-yellow { color: #FFD787; }
+    html:not(.light) .diff-green  { color: #4CD68A; }
+    .badge-orange { background: rgba(180,47,26,.11); color: #B42F1A; border: 1px solid rgba(180,47,26,.34); }
+    .badge-yellow { background: rgba(176,90,10,.12); color: #9A500A; border: 1px solid rgba(176,90,10,.34); }
+    .badge-green  { background: rgba(21,122,79,.12); color: #157A4F; border: 1px solid rgba(21,122,79,.34); }
+    .badge-grey   { background: rgba(107,71,77,.13); color: var(--muted-foreground); border: 1px solid var(--border); }
+    .badge-safe   { background: rgba(21,122,79,.15); color: #136340; border: 1px solid rgba(21,122,79,.42); }
+    .badge-cd     { background: rgba(83,21,34,.11); color: #531522; border: 1px solid rgba(83,21,34,.32); }
+    .text-cd      { color: #B42F1A; }
+    html:not(.light) .badge-orange { background: rgba(255,105,40,.16); color: #FF9B6A; border: 1px solid rgba(255,105,40,.40); }
+    html:not(.light) .badge-yellow { background: rgba(255,215,135,.14); color: #FFD787; border: 1px solid rgba(255,215,135,.36); }
+    html:not(.light) .badge-green  { background: rgba(76,214,138,.15); color: #6EE7B7; border: 1px solid rgba(76,214,138,.42); }
+    html:not(.light) .badge-safe   { background: rgba(76,214,138,.19); color: #6EE7B7; border: 1px solid rgba(76,214,138,.46); }
+    html:not(.light) .badge-cd     { background: rgba(255,215,135,.15); color: #FFD787; border: 1px solid rgba(255,105,40,.42); }
+    html:not(.light) .text-cd      { color: #FFD787; }
+    .gold-c { color: #9A500A; }
+    .silver-c { color: #6B474D; }
+    .copper-c { color: #B42F1A; }
+    html:not(.light) .gold-c { color: #FFD787; }
+    html:not(.light) .silver-c { color: #DDD1D5; }
+    html:not(.light) .copper-c { color: #FF9B6A; }
     .tabular { font-variant-numeric: tabular-nums; }
     select {
       color-scheme: dark;
-      background-color: var(--content, #21212c);
-      color: var(--foreground, #f2f2f7);
+      background-color: var(--content, #2B1522);
+      color: var(--foreground, #FDF5EB);
     }
     html.light select {
       color-scheme: light;
-      background-color: var(--content, #eae8f2);
-      color: var(--foreground, #171622);
+      background-color: var(--content, #F4E6D8);
+      color: var(--foreground, #160D17);
     }
     select option, select optgroup {
-      background-color: var(--card, #181820);
-      color: var(--foreground, #f2f2f7);
+      background-color: var(--card, #1F111E);
+      color: var(--foreground, #FDF5EB);
     }
     html.light select option, html.light select optgroup {
-      background-color: var(--card, #fcfcfd);
-      color: var(--foreground, #171622);
+      background-color: var(--card, #FFFBF6);
+      color: var(--foreground, #160D17);
     }
-    .sign-neg { color: var(--error, #f06565); font-weight: 900; margin-right: 2px; font-size: 1.08em; }
-    .sign-pos { color: var(--success, #34c784); font-weight: 800; margin-right: 2px; }
+    .sign-neg { color: var(--error, #FF6259); font-weight: 900; margin-right: 2px; font-size: 1.08em; }
+    .sign-pos { color: var(--success, #4CD68A); font-weight: 800; margin-right: 2px; }
     .money-loss {
       display: inline-flex;
       align-items: baseline;
@@ -186,7 +203,11 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 2px solid var(--faction-accent);
-      background: color-mix(in srgb, var(--card) 92%, transparent);
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      box-shadow: 0 4px 20px rgba(10, 4, 12, 0.25);
+    }
+    html.light .app-header {
+      box-shadow: 0 2px 10px rgba(22, 13, 23, 0.06);
     }
     .tab-underline {
       border-bottom: 2px solid transparent;
@@ -197,27 +218,48 @@
       border-bottom-color: var(--primary);
       color: var(--foreground);
       font-weight: 700;
+      text-shadow: 0 0 18px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    html.light .tab-underline-active {
+      text-shadow: none;
+    }
+    #btn-sync-api {
+      background-image: linear-gradient(135deg, #FFD787 0%, #FF8638 42%, #FF6928 100%);
+      box-shadow: 0 2px 12px rgba(255, 105, 40, 0.30);
+    }
+    html.light #btn-sync-api {
+      background-image: linear-gradient(135deg, #D2421F 0%, #B42F1A 100%);
+      box-shadow: 0 2px 10px rgba(180, 47, 26, 0.24);
     }
     .panel-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 215, 135, 0.06), 0 4px 16px rgba(10, 4, 12, 0.30);
     }
     html.light .panel-card {
-      box-shadow: 0 1px 3px rgba(23, 22, 34, 0.06);
+      box-shadow: 0 1px 4px rgba(83, 21, 34, 0.07);
     }
     .metric-strip {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 215, 135, 0.06), 0 4px 16px rgba(10, 4, 12, 0.30);
+    }
+    html.light .metric-strip {
+      box-shadow: 0 1px 4px rgba(83, 21, 34, 0.07);
     }
     .spotlight-card {
-      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 10%, var(--card)), var(--card) 68%);
-      border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border));
+      background: linear-gradient(135deg, color-mix(in srgb, var(--eclipse) 72%, var(--card)) 0%, color-mix(in srgb, var(--ember) 22%, var(--card)) 48%, var(--card) 100%);
+      border: 1px solid color-mix(in srgb, var(--primary) 48%, var(--border));
       border-radius: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 215, 135, 0.16), 0 8px 24px -8px rgba(180, 47, 26, 0.28);
+    }
+    html.light .spotlight-card {
+      background: linear-gradient(135deg, rgba(255, 215, 135, 0.28) 0%, rgba(255, 105, 40, 0.08) 52%, var(--card) 100%);
+      border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+      box-shadow: 0 4px 16px -6px rgba(180, 47, 26, 0.14);
     }
     .faction-stripe {
       border-left: 3px solid var(--faction-accent);
@@ -234,7 +276,7 @@
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border-accent);
-      background: #0b0b10;
+      background: #100811;
     }
     .phase-timeline-list {
       border-left: 2px solid var(--border);
@@ -248,13 +290,20 @@
     }
     .wiz-card:hover {
       transform: translateY(-1px);
-      border-color: var(--border-accent, var(--primary));
-      background: color-mix(in srgb, var(--content) 75%, var(--card));
+      border-color: var(--border-accent);
+      background: color-mix(in srgb, var(--eclipse) 35%, var(--card));
+    }
+    html.light .wiz-card:hover {
+      background: color-mix(in srgb, var(--content) 80%, var(--card));
     }
     .wiz-card-active {
-      background: color-mix(in srgb, var(--primary) 11%, var(--card)) !important;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 16%, var(--card)), color-mix(in srgb, var(--eclipse) 35%, var(--card))) !important;
       border-color: var(--primary) !important;
-      box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 38%, transparent);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent), 0 6px 18px -6px rgba(255, 105, 40, 0.30);
+    }
+    html.light .wiz-card-active {
+      background: linear-gradient(135deg, rgba(255, 215, 135, 0.32), rgba(255, 105, 40, 0.08)) !important;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent), 0 4px 14px -6px rgba(180, 47, 26, 0.18);
     }
     .timeline-node {
       width: 28px;
@@ -270,13 +319,13 @@
       background: var(--content);
       color: var(--foreground);
     }
-    .node-orange { border-color: rgba(194,85,26,.55); background: rgba(194,85,26,.14); color: #b54d17; }
-    .node-yellow { border-color: rgba(180,105,14,.55); background: rgba(180,105,14,.14); color: #92560c; }
-    .node-green  { border-color: rgba(22,128,83,.55); background: rgba(22,128,83,.14); color: #156e47; }
+    .node-orange { border-color: rgba(180,47,26,.55); background: rgba(180,47,26,.14); color: #B42F1A; }
+    .node-yellow { border-color: rgba(176,90,10,.55); background: rgba(176,90,10,.14); color: #9A500A; }
+    .node-green  { border-color: rgba(21,122,79,.55); background: rgba(21,122,79,.14); color: #157A4F; }
     .node-grey   { border-color: var(--border); background: var(--content); color: var(--muted-foreground); }
-    html:not(.light) .node-orange { color: #fb923c; }
-    html:not(.light) .node-yellow { color: #facc15; }
-    html:not(.light) .node-green  { color: #4ade80; }
+    html:not(.light) .node-orange { border-color: rgba(255,105,40,.60); background: rgba(255,105,40,.16); color: #FF6928; }
+    html:not(.light) .node-yellow { border-color: rgba(255,215,135,.55); background: rgba(255,215,135,.15); color: #FFD787; }
+    html:not(.light) .node-green  { border-color: rgba(76,214,138,.55); background: rgba(76,214,138,.15); color: #4CD68A; }
     .trading-row { transition: background-color 0.12s ease; }
     .trading-row:hover { background: color-mix(in srgb, var(--content) 65%, transparent); }
     .trading-row-active {
@@ -296,18 +345,19 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 36px rgba(10, 4, 12, 0.52);
     }
     details > summary { list-style: none; }
     details > summary::-webkit-details-marker { display: none; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-thumb { background: var(--border-accent, var(--border)); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: var(--border-accent, #6E232C); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--ember, #B42F1A); }
     /* Authentic WoW In-Game Tooltip */
     .wow-tip {
-      background: #0d0d12;
-      color: #f2f2f7;
-      border: 1px solid #4e4e68;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07), 0 10px 28px rgba(0,0,0,0.58);
+      background: #120A13;
+      color: #FDF5EB;
+      border: 1px solid #6E232C;
+      box-shadow: inset 0 0 0 1px rgba(255, 215, 135, 0.09), 0 12px 30px rgba(10, 4, 12, 0.65);
       border-radius: 8px;
       padding: 10px 12px;
       font-size: 12.5px;
@@ -386,7 +436,7 @@
             </div>
           </details>
 
-          <button id="btn-theme-toggle" title="Cambiar entre Grafito oscuro y Alabastro claro" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">☀️ Claro</button>
+          <button id="btn-theme-toggle" title="Cambiar entre Solar Wake oscuro y Alba Solar claro" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">☀️ Claro</button>
           <button id="btn-sync-api" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition flex items-center gap-1.5 cursor-pointer">
             <span id="sync-spinner" class="hidden animate-spin">⟳</span>
             <span>Actualizar precios</span>
@@ -8539,7 +8589,7 @@
               <div class="text-right"><span class="text-[var(--muted-foreground)]">Neto lote:</span> <b>${fmtMoney(batchProfit, true)}</b></div>
             </div>
             ${supplyDaysBatch ? `<div class="text-[11px] text-[var(--muted-foreground)]">Impacto mercado: <b>${outUnits} uds = ${supplyDaysBatch} días</b> de demanda AH.</div>` : ''}
-            ${ev.cdSec > 0 ? `<div class="text-[11px] font-medium text-[#a78bfa]">⏳ Tiempo real con CD (1 PJ): <b>${esc(fmtRealBatchTime(ev.cdSec, qty))}</b></div>` : ''}
+            ${ev.cdSec > 0 ? `<div class="text-[11px] font-medium text-cd">⏳ Tiempo real con CD (1 PJ): <b>${esc(fmtRealBatchTime(ev.cdSec, qty))}</b></div>` : ''}
 
             <div class="divide-y divide-[var(--border)] max-h-40 overflow-y-auto pt-1 border-t border-[var(--border)]">
               ${ev.reagents.map(rg => `
@@ -8852,7 +8902,7 @@
             </td>
             <td class="py-2.5 px-3 text-right font-mono tabular">
               <div class="font-semibold ${ev.dispDaily > 0 ? 'text-[var(--success)]' : (ev.dispDaily < 0 ? 'text-[var(--error)]' : '')}">${ev.dispDaily !== 0 ? fmtMoney(ev.dispDaily, true) : '—'}</div>
-              ${ev.cdCapped ? `<div class="text-[10px] font-medium text-[#a78bfa]" title="Limitado por cooldown de 1 personaje (${ev.cdCraftsPerDay.toFixed(2)} cr/d vs ${ev.soldPerDay.toFixed(1)}/d AH)">⏳ tope CD (${ev.cdCraftsPerDay.toFixed(2)}/d)</div>` : ''}
+              ${ev.cdCapped ? `<div class="text-[10px] font-medium text-cd" title="Limitado por cooldown de 1 personaje (${ev.cdCraftsPerDay.toFixed(2)} cr/d vs ${ev.soldPerDay.toFixed(1)}/d AH)">⏳ tope CD (${ev.cdCraftsPerDay.toFixed(2)}/d)</div>` : ''}
               <div class="text-[11px] text-[var(--muted-foreground)] ${supCls}">${ev.soldPerDay > 0 ? `${ev.soldPerDay.toFixed(1)}/d` : '0/d'}${r.make ? ` · ${ev.outStock} stk` : ''}${supplyDays !== null ? ` (${supplyDays.toFixed(1)}d)` : ''}</div>
             </td>
           </tr>
@@ -9418,9 +9468,9 @@
       const latest = valid[valid.length - 1];
       const formatReadout = (pt) =>
         `<span><b>${esc(fmtHistTs(pt.ts, range))}</b></span> · ` +
-        `<span style="color:var(--link, #7cb3e6)">Mín: <b>${pt.min != null ? esc(fmtMoneyPlain(pt.min)) : '—'}</b></span> · ` +
+        `<span style="color:var(--secondary, #FFD787)">Mín: <b>${pt.min != null ? esc(fmtMoneyPlain(pt.min)) : '—'}</b></span> · ` +
         `<span>P10: <b>${pt.p10 != null ? esc(fmtMoneyPlain(pt.p10)) : '—'}</b></span> · ` +
-        `<span style="color:var(--primary, #d4a24c)">Med: <b>${pt.med != null ? esc(fmtMoneyPlain(pt.med)) : '—'}</b></span> · ` +
+        `<span style="color:var(--primary, #FF6928)">Med: <b>${pt.med != null ? esc(fmtMoneyPlain(pt.med)) : '—'}</b></span> · ` +
         `<span>Stock: <b>${(pt.qty || 0).toLocaleString()}</b></span>`;
 
       chartWrap.innerHTML = `
@@ -9436,13 +9486,13 @@
         <svg viewBox="0 0 ${W} ${H}" class="w-full h-36 select-none overflow-visible text-[var(--foreground)] cursor-crosshair">
           ${gridSvg}
           ${bandRect}
-          ${areaPath ? `<path d="${areaPath}" fill="var(--secondary, #5f9cd4)" fill-opacity="0.11" />` : ''}
+          ${areaPath ? `<path d="${areaPath}" fill="var(--secondary, #FFD787)" fill-opacity="0.11" />` : ''}
           ${histLineSvg}
-          ${medPath ? `<path d="${medPath}" fill="none" stroke="var(--primary, #d4a24c)" stroke-width="1.4" stroke-dasharray="3 3" stroke-opacity="0.85" />` : ''}
-          ${minPath ? `<path d="${minPath}" fill="none" stroke="var(--secondary, #5f9cd4)" stroke-width="2" stroke-linejoin="round" />` : ''}
+          ${medPath ? `<path d="${medPath}" fill="none" stroke="var(--primary, #FF6928)" stroke-width="1.4" stroke-dasharray="3 3" stroke-opacity="0.88" />` : ''}
+          ${minPath ? `<path d="${minPath}" fill="none" stroke="var(--secondary, #FFD787)" stroke-width="2" stroke-linejoin="round" />` : ''}
           ${xLabelsSvg}
           <line data-hover-line x1="0" y1="${PT}" x2="0" y2="${PT + PH}" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="2 2" class="hidden" />
-          <circle data-hover-dot cx="0" cy="0" r="3.5" fill="var(--secondary, #5f9cd4)" stroke="#faf6ed" stroke-width="1.2" class="hidden" />
+          <circle data-hover-dot cx="0" cy="0" r="3.5" fill="var(--primary, #FF6928)" stroke="#FDF5EB" stroke-width="1.2" class="hidden" />
           <rect data-hover-pad x="${PL}" y="${PT}" width="${PW}" height="${PH}" fill="transparent" />
         </svg>
       `;
