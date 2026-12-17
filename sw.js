@@ -1,4 +1,4 @@
-const CACHE_VERSION = "wow-forever-v5";
+const CACHE_VERSION = "wow-forever-v6";
 const STATIC_ASSETS = [
   "./",
   "./index.html",

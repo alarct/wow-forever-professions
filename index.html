@@ -223,6 +223,83 @@
     html.light .tab-underline-active {
       text-shadow: none;
     }
+    .nav-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--content) 82%, transparent);
+      color: var(--foreground);
+      font-weight: 600;
+      transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+    }
+    .nav-mode-btn:hover {
+      border-color: var(--border-accent);
+      background: color-mix(in srgb, var(--eclipse) 42%, var(--card));
+    }
+    html.light .nav-mode-btn:hover {
+      background: var(--content);
+    }
+    .nav-mode-util {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted-foreground);
+      font-weight: 500;
+    }
+    .nav-mode-util:hover {
+      border-color: var(--border);
+      color: var(--foreground);
+      background: color-mix(in srgb, var(--content) 65%, transparent);
+    }
+    .nav-mode-active {
+      border-color: var(--primary) !important;
+      color: var(--foreground) !important;
+      font-weight: 700 !important;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 20%, var(--card)), color-mix(in srgb, var(--eclipse) 52%, var(--card))) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 215, 135, 0.20), 0 4px 14px -6px rgba(255, 105, 40, 0.42);
+    }
+    html.light .nav-mode-active {
+      background: linear-gradient(135deg, rgba(255, 215, 135, 0.36), rgba(255, 105, 40, 0.10)) !important;
+      box-shadow: 0 2px 10px -4px rgba(180, 47, 26, 0.22);
+    }
+    .mode-hub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .mode-hub-active {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 13%, var(--card)), color-mix(in srgb, var(--eclipse) 42%, var(--card)));
+      box-shadow: inset 0 1px 0 rgba(255, 215, 135, 0.16), 0 6px 20px -8px rgba(255, 105, 40, 0.30);
+    }
+    html.light .mode-hub-active {
+      background: linear-gradient(135deg, rgba(255, 215, 135, 0.28), rgba(255, 105, 40, 0.06));
+      box-shadow: 0 4px 14px -6px rgba(180, 47, 26, 0.16);
+    }
+    .mode-hub-profit {
+      border-color: color-mix(in srgb, var(--secondary) 46%, var(--border));
+      background: linear-gradient(135deg, color-mix(in srgb, var(--eclipse) 55%, var(--card)), var(--card) 72%);
+      box-shadow: inset 0 1px 0 rgba(255, 215, 135, 0.12), 0 4px 16px rgba(10, 4, 12, 0.28);
+    }
+    .mode-hub-profit:hover {
+      transform: translateY(-2px);
+      border-color: var(--secondary);
+      box-shadow: inset 0 1px 0 rgba(255, 215, 135, 0.24), 0 10px 24px -8px rgba(255, 105, 40, 0.34);
+    }
+    html.light .mode-hub-profit {
+      background: linear-gradient(135deg, rgba(255, 215, 135, 0.24), var(--card) 75%);
+      border-color: color-mix(in srgb, var(--primary) 34%, var(--border));
+      box-shadow: 0 2px 10px rgba(83, 21, 34, 0.08);
+    }
+    html.light .mode-hub-profit:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px -8px rgba(180, 47, 26, 0.22);
+    }
     #btn-sync-api {
       background-image: linear-gradient(135deg, #FFD787 0%, #FF8638 42%, #FF6928 100%);
       box-shadow: 0 2px 12px rgba(255, 105, 40, 0.30);
@@ -444,10 +521,22 @@
         </div>
       </div>
 
-      <nav class="flex items-center gap-3 sm:gap-6 overflow-x-auto -mb-px" role="tablist">
-        <button data-tab="route" role="tab" aria-selected="true" class="tab-btn tab-underline tab-underline-active text-[11px] sm:text-xs whitespace-nowrap cursor-pointer">1. Guía<span class="hidden sm:inline"> de Subida</span></button>
-        <button data-tab="profit" role="tab" aria-selected="false" class="tab-btn tab-underline text-[11px] sm:text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap cursor-pointer">2. Mercado<span class="hidden sm:inline"> &amp; Rentabilidad</span></button>
-        <button data-tab="prices" role="tab" aria-selected="false" class="tab-btn tab-underline text-[11px] sm:text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap cursor-pointer">3. Precios</button>
+      <nav class="flex items-center gap-2 overflow-x-auto pb-2.5 pt-1" role="tablist" aria-label="Modos principales">
+        <button data-tab="route" role="tab" aria-selected="true" class="tab-btn nav-mode-btn nav-mode-primary nav-mode-active text-xs sm:text-[13px] whitespace-nowrap cursor-pointer">
+          <span>🗺️</span>
+          <span>Guía de Subida</span>
+          <span class="hidden md:inline text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--background)]/55 border border-[var(--border)] text-[var(--muted-foreground)]">1–300</span>
+        </button>
+        <button data-tab="profit" role="tab" aria-selected="false" class="tab-btn nav-mode-btn nav-mode-primary text-xs sm:text-[13px] whitespace-nowrap cursor-pointer">
+          <span>📈</span>
+          <span>Rentabilidad<span class="hidden sm:inline"> de Crafteos</span></span>
+          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--success)]/15 border border-[var(--success)]/35 text-[var(--success)]">Oro AH</span>
+        </button>
+        <span class="hidden sm:inline-block w-px h-5 bg-[var(--border)] mx-0.5 shrink-0" aria-hidden="true"></span>
+        <button data-tab="prices" role="tab" aria-selected="false" class="tab-btn nav-mode-btn nav-mode-util text-xs whitespace-nowrap cursor-pointer">
+          <span>🏷️</span>
+          <span>Precios</span>
+        </button>
       </nav>
     </header>
 
@@ -891,6 +980,16 @@
 
     <!-- TAB 2: TRADING PLATFORM PROFIT EXPLORER -->
     <section id="view-profit" class="hidden space-y-4">
+      <div id="profit-context-bar" class="panel-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-0.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="font-display text-base sm:text-lg font-bold tracking-tight">📈 Rentabilidad de Crafteos &amp; Mercado</h2>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full badge-safe">Anti-picos · Histórico diario</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Encuentra recetas rentables hoy en subasta, filtra por margen seguro (14+ días), cooldowns o Shuffle DE.</p>
+        </div>
+        <button id="btn-profit-to-route" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer transition shrink-0">🗺️ Ir a Guía de Subida →</button>
+      </div>
       <!-- Market Pulse Ribbon -->
       <div id="profit-kpis" class="metric-strip grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]"></div>
       <div id="profit-waylaid-bar"></div>
@@ -6099,12 +6198,9 @@
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
         const active = btn.dataset.tab === state.tab;
+        const isUtil = btn.dataset.tab === "prices";
         btn.setAttribute("aria-selected", active ? "true" : "false");
-        btn.className = `tab-btn tab-underline text-xs whitespace-nowrap cursor-pointer ${
-          active
-            ? "tab-underline-active"
-            : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium"
-        }`;
+        btn.className = `tab-btn nav-mode-btn ${isUtil ? "nav-mode-util text-xs" : "nav-mode-primary text-xs sm:text-[13px]"} whitespace-nowrap cursor-pointer ${active ? "nav-mode-active" : ""}`;
       });
 
       $("view-route").classList.toggle("hidden", state.tab !== "route");
@@ -7225,14 +7321,61 @@
         `;
       }
 
+      let safeProfitCount = 0;
+      try {
+        const hmMap = computeHistMarginMap(state.house, true, true);
+        for (const v of hmMap.values()) {
+          if (v && v.totalDays >= 14 && v.posDays === v.totalDays) safeProfitCount++;
+        }
+      } catch {}
+      const hMetaHub = HOUSE_LABELS[state.house];
+
       slot.innerHTML = `
-        <div class="flex flex-wrap items-end justify-between gap-3">
+        <div id="landing-mode-hub" class="space-y-2.5 pb-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--primary)]">WoW Forever · Profesiones 1–300</div>
+              <div class="text-sm font-bold text-[var(--foreground)]">¿Qué quieres hacer hoy?</div>
+            </div>
+            ${resumeBtnHtml}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="mode-hub-card mode-hub-active flex flex-col justify-between gap-2.5">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display text-sm sm:text-base font-bold">🗺️ Guía de Subida (1–300)</span>
+                  <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[var(--primary)]/20 text-[var(--primary)] border border-[var(--primary)]/40">Activa</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Calcula la ruta óptima al menor coste, lista de la compra P90 y rutas dobles con mapas de recolección.</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1 border-t border-[var(--border)]/60">
+                <span class="text-[var(--muted-foreground)]">8 profesiones + Recolección</span>
+                <span class="font-semibold text-[var(--primary)]">Configura abajo en 3 pasos ↓</span>
+              </div>
+            </div>
+
+            <button id="wiz-goto-profit" type="button" class="mode-hub-card mode-hub-profit cursor-pointer flex flex-col justify-between gap-2.5">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="font-display text-sm sm:text-base font-bold">📈 Rentabilidad de Crafteos</span>
+                  <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full badge-safe">${safeProfitCount > 0 ? `🔒 ${safeProfitCount} margen seguro` : "Oro en AH"}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Descubre qué crafteos dan beneficio real hoy en ${esc(hMetaHub?.label || "tu subasta")} con análisis anti-picos, cooldowns y Shuffle DE.</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1 border-t border-[var(--border)]/60">
+                <span class="text-[var(--muted-foreground)]">Precios en vivo · Histórico diario</span>
+                <span class="font-bold text-[var(--secondary)]">Abrir rentabilidad →</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-end justify-between gap-3 pt-1">
           <div class="space-y-1">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--primary)]">Guía de Subida · WoW Forever 1–300</div>
             <h2 class="font-display text-xl sm:text-2xl font-bold tracking-tight">Configura tu hoja de ruta</h2>
             <p class="text-xs text-[var(--muted-foreground)]">En 3 pasos calculamos la ruta óptima, lista de la compra y ahorro real con precios en vivo.</p>
           </div>
-          ${resumeBtnHtml}
         </div>
 
         <div class="grid grid-cols-3 gap-2">
@@ -7260,6 +7403,13 @@
         };
       });
       if ($("wiz-quick-resume")) $("wiz-quick-resume").onclick = closeWizardAndShow;
+      if ($("wiz-goto-profit")) {
+        $("wiz-goto-profit").onclick = () => {
+          state.tab = "profit";
+          renderAll();
+          if (typeof window !== "undefined" && window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      }
       if ($("wiz-direct-go")) $("wiz-direct-go").onclick = closeWizardAndShow;
       if ($("wiz-next-2")) $("wiz-next-2").onclick = () => { cfg.wizardStep = 2; renderRouteWizard(); };
       if ($("wiz-back-1")) $("wiz-back-1").onclick = () => { cfg.wizardStep = 1; renderRouteWizard(); };
@@ -10223,6 +10373,13 @@
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.onclick = () => { state.tab = btn.dataset.tab; renderAll(); };
     });
+    if ($("btn-profit-to-route")) {
+      $("btn-profit-to-route").onclick = () => {
+        state.tab = "route";
+        renderAll();
+        if (typeof window !== "undefined" && window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
 
     // Route controls
     const updateRoute = (fn) => { fn(); saveRouteConfig(); renderRoute(); };
