@@ -1108,7 +1108,7 @@
 
             <div class="flex flex-wrap items-center gap-4">
               <label class="flex items-center gap-1.5 cursor-pointer">
-                <input id="p-hide-rep-bop" type="checkbox" checked class="accent-[var(--primary)]" />
+                <input id="p-hide-rep-bop" type="checkbox" class="accent-[var(--primary)]" />
                 <span>Ocultar Reputación y Moneda/BoP</span>
               </label>
               <label class="flex items-center gap-1.5 cursor-pointer">
@@ -3726,7 +3726,7 @@
         quality: "",
         forever: "",
         spec: "",
-        hideRepBop: true,
+        hideRepBop: false,
         onlyProfit: false,
         onlyPriced: true,
         ahCut: true,
@@ -3908,7 +3908,9 @@
 
     function cdExplainText(r) {
       if (!r.cd || r.cd <= 0) return "";
-      const base = `Cooldown de reutilización: ${fmtCooldownLong(r.cd)} por cada fabricación (${(86400 / r.cd).toFixed(2)}/día máx. con 1 personaje).`;
+      let base = `Cooldown de reutilización: ${fmtCooldownLong(r.cd)} por cada fabricación (${(86400 / r.cd).toFixed(2)}/día máx. con 1 personaje).`;
+      if (r.s === 19566) base += " Requiere llevar un Salero (Salt Shaker) en la bolsa.";
+      else if (r.s === 21935) base += " Requiere llevar un Señor de las nieves 9000 (Snowmaster 9000) en la bolsa.";
       return r.cdGrp === "transmute"
         ? `${base} Comparte cooldown con el resto de Transmutaciones de Alquimia.`
         : base;
@@ -8858,7 +8860,7 @@
       if (pf.quality) advActive.push("calidad");
       if (pf.forever) advActive.push("Forever");
       if (pf.minSkill !== 1 || pf.maxSkill !== 300) advActive.push(`${pf.minSkill}-${pf.maxSkill}`);
-      if (!pf.hideRepBop) advActive.push("+Rep/BoP");
+      if (pf.hideRepBop) advActive.push("sin Rep/BoP");
       if (!pf.ahCut) advActive.push("0% AH");
       if (pf.hideCd) advActive.push("sin CD");
       const advFilterBadge = $("p-adv-filter-badge");
