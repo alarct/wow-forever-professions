@@ -90,10 +90,10 @@ function initWebTheme() {
   if (!btn) return;
   const upd = () => {
     const isLight = document.documentElement.classList.contains("light");
-    btn.innerHTML = isLight
-      ? `🌙 <span class="hdr-label-desktop">Oscuro</span>`
-      : `☀️ <span class="hdr-label-desktop">Claro</span>`;
-    btn.setAttribute("aria-label", isLight ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
+    btn.textContent = isLight ? "🌙" : "☀️";
+    const lbl = isLight ? "Cambiar a tema oscuro" : "Cambiar a tema claro";
+    btn.setAttribute("aria-label", lbl);
+    btn.setAttribute("title", lbl);
   };
   upd();
   btn.onclick = () => {
@@ -137,17 +137,6 @@ function wireEvents() {
       renderAll();
     };
   });
-
-  const btnProfitToRoute = $("btn-profit-to-route");
-  if (btnProfitToRoute) {
-    btnProfitToRoute.onclick = () => {
-      state.tab = "route";
-      renderAll();
-      if (typeof window !== "undefined" && window.scrollTo) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    };
-  }
 
   document.addEventListener("wf:header-sync", () => renderHeader(requestSync));
 
@@ -227,8 +216,8 @@ function wireEvents() {
       try { history.replaceState(null, "", hash); } catch {}
       const url = typeof location !== "undefined" ? (location.href.split("#")[0] + hash) : hash;
       navigator.clipboard?.writeText(url).catch(() => {});
-      btnShare.textContent = "¡Enlace copiado!";
-      setTimeout(() => { btnShare.textContent = "🔗 Compartir"; }, 1800);
+      btnShare.textContent = "✓";
+      setTimeout(() => { btnShare.textContent = "🔗"; }, 1600);
     };
   }
 
@@ -597,6 +586,8 @@ function wireEvents() {
   document.addEventListener("click", (e) => {
     const hdrMenu = $("hdr-settings-menu");
     if (hdrMenu && hdrMenu.open && !hdrMenu.contains(e.target)) hdrMenu.open = false;
+    const moreMenu = $("m-more-menu");
+    if (moreMenu && moreMenu.open && !moreMenu.contains(e.target)) moreMenu.open = false;
   });
 
   document.addEventListener("keydown", (e) => {
@@ -609,6 +600,10 @@ function wireEvents() {
     const hdrMenu = $("hdr-settings-menu");
     if (hdrMenu && hdrMenu.open) {
       hdrMenu.open = false;
+    }
+    const moreMenu = $("m-more-menu");
+    if (moreMenu && moreMenu.open) {
+      moreMenu.open = false;
     }
   });
 }

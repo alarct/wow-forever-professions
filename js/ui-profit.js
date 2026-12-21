@@ -161,8 +161,7 @@ function renderProfitProfChips() {
           <span>${p.es}</span>
         </button>
       `;
-    }).join("") +
-    `<span class="hidden sm:inline text-[10.5px] text-[var(--muted-foreground)] ml-1">Clic: filtrar · Pulsa varias para combinar</span>`;
+    }).join("");
 
   $("p-prof-all").onclick = () => {
     PROFS.forEach(p => state.profit.profs.add(p.slug));
@@ -236,7 +235,7 @@ function renderProfitInspector(ev) {
         </div>
       ` : ""}
 
-      ${ev.deEv?.canDe ? `
+      ${ev.deEv?.canDe && (ev.deProfit > 0 || state.profit.preset === "de_shuffle") ? `
         <div class="px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[11px] space-y-1">
           <div class="flex items-center justify-between font-semibold">
             <span>✨ Desencantar (Shuffle DE)</span>
@@ -320,7 +319,7 @@ function renderProfitInspector(ev) {
       renderProfitInspector(ev);
     };
   }
-  if (outId) mountPriceHistory("inspector-history-slot", outId);
+  if (outId) mountPriceHistory("inspector-history-slot", outId, { compact: true });
 }
 
 export function renderProfit() {
@@ -476,35 +475,26 @@ export function renderProfit() {
   const bestSolidDaily = nonMirageProfitable.length ? [...nonMirageProfitable].sort((a, b) => b.dispDaily - a.dispDaily)[0] : null;
 
   $("profit-kpis").innerHTML = `
-    <button data-kpi-preset="safe_margin" class="hover:bg-[var(--content)]/60 p-3 sm:p-4 text-left transition cursor-pointer">
-      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)] flex items-center justify-between gap-1"><span>🔒 Margen Seguro</span><span class="text-[var(--primary)] whitespace-nowrap shrink-0">Filtrar →</span></div>
-      <div class="text-base sm:text-lg font-bold font-mono tabular mt-1 text-[var(--success)]">${safeMarginCount} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ ${rows.length}</span></div>
+    <button data-kpi-preset="safe_margin" class="hover:bg-[var(--content)]/60 p-3 sm:px-4 text-left transition cursor-pointer">
+      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)] flex items-center justify-between gap-1"><span>🔒 Margen seguro</span><span class="text-[var(--primary)] whitespace-nowrap shrink-0">Filtrar →</span></div>
+      <div class="text-base sm:text-lg font-bold font-mono tabular mt-0.5 text-[var(--success)]">${safeMarginCount} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ ${rows.length}</span></div>
       <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">100% días &gt; 0 (mín. 14d)</div>
     </button>
-    <button ${bestSolidCraft ? `data-open-pkpi="${bestSolidCraft.r.s}"` : ""} class="${bestSolidCraft ? "hover:bg-[var(--content)]/60 cursor-pointer" : ""} p-3 sm:p-4 text-left transition">
-      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">🏆 Top Beneficio sólido</div>
-      <div class="text-base sm:text-lg font-bold mt-1">${bestSolidCraft ? fmtMoney(bestSolidCraft.dispProfit, true) : "—"}</div>
-      <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${bestSolidCraft ? `${esc(getRecipeName(bestSolidCraft.r))} · sin espej., stk ≥3` : "Sin datos sólidos"}</div>
+    <button ${bestSolidCraft ? `data-open-pkpi="${bestSolidCraft.r.s}"` : ""} class="${bestSolidCraft ? "hover:bg-[var(--content)]/60 cursor-pointer" : ""} p-3 sm:px-4 text-left transition">
+      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">🏆 Mejor beneficio</div>
+      <div class="text-base sm:text-lg font-bold mt-0.5">${bestSolidCraft ? fmtMoney(bestSolidCraft.dispProfit, true) : "—"}</div>
+      <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${bestSolidCraft ? `${esc(getRecipeName(bestSolidCraft.r))}` : "Sin datos sólidos"}</div>
     </button>
-    <button ${bestSolidDaily ? `data-open-pkpi="${bestSolidDaily.r.s}"` : ""} class="${bestSolidDaily ? "hover:bg-[var(--content)]/60 cursor-pointer" : ""} p-3 sm:p-4 text-left transition">
-      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">📈 Top Oro est./d sólido</div>
-      <div class="text-base sm:text-lg font-bold mt-1">${bestSolidDaily && bestSolidDaily.dispDaily > 0 ? fmtMoney(bestSolidDaily.dispDaily, true) : "—"}</div>
-      <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${bestSolidDaily && bestSolidDaily.dispDaily > 0 ? `${esc(getRecipeName(bestSolidDaily.r))} (${fmtNum(bestSolidDaily.effDailyCrafts, 1)} cr/d)` : "Sin datos líquidos"}</div>
+    <button ${bestSolidDaily ? `data-open-pkpi="${bestSolidDaily.r.s}"` : ""} class="${bestSolidDaily ? "hover:bg-[var(--content)]/60 cursor-pointer" : ""} p-3 sm:px-4 text-left transition">
+      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">📈 Mejor oro/día</div>
+      <div class="text-base sm:text-lg font-bold mt-0.5">${bestSolidDaily && bestSolidDaily.dispDaily > 0 ? fmtMoney(bestSolidDaily.dispDaily, true) : "—"}</div>
+      <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${bestSolidDaily && bestSolidDaily.dispDaily > 0 ? `${esc(getRecipeName(bestSolidDaily.r))} · ${fmtNum(bestSolidDaily.effDailyCrafts, 1)} cr/d` : "Sin datos líquidos"}</div>
     </button>
-    <div class="p-3 sm:p-4 space-y-1.5">
-      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">⚡ Señales</div>
-      <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-        <button data-kpi-preset="cheap_mats" class="px-2 py-0.5 rounded-full badge-green font-semibold cursor-pointer">💎 ${cheapMatsCount} oferta</button>
-        <button data-kpi-preset="shortage" class="px-2 py-0.5 rounded-full badge-yellow font-semibold cursor-pointer">⚡ ${shortageCount} escasez</button>
-        <button data-kpi-preset="mirage" class="px-2 py-0.5 rounded-full badge-orange font-semibold cursor-pointer">⚠️ ${mirageRows.length} espej.</button>
-      </div>
-      <div class="text-[11px] text-[var(--muted-foreground)]">${pf.ahCut ? "Comisión 5% AH" : "Sin comisión"} · ${pf.valMode === "conservative" ? "Conservador" : (pf.valMode === "historical" ? "Histórico" : "Actual")}</div>
-    </div>
   `;
 
   const sortLabels = { name: "Nombre", req: "Skill", cost: "Coste", profit: "Beneficio", roi: "ROI %", safe: "Señal", daily: "Oro est./d" };
   const curSortTxt = `${sortLabels[pf.sort] || pf.sort} ${pf.order === "desc" ? "↓" : "↑"}`;
-  $("p-count").innerHTML = `${rows.length.toLocaleString("es-ES")} recetas${pf.sortNote ? ` <span class="sort-hint-pill">${esc(pf.sortNote)}</span>` : ` <span class="text-[11px] font-normal text-[var(--muted-foreground)]">· Orden: ${esc(curSortTxt)}</span>`}`;
+  $("p-count").innerHTML = `${rows.length.toLocaleString("es-ES")} recetas${pf.sortNote ? ` <span class="sort-hint-pill">${esc(pf.sortNote)}</span>` : ` <span class="text-[11px] font-normal text-[var(--muted-foreground)]">· ${esc(curSortTxt)}</span>`}`;
 
   const selectedEv = rows.find(e => e.r.s === pf.selectedSpellId) || rows[0] || null;
   if (selectedEv) pf.selectedSpellId = selectedEv.r.s;
@@ -513,76 +503,52 @@ export function renderProfit() {
   if (pf.page > totalPages) pf.page = totalPages;
   const slice = rows.slice((pf.page - 1) * pf.pageSize, pf.page * pf.pageSize);
 
-  // Desktop Table
+  // Desktop 6-column fixed-layout table (fits cleanly in 915px with zero overflow)
   $("profit-tbody").innerHTML = slice.length ? slice.map(ev => {
     const r = ev.r;
     const pMeta = PROF_BY_SLUG[r.prof];
     const watched = state.watchlist.has(ev.watchId);
     const profColor = ev.dispProfit === null ? "" : (ev.dispProfit >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
-    const supplyDays = ev.supplyDays;
-    const supCls = supplyDays == null ? "" : (supplyDays < 0.75 ? "text-[var(--success)] font-semibold" : (supplyDays > 3 ? "text-[var(--warning)]" : ""));
     const sparkTone = ev.isMirage ? "spike" : (ev.isDecaying ? "down" : (ev.isSafeMargin || (ev.dispProfit > 0 && !ev.isMirage) ? "up" : "auto"));
     const outItemId = r.make?.[0] || ev.learn.itemId || null;
     const sparkSvg = renderMiniSparklineSvg(outItemId, state.house, sparkTone);
-    const evoDelta = (ev.evo?.vsHistPct != null && Math.abs(ev.evo.vsHistPct) >= 12 && ev.revSource === "ah")
-      ? `<div class="text-[10px] font-mono tabular ${ev.evo.vsHistPct >= 35 ? "text-[var(--warning)] font-semibold" : (ev.evo.vsHistPct <= -15 ? "text-[var(--link)]" : "text-[var(--muted-foreground)]")}">${ev.evo.vsHistPct > 0 ? "+" : ""}${Math.round(ev.evo.vsHistPct)}% hist</div>`
-      : "";
     const isSel = selectedEv && selectedEv.r.s === r.s;
-    const safetyPct = ev.histMargin && ev.histMargin.totalDays > 0
-      ? Math.round((ev.histMargin.posDays / ev.histMargin.totalDays) * 100)
-      : null;
-    const safetyBarColor = ev.isSafeMargin ? "bg-[var(--success)]" : (safetyPct != null && safetyPct >= 65 ? "bg-[var(--warning)]" : "bg-[var(--muted-foreground)]");
 
     return `
       <tr data-open-recipe="${r.s}" ${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} class="trading-row ${isSel ? "trading-row-active" : ""} cursor-pointer">
-        <td class="py-2.5 px-3">
-          <div class="flex items-center gap-2">
-            <button data-pwatch="${ev.watchId}" aria-label="${watched ? "Quitar de favoritas" : "Guardar en favoritas"}" class="text-sm leading-none px-0.5 rounded hover:bg-[var(--content)] cursor-pointer ${watched ? "text-[var(--warning)]" : "text-[var(--muted-foreground)] opacity-45 hover:opacity-100"}">${watched ? "★" : "☆"}</button>
+        <td class="py-2.5 px-3 overflow-hidden">
+          <div class="flex items-center gap-2 min-w-0">
+            <button data-pwatch="${ev.watchId}" aria-label="${watched ? "Quitar de favoritas" : "Guardar en favoritas"}" class="text-sm leading-none px-0.5 rounded hover:bg-[var(--content)] cursor-pointer shrink-0 ${watched ? "text-[var(--warning)]" : "text-[var(--muted-foreground)] opacity-45 hover:opacity-100"}">${watched ? "★" : "☆"}</button>
             ${iconImgHtml(r.ic, 28)}
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="font-semibold q-${r.q}">${esc(getRecipeName(r))}</span>${getRecipeVerBadge(r)}
-                ${r.isNew ? '<span class="text-[10px] px-1 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-semibold">Nueva</span>' : ""}
-                ${r.profSpec && SPEC_BADGE_MAP[r.profSpec] ? `<span class="text-[10px] px-1.5 py-0.5 rounded ${SPEC_BADGE_MAP[r.profSpec].cls} font-medium">${SPEC_BADGE_MAP[r.profSpec].label}</span>` : ""}
-                ${ev.cdSec > 0 ? `<span class="text-[10px] px-1.5 py-0.5 rounded badge-cd font-semibold whitespace-nowrap" title="${esc(cdExplainText(r))}">⏳ CD ${fmtCooldown(ev.cdSec)}</span>` : ""}
-                ${r.make && r.make[1] > 1 ? `<span class="text-[11px] text-[var(--muted-foreground)] font-mono">×${r.make[1]}</span>` : ""}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="font-semibold q-${r.q} truncate">${esc(getRecipeName(r))}</span>
+                ${ev.cdSec > 0 ? `<span class="text-[10px] px-1 py-0.5 rounded badge-cd font-semibold whitespace-nowrap shrink-0" title="${esc(cdExplainText(r))}">⏳ ${fmtCooldown(ev.cdSec)}</span>` : ""}
+                ${r.make && r.make[1] > 1 ? `<span class="text-[10.5px] text-[var(--muted-foreground)] font-mono shrink-0">×${r.make[1]}</span>` : ""}
               </div>
-              <div class="flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)] whitespace-nowrap">
-                ${iconImgHtml(pMeta.ic, 12, "rounded-sm shrink-0")}
-                <span>${pMeta.es} · Req ${r.req}</span>
-                <span>· ${esc(ev.learn.badge)}</span>
-              </div>
+              <div class="text-[11px] text-[var(--muted-foreground)] truncate">${esc(pMeta.es)} · ${r.req}</div>
             </div>
           </div>
         </td>
-        <td class="py-2.5 px-2 text-center whitespace-nowrap">
-          <div>${sparkSvg}</div>
-          ${evoDelta}
-        </td>
-        <td class="py-2.5 px-3 text-right whitespace-nowrap">
+        <td class="py-2.5 px-1 text-center whitespace-nowrap">${sparkSvg}</td>
+        <td class="py-2.5 px-2.5 text-right whitespace-nowrap">
           <div>${ev.completeOut ? (ev.revSource === "enchant" ? '<span class="text-[var(--muted-foreground)]">Servicio</span>' : fmtMoney(ev.dispRev)) : "—"}</div>
-          <div class="text-[11px] text-[var(--muted-foreground)]">Mats: ${fmtMoneyPlain(ev.dispMatCost)}${ev.matDiscountPct != null && Math.abs(ev.matDiscountPct) >= 10 ? ` <span class="${ev.matDiscountPct < 0 ? "text-[var(--success)]" : "text-[var(--warning)]"}">(${ev.matDiscountPct > 0 ? "+" : ""}${Math.round(ev.matDiscountPct)}%)</span>` : ""}</div>
-        </td>
-        <td class="py-2.5 px-3 text-right whitespace-nowrap">
-          <div class="font-bold">${fmtMoney(ev.dispProfit, true)}</div>
-          ${ev.profitHist != null && ev.revSource === "ah" ? `<div class="text-[11px] text-[var(--muted-foreground)]">Hist: ${fmtMoneyPlain(ev.profitHist)}</div>` : ""}
+          <div class="text-[11px] text-[var(--muted-foreground)]">${fmtMoneyPlain(ev.dispMatCost)}</div>
         </td>
         <td class="py-2.5 px-2.5 text-right whitespace-nowrap">
-          <div class="font-mono tabular font-semibold ${profColor}">${ev.dispRoi !== null ? `${ev.dispRoi >= 0 ? "+" : "-"}${Math.abs(ev.dispRoi).toFixed(0)}%` : "—"}</div>
-          ${ev.breakEvenDropPct > 0 ? `<div class="text-[10px] text-[var(--muted-foreground)]">Colchón -${ev.breakEvenDropPct}%</div>` : ""}
+          <div class="font-bold">${fmtMoney(ev.dispProfit, true)}</div>
+          <div class="text-[10.5px] font-mono tabular ${profColor}">${ev.dispRoi !== null ? `${ev.dispRoi >= 0 ? "+" : "-"}${Math.abs(ev.dispRoi).toFixed(0)}% ROI` : "—"}</div>
         </td>
-        <td class="py-2.5 px-3 text-right" title="${esc(ev.rel.tip)}">
-          <div class="inline-flex items-center justify-end gap-1 flex-wrap"><span class="px-1.5 py-0.5 rounded ${ev.rel.cls} font-medium whitespace-nowrap">${ev.rel.label}</span>${ev.extraBadges.map(b => `<span class="px-1.5 py-0.5 rounded ${b.cls} font-medium whitespace-nowrap" title="${esc(b.tip)}">${b.label}</span>`).join("")}</div>
-          ${safetyPct !== null ? `<div class="meter-track mt-1 w-20 ml-auto"><div class="meter-fill ${safetyBarColor}" style="width:${safetyPct}%"></div></div>` : ""}
+        <td class="py-2.5 px-2.5 text-right" title="${esc(ev.rel.tip)}">
+          <span class="inline-block px-1.5 py-0.5 rounded ${ev.rel.cls} text-[11px] font-medium whitespace-nowrap">${ev.rel.label}</span>
         </td>
         <td class="py-2.5 px-3 text-right font-mono tabular whitespace-nowrap">
           <div class="font-semibold">${ev.dispDaily !== 0 ? fmtMoney(ev.dispDaily, true) : "—"}</div>
-          ${ev.cdCapped ? `<div class="text-[10px] font-medium text-cd" title="Limitado por cooldown (${ev.cdCraftsPerDay.toFixed(2)} cr/d vs ${fmtNum(ev.marketCraftsPerDay, 1)} cr/d AH)">⏳ CD (${ev.cdCraftsPerDay.toFixed(2)}/d)</div>` : ""}
-          <div class="text-[11px] text-[var(--muted-foreground)] ${supCls}">${ev.effDailyCrafts > 0 ? `${fmtNum(ev.effDailyCrafts, ev.effDailyCrafts >= 10 ? 0 : 1)} cr/d` : "0/d"}${r.make ? ` · ${fmtNum(ev.outStock)} stk` : ""}${supplyDays !== null ? ` (${supplyDays.toFixed(1)}d)` : ""}</div>
+          <div class="text-[10.5px] text-[var(--muted-foreground)]">${ev.cdCapped ? `CD ${ev.cdCraftsPerDay.toFixed(1)}/d` : `${ev.effDailyCrafts > 0 ? `${fmtNum(ev.effDailyCrafts, ev.effDailyCrafts >= 10 ? 0 : 1)} cr/d` : "0/d"}`}</div>
         </td>
       </tr>
     `;
-  }).join("") : `<tr><td colspan="7" class="p-8 text-center text-[var(--muted-foreground)]">No hay recetas que coincidan con estos filtros.</td></tr>`;
+  }).join("") : `<tr><td colspan="6" class="p-8 text-center text-[var(--muted-foreground)]">No hay recetas que coincidan con estos filtros.</td></tr>`;
 
   // Mobile Card List (<768px) — zero horizontal overflow
   const mobileSlot = $("profit-mobile-cards");

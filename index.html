@@ -20,15 +20,26 @@
 
   <div id="app" class="max-w-[1440px] mx-auto px-3 sm:px-6 pb-8 space-y-4">
     <!-- Top Sticky Header -->
-    <header class="app-header border-b border-[var(--border)] -mx-3 sm:-mx-6 px-3 sm:px-6 pt-2.5 pb-0 space-y-1.5">
-      <div class="header-inner-top">
-        <div class="flex items-center gap-2.5 shrink-0">
+    <header class="app-header border-b border-[var(--border)] -mx-3 sm:-mx-6 px-3 sm:px-6">
+      <div class="header-shell">
+        <div class="header-brand">
           <div id="header-logo" class="w-8 h-8 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--content)] flex items-center justify-center shrink-0"></div>
           <div class="header-brand-text flex items-center gap-2">
             <h1 class="font-display text-sm sm:text-base font-bold tracking-tight">WoW Forever</h1>
-            <span class="text-[11px] font-mono tabular font-semibold px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">1–300</span>
           </div>
         </div>
+
+        <nav class="header-nav" role="tablist" aria-label="Modos principales">
+          <button data-tab="route" type="button" role="tab" aria-selected="true" class="tab-btn nav-mode-btn nav-mode-active whitespace-nowrap cursor-pointer">
+            <span>Guía de Subida</span>
+          </button>
+          <button data-tab="profit" type="button" role="tab" aria-selected="false" class="tab-btn nav-mode-btn whitespace-nowrap cursor-pointer">
+            <span>Rentabilidad</span>
+          </button>
+          <button data-tab="prices" type="button" role="tab" aria-selected="false" class="tab-btn nav-mode-btn whitespace-nowrap cursor-pointer">
+            <span>Precios</span>
+          </button>
+        </nav>
 
         <div class="header-controls">
           <label class="header-realm-wrap inline-flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1">
@@ -68,48 +79,30 @@
             </div>
           </details>
 
-          <button id="btn-theme-toggle" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar entre tema oscuro y claro" class="hdr-icon-btn">☀️ <span class="hdr-label-desktop">Claro</span></button>
-          <button id="btn-sync-api" type="button" aria-label="Actualizar precios desde Forever AH" title="Sincronizar precios en vivo desde Forever AH" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition flex items-center gap-1.5 cursor-pointer shrink-0">
+          <button id="btn-theme-toggle" type="button" aria-label="Cambiar a tema claro" title="Cambiar a tema claro" class="hdr-icon-btn">☀️</button>
+          <button id="btn-sync-api" type="button" aria-label="Actualizar precios desde Forever AH" title="Sincronizar precios en vivo desde Forever AH">
             <span id="sync-spinner" class="hidden animate-spin">⟳</span>
-            <span class="hdr-label-desktop">Actualizar precios</span>
+            <span class="hdr-label-desktop">⟳ Actualizar</span>
             <span class="hdr-label-mobile" aria-hidden="true">⟳</span>
           </button>
         </div>
       </div>
-
-      <nav class="header-nav" role="tablist" aria-label="Modos principales">
-        <button data-tab="route" type="button" role="tab" aria-selected="true" class="tab-btn nav-mode-btn nav-mode-primary nav-mode-active text-xs sm:text-[13px] whitespace-nowrap cursor-pointer">
-          <span aria-hidden="true">🗺️</span>
-          <span>Guía de Subida</span>
-          <span class="nav-badge-hide-sm hidden md:inline text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--background)]/55 border border-[var(--border)] text-[var(--muted-foreground)]">1–300</span>
-        </button>
-        <button data-tab="profit" type="button" role="tab" aria-selected="false" class="tab-btn nav-mode-btn nav-mode-primary text-xs sm:text-[13px] whitespace-nowrap cursor-pointer">
-          <span aria-hidden="true">📈</span>
-          <span>Rentabilidad<span class="hidden sm:inline"> de Crafteos</span></span>
-          <span class="nav-badge-hide-sm text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--success)]/15 border border-[var(--success)]/35 text-[var(--success)]">Oro AH</span>
-        </button>
-        <span class="hidden sm:inline-block nav-badge-hide-sm w-px h-5 bg-[var(--border)] mx-0.5 shrink-0" aria-hidden="true"></span>
-        <button data-tab="prices" type="button" role="tab" aria-selected="false" class="tab-btn nav-mode-btn nav-mode-util text-xs whitespace-nowrap cursor-pointer">
-          <span aria-hidden="true">🏷️</span>
-          <span>Precios</span>
-        </button>
-      </nav>
     </header>
 
     <div id="stale-snapshot-bar" class="hidden text-xs rounded-lg p-2 border bg-[var(--warning)]/10 border-[var(--warning)]/40 text-[var(--foreground)] flex flex-wrap items-center justify-between gap-2"></div>
     <div id="api-banner" class="hidden text-xs rounded-lg p-2.5 border"></div>
 
     <!-- TAB 1: OPTIMAL LEVELING COMPANION -->
-    <section id="view-route" class="space-y-4">
-      <div id="guide-wizard" class="max-w-4xl mx-auto py-2 sm:py-4 space-y-4"></div>
+    <section id="view-route" class="space-y-3">
+      <div id="guide-wizard" class="max-w-4xl mx-auto py-2 sm:py-4 space-y-3"></div>
 
-      <div id="guide-results" class="hidden space-y-4">
-        <div id="route-context-bar" class="panel-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
-          <div id="route-context-summary" class="flex items-center gap-3 min-w-0 flex-1"></div>
-          <div class="flex flex-wrap items-center gap-2 text-xs shrink-0 w-full sm:w-auto">
-            <button id="btn-open-wizard" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold transition">← Cambiar configuración</button>
-            <button id="btn-toggle-quick-controls" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold transition">⚙️ Ajustes rápidos</button>
-            <button id="btn-share-route" type="button" title="Copiar enlace directo con esta configuración" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-medium transition">🔗 Compartir</button>
+      <div id="guide-results" class="hidden space-y-3">
+        <div id="route-context-bar" class="panel-card px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div id="route-context-summary" class="flex items-center gap-2.5 min-w-0 flex-1"></div>
+          <div class="flex items-center gap-1.5 text-xs shrink-0">
+            <button id="btn-open-wizard" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold transition">← Cambiar</button>
+            <button id="btn-toggle-quick-controls" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold transition">⚙️ Ajustes</button>
+            <button id="btn-share-route" type="button" title="Copiar enlace directo" aria-label="Copiar enlace directo de esta ruta" class="px-2 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-medium transition">🔗</button>
           </div>
         </div>
 
@@ -413,8 +406,8 @@
         <div id="view-route-gather" class="hidden space-y-4"></div>
 
         <!-- Crafting & Smelting Route View -->
-        <div id="view-route-craft" class="space-y-4">
-          <div id="route-kpis" class="metric-strip grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]"></div>
+        <div id="view-route-craft" class="space-y-3">
+          <div id="route-kpis" class="metric-strip route-kpi-strip"></div>
 
           <div id="route-gather-sync-box"></div>
           <div id="route-funding-banner"></div>
@@ -426,33 +419,33 @@
 
           <div id="route-view-switcher" class="hidden flex flex-wrap items-center justify-between gap-2">
             <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs">
-              <button id="btn-view-dual" type="button" class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer">🗺️ Hoja de Ruta Doble (Zonas + Mapas + Crafteo)</button>
-              <button id="btn-view-classic" type="button" class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer">📋 Vista Clásica (Solo lista de crafteos)</button>
+              <button id="btn-view-dual" type="button" class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer">Hoja Doble (Mapas + Crafteo)</button>
+              <button id="btn-view-classic" type="button" class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer">Lista clásica</button>
             </div>
-            <span class="text-[11px] text-[var(--muted-foreground)]">Mapas tácticos por facción y comandos <code class="px-1 py-0.5 rounded bg-[var(--content)]">/way</code> para TomTom</span>
+            <span class="text-[11px] text-[var(--muted-foreground)]">Mapas tácticos y comandos <code class="px-1 py-0.5 rounded bg-[var(--content)]">/way</code></span>
           </div>
 
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-            <div class="xl:col-span-8 space-y-4">
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+            <div class="xl:col-span-8 space-y-3">
               <div id="route-dual-roadmap" class="hidden space-y-4"></div>
 
               <div id="route-steps-card" class="panel-card overflow-hidden">
-                <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2.5">
-                    <h2 class="font-bold text-sm">Hoja de ruta completa</h2>
-                    <span id="route-status-pill" class="text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]"></span>
+                <div class="px-4 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <h2 class="font-bold text-sm">Hoja de ruta</h2>
+                    <span id="route-status-pill" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]"></span>
                   </div>
                   <button id="btn-toggle-point-table" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-medium">
-                    Ver desglose punto a punto (1–300)
+                    Tabla punto a punto
                   </button>
                 </div>
                 <div id="route-steps" class="divide-y divide-[var(--border)]"></div>
               </div>
 
               <div id="point-table-wrap" class="hidden panel-card overflow-hidden">
-                <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="font-bold text-sm">Desglose Punto a Punto (Probabilidad % y Top alternativas)</h3>
-                  <span class="text-xs text-[var(--muted-foreground)]">Fórmula Forever/Classic: P(x) = (Gris - x) / (Gris - Amarillo)</span>
+                <div class="px-4 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-bold text-sm">Desglose punto a punto</h3>
+                  <span class="text-xs text-[var(--muted-foreground)]">P(x) = (Gris - x) / (Gris - Amarillo)</span>
                 </div>
                 <div class="overflow-x-auto max-h-[520px]">
                   <table class="w-full text-xs border-collapse">
@@ -463,7 +456,7 @@
                         <th class="py-2 px-3">Prob. %</th>
                         <th class="py-2 px-3 text-right">Crafteos esp.</th>
                         <th class="py-2 px-3 text-right">Saldo / pto</th>
-                        <th class="py-2 px-3">Alternativas en este punto</th>
+                        <th class="py-2 px-3">Alternativa</th>
                       </tr>
                     </thead>
                     <tbody id="point-table-body" class="divide-y divide-[var(--border)]"></tbody>
@@ -471,16 +464,14 @@
                 </div>
               </div>
 
-              <div id="route-spotlight"></div>
-
-              <details class="panel-card px-4 py-2.5 text-xs text-[var(--muted-foreground)]">
+              <details class="panel-card px-4 py-2 text-xs text-[var(--muted-foreground)]">
                 <summary class="cursor-pointer font-medium text-[var(--foreground)] select-none">ℹ️ Qué modela esta guía en WoW Forever</summary>
                 <div class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3 leading-relaxed">
                   <div>
-                    <b class="text-[var(--success)]">Modelado completo:</b> umbrales Forever (Gris/Amarillo/Naranja), rangos por nivel de personaje (Aprendiz→Artesano), estaciones (<code>focus</code>), cooldowns reales, <b>Minería/Fundición 1–300</b> + guías de Herboristería/Desuello/Pesca, modo <b>Autoabastecido con Recolección</b>, reutilización cronológica de intermedios, <b>Dedicated Study (+1/d)</b>, conversión <b>Waylaid Crates → Merchant's Favor</b>, <b>Desencantar</b> equipo verde, especializaciones concretas y 32+ días de <code>🔒 Margen seguro</code>.
+                    <b class="text-[var(--success)]">Modelado completo:</b> umbrales Forever, rangos por nivel, estaciones, cooldowns reales, Minería/Fundición + guías de recolección, modo Autoabastecido, reutilización de intermedios, Dedicated Study, Waylaid Crates, Desencantar y especializaciones.
                   </div>
                   <div>
-                    <b class="text-[var(--warning)]">Notas prácticas:</b> las producciones de recolección y botín de telas estiman un leveo habitual por zonas equivalentes; las ventas/día de Forever AH representan volumen total del reino (tope ajustable en Avanzadas).
+                    <b class="text-[var(--warning)]">Notas prácticas:</b> las producciones de recolección estiman un leveo habitual por zonas; las ventas/día de Forever AH reflejan el volumen total del reino.
                   </div>
                 </div>
               </details>
@@ -489,15 +480,15 @@
             <aside id="route-aside" class="xl:col-span-4 xl:sticky xl:top-20">
               <div class="panel-card overflow-hidden">
                 <div class="p-2 border-b border-[var(--border)] bg-[var(--content)]/45 grid grid-cols-2 gap-1.5">
-                  <button id="side-tab-shop" type="button" class="side-tab-btn side-tab-active">🛒 Lista de la compra</button>
-                  <button id="side-tab-learn" type="button" class="side-tab-btn">📘 Recetas y rangos</button>
+                  <button id="side-tab-shop" type="button" class="side-tab-btn side-tab-active">Lista de la compra</button>
+                  <button id="side-tab-learn" type="button" class="side-tab-btn">Recetas y rangos</button>
                 </div>
 
                 <div id="side-panel-shop">
-                  <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                      <div id="shopping-subtitle" class="text-[11px] text-[var(--muted-foreground)] truncate">Materias primas agrupadas</div>
-                      <div id="shopping-progress" class="text-xs font-semibold text-[var(--foreground)]"></div>
+                  <div class="px-3.5 py-2 border-b border-[var(--border)] flex items-center justify-between gap-2">
+                    <div class="min-w-0 flex items-center gap-2">
+                      <span id="shopping-progress" class="text-xs font-semibold text-[var(--foreground)] truncate"></span>
+                      <span id="shopping-subtitle" class="hidden"></span>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                       <button id="btn-clear-shopping" type="button" class="hidden text-[11px] px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--error)] cursor-pointer shrink-0">Limpiar</button>
@@ -508,8 +499,8 @@
                 </div>
 
                 <div id="side-panel-learn" class="hidden">
-                  <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
-                    <span class="text-xs text-[var(--muted-foreground)]">Checklist de entrenamiento</span>
+                  <div class="px-3.5 py-2 border-b border-[var(--border)] flex items-center justify-between gap-2">
+                    <span class="text-xs text-[var(--muted-foreground)]">Entrenamiento</span>
                     <span id="learn-total-badge" class="text-xs font-semibold"></span>
                   </div>
                   <div id="learn-list" class="divide-y divide-[var(--border)] max-h-[560px] overflow-y-auto"></div>
@@ -522,49 +513,33 @@
     </section>
 
     <!-- TAB 2: PROFIT EXPLORER -->
-    <section id="view-profit" class="hidden space-y-4">
-      <div id="profit-context-bar" class="panel-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="space-y-0.5 min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <h2 class="font-display text-base sm:text-lg font-bold tracking-tight">📈 Rentabilidad de Crafteos &amp; Mercado</h2>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full badge-safe">Anti-picos · Histórico diario</span>
-          </div>
-          <p class="text-xs text-[var(--muted-foreground)]">Encuentra recetas rentables hoy en subasta, filtra por margen seguro (14+ días), cooldowns o Shuffle DE.</p>
-        </div>
-        <button id="btn-profit-to-route" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer transition shrink-0">🗺️ Ir a Guía de Subida →</button>
-      </div>
+    <section id="view-profit" class="hidden space-y-3">
+      <div id="profit-kpis" class="metric-strip route-kpi-strip"></div>
 
-      <div id="profit-kpis" class="metric-strip grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]"></div>
-      <div id="profit-waylaid-bar"></div>
-
-      <div class="panel-card p-3.5 sm:p-4 space-y-3">
+      <div class="panel-card p-3 sm:p-4 space-y-2.5">
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <input id="p-search" type="search" placeholder="Buscar receta, producto o material..." class="flex-1 min-w-[220px] px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
 
-          <select id="p-val-mode" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer font-medium" title="Elige cómo valorar las ventas para evitar falsos beneficios por falta puntual de stock.">
-            <option value="spot">Valoración: Precio actual AH</option>
-            <option value="conservative">Valoración: Conservadora (mín. actual / hist.)</option>
-            <option value="historical">Valoración: Precio histórico (estable)</option>
+          <select id="p-val-mode" aria-label="Modo de valoración" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer font-medium" title="Elige cómo valorar las ventas para evitar falsos beneficios por falta puntual de stock.">
+            <option value="spot">Actual AH</option>
+            <option value="conservative">Conservadora</option>
+            <option value="historical">Histórica</option>
           </select>
 
           <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer select-none">
             <input id="p-only-profit" type="checkbox" class="accent-[var(--primary)]" />
-            <span class="font-medium">Solo rentables (&gt;0)</span>
+            <span class="font-medium">Solo &gt; 0</span>
           </label>
 
-          <span id="p-count" class="text-[var(--muted-foreground)] font-semibold px-2 tabular"></span>
+          <span id="p-count" class="text-[var(--muted-foreground)] font-semibold px-1 tabular"></span>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="font-semibold text-[var(--muted-foreground)] mr-1">Señales:</span>
           <button data-ppreset="all" type="button" class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-active">Todas</button>
-          <button data-ppreset="safe_margin" type="button" title="Crafteos cuyo margen neto ha sido > 0 en el 100% de los días del histórico (mín. 14 días, P10 diario con 5% AH) y también hoy." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">🔒 Margen seguro</button>
-          <button data-ppreset="cheap_mats" type="button" title="Rentables aprovechando materiales hoy ≥10% más baratos que su histórico." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">💎 Mats en oferta</button>
-          <button data-ppreset="shortage" type="button" title="Sólidas con menos de 0.75 días de stock actual en AH." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">⚡ Escasez stock</button>
-          <button data-ppreset="healthy_up" type="button" title="Rentables y sin tendencia bajista fuerte." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">📈 Sin caída</button>
-          <button data-ppreset="mirage" type="button" title="Trampas de pico temporal: hoy dan beneficio, pero a precio histórico pierden dinero o están infladas." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">⚠️ Espejismos</button>
-          <button data-ppreset="cooldown" type="button" title="Recetas con tiempo de reutilización ordenadas por beneficio realista por día." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">⏳ Cooldowns</button>
-          <button data-ppreset="de_shuffle" type="button" title="Crafteos de equipo verde cuya conversión esperada al desencantar supera el coste de materiales." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">✨ Shuffle DE</button>
+          <button data-ppreset="safe_margin" type="button" title="Margen neto > 0 en el 100% de los días del histórico (mín. 14 días)." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">🔒 Margen seguro</button>
+          <button data-ppreset="cheap_mats" type="button" title="Rentables aprovechando materiales ≥10% más baratos que su histórico." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">💎 Mats oferta</button>
+          <button data-ppreset="cooldown" type="button" title="Recetas con cooldown ordenadas por oro/día." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">⏳ Cooldowns</button>
+          <button data-ppreset="de_shuffle" type="button" title="Crafteos de equipo verde cuya conversión esperada al desencantar supera el coste." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">✨ Shuffle DE</button>
           <button data-ppreset="watchlist" id="p-watchlist-preset" type="button" class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">⭐ Favoritas (0)</button>
         </div>
 
@@ -574,11 +549,18 @@
 
         <details id="p-more-filters-box" class="pt-2 border-t border-[var(--border)] text-xs">
           <summary class="cursor-pointer font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] select-none flex items-center justify-between gap-2">
-            <span>🎛️ Filtros avanzados de mercado (rango de skill, origen, liquidez, calidad y comisión AH)</span>
+            <span>Filtros avanzados (más señales, skill, origen, comisión AH)</span>
             <span id="p-adv-filter-badge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--primary)]"></span>
           </summary>
 
           <div class="pt-3 space-y-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-semibold text-[var(--muted-foreground)] mr-1">Más señales:</span>
+              <button data-ppreset="shortage" type="button" title="Sólidas con menos de 0.75 días de stock actual en AH." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">⚡ Escasez stock</button>
+              <button data-ppreset="healthy_up" type="button" title="Rentables y sin tendencia bajista fuerte." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">📈 Sin caída</button>
+              <button data-ppreset="mirage" type="button" title="Hoy dan beneficio pero a precio histórico pierden dinero." class="p-preset px-2.5 py-1 rounded-full border cursor-pointer transition preset-chip-idle">⚠️ Espejismos</button>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
               <select id="p-acq" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
                 <option value="">Fuente: Todas</option>
@@ -675,16 +657,15 @@
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
         <div class="xl:col-span-8 panel-card overflow-hidden">
           <div class="desktop-table-wrap overflow-x-auto">
-            <table class="w-full text-xs border-collapse">
+            <table class="profit-table text-xs">
               <thead class="bg-[var(--content)] text-left text-[var(--muted-foreground)] border-b border-[var(--border)]">
                 <tr>
-                  <th data-psort="name" class="p-sort py-2.5 px-3 cursor-pointer hover:text-[var(--foreground)]">Activo / Receta</th>
-                  <th class="py-2.5 px-2 text-center">30d</th>
-                  <th data-psort="cost" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]">Coste / Venta</th>
-                  <th data-psort="profit" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]">Beneficio</th>
-                  <th data-psort="roi" class="p-sort py-2.5 px-2.5 text-right cursor-pointer hover:text-[var(--foreground)]">ROI %</th>
-                  <th data-psort="safe" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]" title="Ordena por el mínimo entre beneficio actual e histórico.">Señal</th>
-                  <th data-psort="daily" class="p-sort py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]" title="Rotación estimada limitada por stock observado en subasta.">Oro est./d · Rot.</th>
+                  <th data-psort="name" class="p-sort col-recipe py-2.5 px-3 cursor-pointer hover:text-[var(--foreground)]">Receta</th>
+                  <th class="col-spark py-2.5 px-1 text-center">30d</th>
+                  <th data-psort="cost" class="p-sort col-cost py-2.5 px-2.5 text-right cursor-pointer hover:text-[var(--foreground)]">Coste / Venta</th>
+                  <th data-psort="profit" class="p-sort col-profit py-2.5 px-2.5 text-right cursor-pointer hover:text-[var(--foreground)]">Beneficio</th>
+                  <th data-psort="safe" class="p-sort col-signal py-2.5 px-2.5 text-right cursor-pointer hover:text-[var(--foreground)]" title="Ordena por el mínimo entre beneficio actual e histórico.">Señal</th>
+                  <th data-psort="daily" class="p-sort col-daily py-2.5 px-3 text-right cursor-pointer hover:text-[var(--foreground)]" title="Rotación estimada limitada por stock en subasta.">Oro est./d</th>
                 </tr>
               </thead>
               <tbody id="profit-tbody" class="divide-y divide-[var(--border)]"></tbody>
@@ -696,12 +677,14 @@
 
         <aside id="profit-inspector" class="hidden xl:block xl:col-span-4 xl:sticky xl:top-20"></aside>
       </div>
+
+      <div id="profit-waylaid-bar"></div>
     </section>
 
     <!-- TAB 3: MATERIALS & PRICE EDITOR -->
-    <section id="view-prices" class="hidden space-y-4">
-      <div class="panel-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
+    <section id="view-prices" class="hidden space-y-3">
+      <div class="panel-card p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2 text-xs flex-1 min-w-0">
           <input id="m-search" type="search" placeholder="Buscar material, ítem o patrón..." class="w-64 px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
           <select id="m-filter" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
             <option value="all">Todos los ítems</option>
@@ -713,18 +696,22 @@
           </select>
           <label class="flex items-center gap-1.5 cursor-pointer ml-1">
             <input id="m-only-active" type="checkbox" class="accent-[var(--primary)]" />
-            <span>Solo con subastas activas</span>
+            <span>Con subastas</span>
           </label>
-          <span id="m-count" class="text-[var(--muted-foreground)] font-semibold ml-1 tabular"></span>
+          <span id="m-count" class="text-[var(--muted-foreground)] font-medium ml-1 tabular text-[11px]"></span>
         </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <button id="m-clear-edits" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--error)] cursor-pointer">Limpiar ediciones</button>
-          <button id="m-export" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Exportar JSON</button>
-          <label class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
-            Importar JSON
-            <input id="m-import" type="file" accept=".json" class="hidden" />
-          </label>
-        </div>
+
+        <details id="m-more-menu" class="relative text-xs shrink-0">
+          <summary class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-semibold select-none">⋯ Más</summary>
+          <div class="popover-menu more-menu-pop absolute right-0 mt-1.5 p-2 space-y-1 z-40">
+            <button id="m-export" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[var(--content)] cursor-pointer">Exportar JSON</button>
+            <label class="block w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[var(--content)] cursor-pointer">
+              Importar JSON
+              <input id="m-import" type="file" accept=".json" class="hidden" />
+            </label>
+            <button id="m-clear-edits" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[var(--content)] text-[var(--error)] cursor-pointer">Limpiar ediciones</button>
+          </div>
+        </details>
       </div>
 
       <div class="panel-card overflow-hidden">
@@ -735,11 +722,9 @@
                 <th class="py-2.5 px-3">Ítem</th>
                 <th class="py-2.5 px-3">Tipo</th>
                 <th class="py-2.5 px-2 text-center">30d</th>
-                <th class="py-2.5 px-3 text-right">Vendor (Compra / Venta)</th>
-                <th class="py-2.5 px-3 text-right">AH Mínimo</th>
-                <th class="py-2.5 px-3 text-right">AH P10</th>
-                <th class="py-2.5 px-3 text-right">Stock AH</th>
-                <th class="py-2.5 px-3 text-right">Gráfica / Precio manual</th>
+                <th class="py-2.5 px-3 text-right">AH (P10 / Mín)</th>
+                <th class="py-2.5 px-3 text-right">Stock / NPC</th>
+                <th class="py-2.5 px-3 text-right">Precio manual</th>
               </tr>
             </thead>
             <tbody id="prices-tbody" class="divide-y divide-[var(--border)]"></tbody>

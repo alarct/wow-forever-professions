@@ -174,97 +174,123 @@ html.light select option, html.light select optgroup {
   -webkit-backdrop-filter: blur(14px);
   border-top: 2px solid var(--faction-accent);
   background: color-mix(in srgb, var(--card) 92%, transparent);
-  box-shadow: 0 4px 20px rgba(10, 4, 12, 0.25);
+  box-shadow: 0 4px 18px rgba(10, 4, 12, 0.22);
 }
 html.light .app-header {
   box-shadow: 0 2px 10px rgba(22, 13, 23, 0.06);
 }
 
-.header-inner-top {
+.header-shell {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 14px;
+  padding: 8px 0;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
 }
 .header-controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 0 10px;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--content) 65%, transparent);
+  border: 1px solid var(--border);
+}
+@media (max-width: 1023px) {
+  .header-shell {
+    gap: 6px 10px;
+    padding: 7px 0;
+  }
+  .header-nav {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
 }
 
 .nav-mode-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 7px 12px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--content) 82%, transparent);
-  color: var(--foreground);
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 12.5px;
   font-weight: 600;
-  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 .nav-mode-btn:hover {
-  border-color: var(--border-accent);
-  background: color-mix(in srgb, var(--eclipse) 42%, var(--card));
-}
-html.light .nav-mode-btn:hover {
-  background: var(--content);
-}
-.nav-mode-util {
-  background: transparent;
-  border-color: transparent;
-  color: var(--muted-foreground);
-  font-weight: 500;
-}
-.nav-mode-util:hover {
-  border-color: var(--border);
   color: var(--foreground);
-  background: color-mix(in srgb, var(--content) 65%, transparent);
+  background: color-mix(in srgb, var(--card) 55%, transparent);
 }
 .nav-mode-active {
-  border-color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border)) !important;
   color: var(--foreground) !important;
   font-weight: 700 !important;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 20%, var(--card)), color-mix(in srgb, var(--eclipse) 52%, var(--card))) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 215, 135, 0.20), 0 4px 14px -6px rgba(255, 105, 40, 0.42);
+  background: var(--card) !important;
+  box-shadow: 0 1px 4px rgba(10, 4, 12, 0.25);
 }
 html.light .nav-mode-active {
-  background: linear-gradient(135deg, rgba(255, 215, 135, 0.36), rgba(255, 105, 40, 0.10)) !important;
-  box-shadow: 0 2px 10px -4px rgba(180, 47, 26, 0.22);
+  background: #FFFBF6 !important;
+  box-shadow: 0 1px 4px rgba(83, 21, 34, 0.10);
 }
 
 #btn-sync-api {
-  background-image: linear-gradient(135deg, #FFD787 0%, #FF8638 42%, #FF6928 100%);
-  color: #160D17;
-  box-shadow: 0 2px 12px rgba(255, 105, 40, 0.30);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  background: var(--content);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
 }
-html.light #btn-sync-api {
-  background-image: linear-gradient(135deg, #D2421F 0%, #B42F1A 100%);
-  color: #FFFBF6;
-  box-shadow: 0 2px 10px rgba(180, 47, 26, 0.24);
+#btn-sync-api:hover {
+  border-color: var(--primary);
+  color: var(--primary);
 }
+#btn-sync-api:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .hdr-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 32px;
   height: 32px;
-  padding: 0 10px;
+  padding: 0 9px;
   border-radius: 8px;
   background: var(--content);
   border: 1px solid var(--border);
   color: var(--foreground);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   transition: border-color 0.14s ease, background-color 0.14s ease;
@@ -273,22 +299,140 @@ html.light #btn-sync-api {
   border-color: var(--primary);
 }
 
-/* Compact top banner in Wizard so Step 1 + Next CTA sit above the fold on 1440x900 */
-.wiz-shortcut-bar {
+/* Slim breadcrumb stepper inside Wizard */
+.wiz-stepper {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--eclipse) 52%, var(--card)), var(--card) 72%);
-  border: 1px solid color-mix(in srgb, var(--secondary) 42%, var(--border));
+  gap: 8px;
+  padding: 4px 2px;
+  font-size: 12px;
 }
-html.light .wiz-shortcut-bar {
-  background: linear-gradient(135deg, rgba(255, 215, 135, 0.26), var(--card) 75%);
-  border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+.wiz-step-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
+.wiz-step-item:hover:not(:disabled) {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--content) 60%, transparent);
+}
+.wiz-step-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.wiz-step-active {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+}
+.wiz-step-done {
+  color: var(--success);
+}
+.wiz-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+  background: var(--content);
+  border: 1px solid var(--border);
+}
+.wiz-step-active .wiz-step-num {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+.wiz-step-done .wiz-step-num {
+  background: color-mix(in srgb, var(--success) 18%, transparent);
+  color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 45%, transparent);
+}
+.wiz-step-sep {
+  color: var(--muted-foreground);
+  opacity: 0.5;
+  font-size: 13px;
+}
+
+/* 3-column compact KPI bar for Route & Profit */
+.route-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.route-kpi-strip > * + * {
+  border-left: 1px solid var(--border);
+}
+@media (max-width: 639px) {
+  .route-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .route-kpi-strip > *:nth-child(2) {
+    border-left: 1px solid var(--border);
+  }
+  .route-kpi-strip > *:nth-child(3) {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* Profit table: fixed layout so all 6 columns fit cleanly inside 915px with zero overflow */
+.profit-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.profit-table .col-recipe { width: 35%; }
+.profit-table .col-spark  { width: 64px; }
+.profit-table .col-cost   { width: 118px; }
+.profit-table .col-profit { width: 120px; }
+.profit-table .col-signal { width: 112px; }
+.profit-table .col-daily  { width: 116px; }
+
+/* Subtle inline manual price input (blends in until hover/focus/edited) */
+.price-input-subtle {
+  width: 6.5rem;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--content) 55%, transparent);
+  border: 1px solid transparent;
+  color: var(--foreground);
+  text-align: right;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.price-input-subtle:hover,
+.price-input-subtle:focus {
+  background: var(--content);
+  border-color: var(--primary);
+  outline: none;
+}
+.price-input-edited {
+  background: var(--content);
+  border-color: var(--warning);
+}
+
+/* Calm 2-button actions group on route step rows */
+.step-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .wiz-cta-primary {
   display: inline-flex;
   align-items: center;
@@ -634,17 +778,24 @@ details > summary::-webkit-details-marker { display: none; }
 
 .hdr-label-mobile { display: none; }
 .rank-row-sep { margin: 0.375rem 0; }
+.more-menu-pop { width: 12rem; }
 .price-manual-input { width: 7rem; }
 .price-manual-input-mobile { width: 8rem; }
+@media (min-width: 768px) {
+  .wiz-lvl-col {
+    border-left: 1px solid var(--border);
+    padding-left: 1rem;
+  }
+}
 
-/* Mobile viewport (<768px): compact <=100px 2-row sticky header + card lists */
+/* Mobile viewport (<768px): compact <=92px 2-row sticky header + card lists */
 @media (max-width: 767px) {
   .app-header {
-    padding-top: 6px !important;
+    padding-top: 0 !important;
   }
-  .header-inner-top {
-    flex-wrap: nowrap;
-    gap: 6px;
+  .header-shell {
+    gap: 5px 6px;
+    padding: 6px 0;
   }
   .header-brand-text {
     display: none;
@@ -673,10 +824,10 @@ details > summary::-webkit-details-marker { display: none; }
     font-size: 12px;
   }
   #btn-sync-api {
-    padding: 0 9px !important;
+    padding: 0 8px !important;
     height: 30px;
     min-width: 30px;
-    font-size: 11.5px !important;
+    font-size: 12px !important;
   }
   .hdr-label-desktop {
     display: none;
@@ -685,33 +836,50 @@ details > summary::-webkit-details-marker { display: none; }
     display: inline;
   }
   .header-nav {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
-    padding: 5px 0 7px;
-    overflow: visible !important;
+    padding: 2px;
+    gap: 3px;
   }
   .header-nav .nav-mode-btn {
     width: 100%;
-    padding: 6px 4px;
+    padding: 5px 4px;
     font-size: 11.5px !important;
     gap: 4px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .header-nav .nav-badge-hide-sm {
-    display: none !important;
-  }
-  .nav-mode-util {
-    border-color: var(--border);
-    background: color-mix(in srgb, var(--content) 55%, transparent);
-    color: var(--foreground);
-  }
   .desktop-table-wrap { display: none; }
   .mobile-card-list { display: block; }
   .table-scroll-box { max-height: none; }
-  .wiz-shortcut-bar {
-    padding: 9px 11px;
+  .wiz-stepper {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .wiz-step-item {
+    padding: 3px 6px;
+    gap: 4px;
+  }
+  #route-context-bar {
+    gap: 6px 10px;
+  }
+  #route-context-summary {
+    flex: 1 1 100%;
+  }
+  .step-row-main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .step-row-right {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+    padding-top: 6px;
+    border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+  }
+  .step-row-right .text-right {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    text-align: left;
   }
 }

@@ -102,13 +102,13 @@ function describeStepAction(st) {
     return { text: "Guárdalos o consúmelos (modo sin venta)", icon: "🎒", tone: "text-[var(--muted-foreground)]" };
   }
   if (st.ahUnits > 0.1 && st.vendorUnits > 0.1) {
-    return { text: `Vende ~${Math.round(st.ahUnits)} en Subasta y el resto en NPC (recuperas ${fmtMoneyPlain(st.rev)})`, icon: "💰", tone: "text-[var(--success)] font-medium" };
+    return { text: `Vende ~${Math.round(st.ahUnits)} en AH + resto NPC (~${fmtMoneyPlain(st.rev)})`, icon: "💰", tone: "text-[var(--success)] font-medium" };
   }
   if (st.ahUnits > 0.1) {
-    return { text: `Vende en Subasta AH (recuperas ~${fmtMoneyPlain(st.rev)} · ${st.ev.soldPerDay.toFixed(1)}/d)`, icon: "💰", tone: "text-[var(--success)] font-medium" };
+    return { text: `Vende en AH (~${fmtMoneyPlain(st.rev)})`, icon: "💰", tone: "text-[var(--success)] font-medium" };
   }
   if (st.rev > 0) {
-    return { text: `Vende al NPC al terminar (recuperas ${fmtMoneyPlain(st.rev)})`, icon: "🪙", tone: "text-[var(--muted-foreground)]" };
+    return { text: `Vende a NPC (${fmtMoneyPlain(st.rev)})`, icon: "🪙", tone: "text-[var(--muted-foreground)]" };
   }
   return { text: "Consumo propio / objeto ligado", icon: "🎒", tone: "text-[var(--muted-foreground)]" };
 }
@@ -274,50 +274,40 @@ export function renderRouteContextBar() {
   const sEnd = Math.min(Math.max(sStart + 1, Number(cfg.to) || 300), cap);
   const hInfo = HOUSE_LABELS[state.house];
 
-  const pills = [];
-  if (hInfo) pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">${esc(hInfo.label)}</span>`);
+  const parts = [];
   if (isPureGather) {
-    pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--primary)]/12 border border-[var(--primary)]/35 text-[var(--primary)] font-semibold">Guía de recolección</span>`);
+    parts.push("Guía de recolección");
   } else {
-    pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--primary)]/12 border border-[var(--primary)]/35 text-[var(--primary)] font-semibold">${esc(ALGO_SHORT_LABELS[cfg.algo] || cfg.algo)}</span>`);
+    parts.push(ALGO_SHORT_LABELS[cfg.algo] || cfg.algo);
     const natSrc = CRAFT_PAIR_MAP[cfg.prof]?.source || "none";
     const effComp = cfg.supplyMode === "self_found"
       ? natSrc
       : ((cfg.gatherCompanion && cfg.gatherCompanion !== "none" && cfg.gatherCompanion !== natSrc) ? cfg.gatherCompanion : "none");
     if (effComp !== "none" && GATHER_COMPANION_META[effComp]) {
-      const isNat = effComp === natSrc;
-      pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--success)]/12 border border-[var(--success)]/35 text-[var(--success)] font-semibold">${esc(GATHER_COMPANION_META[effComp].label)}${isNat ? " · Autoabastecido" : " · Financiación"}</span>`);
+      parts.push(`${GATHER_COMPANION_META[effComp].short}${effComp === natSrc ? " (auto)" : " (finan.)"}`);
     } else {
-      pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">🏪 Subasta (AH)</span>`);
+      parts.push("Subasta (AH)");
     }
-    if (cfg.profSpec && cfg.profSpec !== "none") {
-      pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">${esc(SPEC_BADGE_MAP[cfg.profSpec]?.label || cfg.profSpec)}</span>`);
-    }
-    if (Number(cfg.dedicatedStudyDays || 0) > 0) {
-      pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">📚 Study ${cfg.dedicatedStudyDays}d</span>`);
-    }
-    if (cfg.workingOvertime > 0) {
-      pills.push(`<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">WO ${cfg.workingOvertime}/5</span>`);
-    }
+    if (cfg.charLevel < 60) parts.push(`PJ nv.${cfg.charLevel}`);
+    if (cfg.profSpec && cfg.profSpec !== "none") parts.push(SPEC_BADGE_MAP[cfg.profSpec]?.label || cfg.profSpec);
+    if (Number(cfg.dedicatedStudyDays || 0) > 0) parts.push(`Study ${cfg.dedicatedStudyDays}d`);
+    if (cfg.workingOvertime > 0) parts.push(`WO ${cfg.workingOvertime}/5`);
   }
 
   sumEl.innerHTML = `
-    ${iconImgHtml(pMeta.ic, 36)}
-    <div class="min-w-0 space-y-1">
+    ${iconImgHtml(pMeta.ic, 32)}
+    <div class="min-w-0">
       <div class="flex flex-wrap items-baseline gap-2">
         <h2 class="font-display text-base sm:text-lg font-bold leading-tight">${esc(pMeta.es)}</h2>
-        <span class="text-xs font-mono tabular px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] font-semibold">${isPureGather ? "1 → 300" : `${sStart} → ${sEnd}`}</span>
-        ${!isPureGather ? (cfg.charLevel < 60
-          ? `<span class="text-[11px] text-[var(--muted-foreground)]">PJ nv.${cfg.charLevel}</span>`
-          : `<span class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]" title="Ajusta tu nivel en Ajustes rápidos si aún no eres 60">PJ nv.60</span>`) : ""}
+        <span class="text-xs font-mono tabular font-semibold text-[var(--muted-foreground)]">${isPureGather ? "1 → 300" : `${sStart} → ${sEnd}`}</span>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">${pills.join("")}</div>
+      <div class="text-xs text-[var(--muted-foreground)] truncate">${esc(parts.join(" · "))}</div>
     </div>
   `;
 
   if (qcEl) qcEl.classList.toggle("hidden", !cfg.quickControlsOpen);
   if (toggleBtn) {
-    toggleBtn.className = `px-3 py-1.5 rounded-lg border cursor-pointer font-semibold transition ${cfg.quickControlsOpen ? "preset-chip-active" : "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]"}`;
+    toggleBtn.className = `px-2.5 py-1.5 rounded-lg border cursor-pointer font-semibold transition ${cfg.quickControlsOpen ? "preset-chip-active" : "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]"}`;
   }
 }
 
@@ -439,9 +429,9 @@ function renderMobileRouteBar(res) {
   const doneCnt = res.shoppingList.filter(m => shopSet.has(m.id)).length;
   const active = state.mobileRoutePanel || "steps";
   bar.innerHTML = `
-    <button data-mrp="steps" class="mobile-route-btn ${active === "steps" ? "mobile-route-btn-active" : ""}">📋 Ruta (${res.steps.length})</button>
-    <button data-mrp="shop" class="mobile-route-btn ${active === "shop" ? "mobile-route-btn-active" : ""}">🛒 Compra (${doneCnt}/${res.shoppingList.length})</button>
-    <button data-mrp="learn" class="mobile-route-btn ${active === "learn" ? "mobile-route-btn-active" : ""}">📘 Recetas (${res.distinctRecipes})</button>
+    <button data-mrp="steps" class="mobile-route-btn ${active === "steps" ? "mobile-route-btn-active" : ""}">Ruta (${res.steps.length})</button>
+    <button data-mrp="shop" class="mobile-route-btn ${active === "shop" ? "mobile-route-btn-active" : ""}">Compra ${doneCnt}/${res.shoppingList.length}</button>
+    <button data-mrp="learn" class="mobile-route-btn ${active === "learn" ? "mobile-route-btn-active" : ""}">Recetas (${res.distinctRecipes})</button>
   `;
   bar.querySelectorAll("button[data-mrp]").forEach(btn => {
     btn.onclick = () => {
@@ -484,12 +474,9 @@ export function renderRouteWizard(onGoToProfit) {
     const active = step === n;
     const done = step > n;
     return `
-      <button data-wiz-step="${n}" ${disabled ? "disabled" : ""} class="text-left px-3 py-2 rounded-lg border transition ${active ? "border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--foreground)]" : (done ? "border-[var(--border-accent)] bg-[var(--card)] text-[var(--foreground)]" : "border-[var(--border)] bg-[var(--card)]/60 text-[var(--muted-foreground)]")} ${disabled ? "opacity-45 cursor-not-allowed" : "cursor-pointer hover:border-[var(--primary)]"}">
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <span class="font-mono text-[10.5px] font-bold ${active ? "text-[var(--primary)]" : (done ? "text-[var(--success)]" : "")}">${done ? "✓ 0" + n : "0" + n}</span>
-          <span class="h-1 flex-1 rounded-full ${active ? "bg-[var(--primary)]" : (done ? "bg-[var(--success)]" : "bg-[var(--border)]")}"></span>
-        </div>
-        <div class="text-xs font-semibold truncate">${esc(title)}</div>
+      <button data-wiz-step="${n}" ${disabled ? "disabled" : ""} class="wiz-step-item ${active ? "wiz-step-active" : (done ? "wiz-step-done" : "")}">
+        <span class="wiz-step-num">${done ? "✓" : n}</span>
+        <span>${esc(title)}</span>
       </button>
     `;
   };
@@ -500,15 +487,16 @@ export function renderRouteWizard(onGoToProfit) {
       <button data-wiz-prof="${p.slug}" class="wiz-card ${active ? "wiz-card-active" : ""} p-2.5 text-left flex items-center gap-2.5 cursor-pointer">
         ${iconImgHtml(p.ic, 34)}
         <div class="min-w-0">
-          <div class="font-bold text-xs sm:text-sm flex items-center gap-1.5">
-            <span>${esc(p.es)}</span>
-            ${active ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--primary)]/20 text-[var(--primary)]">Activa</span>' : ""}
-          </div>
+          <div class="font-bold text-xs sm:text-sm">${esc(p.es)}</div>
           <div class="text-[11px] text-[var(--muted-foreground)]">${esc(PROF_WIZ_DESC[p.slug] || p.name)}</div>
         </div>
       </button>
     `;
   }).join("");
+
+  const resumeBtnHtml = hasSavedRouteConfig
+    ? `<button id="wiz-quick-resume" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer transition shrink-0">Continuar ${esc(pMeta.es)} ${sStart}→${sEnd} →</button>`
+    : "";
 
   let bodyHtml = "";
   if (step === 1) {
@@ -517,15 +505,13 @@ export function renderRouteWizard(onGoToProfit) {
     const gatherAll = [PROFS.find(p => p.slug === "mining"), ...GATHER_PROFS].filter(Boolean);
     bodyHtml = `
       <div class="panel-card p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <h3 class="font-display text-base sm:text-lg font-bold">Paso 1 · ¿Qué profesión quieres subir?</h3>
-            <p class="text-xs text-[var(--muted-foreground)]">12 guías: 6 de crafteo · 2 secundarias · 4 de recolección y fundición.</p>
-          </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-base sm:text-lg font-bold">¿Qué profesión quieres subir?</h3>
+          ${resumeBtnHtml}
         </div>
 
         <div class="space-y-1.5">
-          <div class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Profesiones de crafteo</div>
+          <div class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Crafteo</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${renderProfCards(primCraft)}</div>
         </div>
 
@@ -541,88 +527,70 @@ export function renderRouteWizard(onGoToProfit) {
         </div>
 
         <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-          <button id="wiz-direct-go" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">Saltar intro e ir directo a la ruta</button>
+          <button id="wiz-direct-go" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">Saltar e ir directo a la ruta</button>
           <button id="wiz-next-2" class="wiz-cta-primary">
-            ${isPureGather ? "Siguiente: Reino y guía →" : "Siguiente: Tu nivel y tramo →"}
+            ${isPureGather ? "Abrir guía →" : "Siguiente: Nivel →"}
           </button>
         </div>
       </div>
     `;
   } else if (step === 2) {
     const rangePresets = [
-      { f: 1, t: 300, title: "1–300 completo" },
-      { f: 1, t: 75, title: "1–75 Aprendiz" },
-      { f: 75, t: 150, title: "75–150 Oficial" },
-      { f: 150, t: 225, title: "150–225 Experto" },
-      { f: 225, t: 300, title: "225–300 Artesano" },
+      { f: 1, t: 300, title: "1–300" },
+      { f: 1, t: 75, title: "1–75" },
+      { f: 75, t: 150, title: "75–150" },
+      { f: 150, t: 225, title: "150–225" },
+      { f: 225, t: 300, title: "225–300" },
     ];
     const rankName = getRankDisplayName(rankInfo);
     const charNote = pMeta?.secondary
-      ? `Secundaria: permite subir hasta <b>300</b> sin tope estricto.`
+      ? `Secundaria: hasta <b>300</b> sin tope estricto.`
       : (cap < Number(cfg.to || 300)
         ? `<span class="text-[var(--warning)] font-semibold">Nv.${cfg.charLevel} limita a <b>${esc(rankName)} (${cap})</b>.</span>`
-        : `Nv.${cfg.charLevel} → hasta <b>${esc(rankName)} (${cap})</b>.`);
+        : `Tope actual: <b>${esc(rankName)} (${cap})</b>.`);
 
     bodyHtml = `
       <div class="panel-card p-4 sm:p-5 space-y-4">
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <h3 class="font-display text-base sm:text-lg font-bold">Paso 2 · ¿Desde qué nivel empiezas?</h3>
-            <p class="text-xs text-[var(--muted-foreground)]">Ajusta el tramo, el tope por nivel de personaje y tu reino (también editable arriba).</p>
-          </div>
-          <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold shrink-0">
-            ${iconImgHtml(pMeta.ic, 20)}
-            <span>${esc(pMeta.es)}</span>
-          </div>
-        </div>
+        <h3 class="font-display text-base sm:text-lg font-bold">${esc(pMeta.es)} · ¿Qué tramo quieres subir?</h3>
 
         ${isPureGather ? `
-          <div class="p-3.5 rounded-xl bg-[var(--content)]/70 border border-[var(--border)] text-xs">
-            <b>${esc(pMeta.es)}</b> es una guía de recolección por zonas de <b>1 a 300</b> con mapas interactivos por facción. Elige tu reino y ábrela directamente.
+          <div class="p-3.5 rounded-xl bg-[var(--content)]/60 border border-[var(--border)] text-xs">
+            Guía de recolección por zonas de <b>1 a 300</b> con mapas interactivos para la facción elegida arriba.
           </div>
         ` : `
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-            <div class="md:col-span-8 p-4 rounded-xl bg-[var(--content)]/55 border border-[var(--border)] space-y-3">
-              <div class="text-xs font-bold">Habilidad de la profesión (1–300)</div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-1">
+            <div class="md:col-span-8 space-y-3">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">Habilidad (1–300)</div>
               <div class="flex flex-wrap items-center gap-3">
                 <label class="flex items-center gap-2 text-xs">
                   <span class="text-[var(--muted-foreground)]">Desde</span>
-                  <input id="wiz-from" type="number" min="1" max="299" value="${sStart}" class="w-20 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-sm font-bold text-center" />
+                  <input id="wiz-from" type="number" min="1" max="299" value="${sStart}" class="w-20 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-sm font-bold text-center" />
                 </label>
                 <span class="text-[var(--muted-foreground)] font-bold">→</span>
                 <label class="flex items-center gap-2 text-xs">
                   <span class="text-[var(--muted-foreground)]">Hasta</span>
-                  <input id="wiz-to" type="number" min="2" max="300" value="${Math.max(sStart + 1, Number(cfg.to) || 300)}" class="w-20 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-sm font-bold text-center" />
+                  <input id="wiz-to" type="number" min="2" max="300" value="${Math.max(sStart + 1, Number(cfg.to) || 300)}" class="w-20 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-sm font-bold text-center" />
                 </label>
               </div>
               <div class="flex flex-wrap gap-1.5">
                 ${rangePresets.map(rp => {
                   const on = Number(cfg.from) === rp.f && Number(cfg.to) === rp.t;
-                  return `<button data-wiz-range="${rp.f},${rp.t}" class="px-2.5 py-1 rounded-lg border text-xs cursor-pointer transition ${on ? "preset-chip-active" : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]"}">${rp.title}</button>`;
+                  return `<button data-wiz-range="${rp.f},${rp.t}" class="px-2.5 py-1 rounded-lg border text-xs font-mono cursor-pointer transition ${on ? "preset-chip-active" : "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]"}">${rp.title}</button>`;
                 }).join("")}
               </div>
-              <div class="space-y-1">
-                <div class="flex justify-between text-[11px] text-[var(--muted-foreground)]">
-                  <span>Tramo: <b class="text-[var(--foreground)]">${sStart} → ${sEnd}</b> (${sEnd - sStart} puntos)</span>
-                  <span class="font-mono tabular">75 · 150 · 225 · 300</span>
-                </div>
-                <div class="relative h-2 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
-                  <div class="absolute top-0 bottom-0 left-0 bg-[var(--success)]/30" style="width:${donePct.toFixed(1)}%"></div>
-                  <div class="absolute top-0 bottom-0 bg-[var(--primary)] rounded-full" style="left:${donePct.toFixed(1)}%;width:${spanPct.toFixed(1)}%"></div>
-                </div>
+              <div class="relative h-2 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+                <div class="absolute top-0 bottom-0 left-0 bg-[var(--success)]/30" style="width:${donePct.toFixed(1)}%"></div>
+                <div class="absolute top-0 bottom-0 bg-[var(--primary)] rounded-full" style="left:${donePct.toFixed(1)}%;width:${spanPct.toFixed(1)}%"></div>
               </div>
             </div>
 
-            <div class="md:col-span-4 p-4 rounded-xl bg-[var(--content)]/55 border border-[var(--border)] space-y-2">
-              <div class="text-xs font-bold">Nivel de personaje (1–60)</div>
-              <label class="flex items-center gap-2">
-                <input id="wiz-char-level" type="number" min="1" max="60" value="${cfg.charLevel}" class="w-20 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-sm font-bold text-center" />
-                <span class="text-xs text-[var(--muted-foreground)]">tope rango</span>
-              </label>
+            <div class="md:col-span-4 space-y-2 wiz-lvl-col">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">Nivel de personaje</div>
+              <input id="wiz-char-level" type="number" min="1" max="60" value="${cfg.charLevel}" class="w-20 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono tabular text-sm font-bold text-center" />
               <div class="flex flex-wrap gap-1">
                 ${[15, 25, 35, 60].map(lv => {
                   const on = Number(cfg.charLevel) === lv;
-                  return `<button data-wiz-clvl="${lv}" class="px-2 py-0.5 rounded border text-[11px] font-mono tabular cursor-pointer transition ${on ? "preset-chip-active" : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]"}">Nv.${lv}</button>`;
+                  return `<button data-wiz-clvl="${lv}" class="px-2 py-0.5 rounded border text-[11px] font-mono tabular cursor-pointer transition ${on ? "preset-chip-active" : "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]"}">Nv.${lv}</button>`;
                 }).join("")}
               </div>
               <p class="text-[11px] text-[var(--muted-foreground)] leading-snug">${charNote}</p>
@@ -630,20 +598,11 @@ export function renderRouteWizard(onGoToProfit) {
           </div>
         `}
 
-        <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
-          <span class="font-semibold text-[var(--muted-foreground)]">Reino / Facción:</span>
-          ${Object.entries(HOUSE_LABELS).map(([hk, info]) => {
-            const active = state.house === hk;
-            const icon = info.faction === "Horde" ? "⚔️" : "🛡️";
-            return `<button data-wiz-house="${hk}" class="px-3 py-1.5 rounded-lg border cursor-pointer font-semibold transition ${active ? "preset-chip-active" : "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]"}">${icon} ${esc(info.label)}</button>`;
-          }).join("")}
-        </div>
-
-        <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-          <button id="wiz-back-1" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">← Cambiar profesión</button>
+        <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-3">
+          <button id="wiz-back-1" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">← Volver</button>
           ${isPureGather
-            ? `<button id="wiz-generate-btn" class="wiz-cta-primary">Ver guía de recolección →</button>`
-            : `<button id="wiz-next-3" class="wiz-cta-primary">Siguiente: Estrategia y ruta →</button>`}
+            ? `<button id="wiz-generate-btn" class="wiz-cta-primary">Ver guía →</button>`
+            : `<button id="wiz-next-3" class="wiz-cta-primary">Siguiente: Estrategia →</button>`}
         </div>
       </div>
     `;
@@ -655,55 +614,35 @@ export function renderRouteWizard(onGoToProfit) {
       : ((cfg.gatherCompanion && cfg.gatherCompanion !== "none" && cfg.gatherCompanion !== natSrc) ? cfg.gatherCompanion : "none");
     const crossCompanions = ["mining", "herbalism", "skinning", "fishing"].filter(c => c !== natSrc && cfg.prof !== c);
     const specs = PROF_SPECS[cfg.prof] || [];
-    const hLabel = HOUSE_LABELS[state.house]?.label || state.house;
     const supplySummary = effComp !== "none" && GATHER_COMPANION_META[effComp]
-      ? `${GATHER_COMPANION_META[effComp].short}${effComp === natSrc ? " (Hoja doble autoabastecida)" : " (Hoja doble + financiación)"}`
-      : "Solo crafteo (Subasta AH)";
+      ? `+ ${GATHER_COMPANION_META[effComp].short}`
+      : "Subasta (AH)";
 
     bodyHtml = `
       <div class="panel-card p-4 sm:p-5 space-y-4">
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <h3 class="font-display text-base sm:text-lg font-bold">Paso 3 · ¿Cómo prefieres subir ${esc(pMeta.es)}?</h3>
-            <p class="text-xs text-[var(--muted-foreground)]">Combina crafteo y recolección con mapas por zona o optimiza comprando en Subasta.</p>
-          </div>
-          <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold shrink-0">
-            ${iconImgHtml(pMeta.ic, 20)}
-            <span>${esc(pMeta.es)} · ${sStart}→${sEnd}</span>
-          </div>
-        </div>
+        <h3 class="font-display text-base sm:text-lg font-bold">${esc(pMeta.es)} · ¿Cómo prefieres subir?</h3>
 
         <div class="space-y-2">
-          <div class="text-xs font-bold">A · Materiales y hoja de ruta doble</div>
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Materiales</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button data-wiz-companion="none" class="wiz-card ${effComp === "none" ? "wiz-card-active" : ""} p-3 text-left space-y-0.5 cursor-pointer">
-              <div class="text-xs font-bold">🏪 Solo Crafteo (Subasta AH)</div>
+              <div class="text-xs font-bold">Solo Crafteo (Subasta AH)</div>
               <div class="text-[11px] text-[var(--muted-foreground)]">Compra materiales al mejor precio actual o en NPC.</div>
             </button>
             ${pairInfo ? `
               <button data-wiz-companion="${esc(natSrc)}" class="wiz-card ${effComp === natSrc ? "wiz-card-active" : ""} p-3 text-left space-y-0.5 cursor-pointer">
                 <div class="text-xs font-bold flex items-center justify-between gap-2">
-                  <span>🗺️ Doble · ${esc(pMeta.es)} + ${esc(pairInfo.short)}</span>
+                  <span>Doble · ${esc(pMeta.es)} + ${esc(pairInfo.short)}</span>
                   <span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--success)]/18 text-[var(--success)] font-semibold">Sinergia</span>
                 </div>
-                <div class="text-[11px] text-[var(--muted-foreground)]">Zonas con mapas + pasos de crafteo autoabastecidos.</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">Zonas con mapas + crafteos autoabastecidos.</div>
               </button>
             ` : ""}
           </div>
-          ${crossCompanions.length ? `
-            <div class="flex flex-wrap items-center gap-1.5 text-xs">
-              <span class="text-[11px] text-[var(--muted-foreground)]">Financiar con otra recolección:</span>
-              ${crossCompanions.map(cid => {
-                const cm = GATHER_COMPANION_META[cid];
-                const on = effComp === cid;
-                return `<button data-wiz-companion="${cid}" class="px-2.5 py-1 rounded-lg border cursor-pointer transition ${on ? "preset-chip-active" : "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]"}">${esc(cm.label)}</button>`;
-              }).join("")}
-            </div>
-          ` : ""}
         </div>
 
         <div class="space-y-2">
-          <div class="text-xs font-bold">B · Objetivo de la ruta</div>
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Objetivo</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             ${WIZ_ALGO_CARDS.map(ac => {
               const active = cfg.algo === ac.id;
@@ -718,27 +657,34 @@ export function renderRouteWizard(onGoToProfit) {
               `;
             }).join("")}
           </div>
-          <details class="pt-0.5 text-xs" ${(cfg.algo === "dp" || cfg.algo === "marginal") ? "open" : ""}>
-            <summary class="cursor-pointer text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] select-none">Ver otros objetivos avanzados ▾</summary>
-            <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        </div>
+
+        <details class="p-3 rounded-xl bg-[var(--content)]/50 border border-[var(--border)] text-xs" ${(effComp !== "none" && effComp !== natSrc) || (cfg.algo === "dp" || cfg.algo === "marginal") || (specs.length && cfg.profSpec !== "none") || cfg.dedicatedStudyDays > 0 || cfg.workingOvertime > 0 || cfg.bartering > 0 || cfg.useDisenchant1to50 || cfg.masterChef || cfg.arcaneSalvager ? "open" : ""}>
+          <summary class="cursor-pointer font-semibold flex items-center justify-between gap-2 select-none">
+            <span>Opciones avanzadas (talentos, Study, financiación y otros objetivos)</span>
+            <span class="text-[11px] font-normal text-[var(--muted-foreground)]">▾</span>
+          </summary>
+          <div class="pt-3 space-y-3">
+            ${crossCompanions.length ? `
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[var(--muted-foreground)] font-medium mr-1">Financiar con otra recolección:</span>
+                ${crossCompanions.map(cid => {
+                  const cm = GATHER_COMPANION_META[cid];
+                  const on = effComp === cid;
+                  return `<button data-wiz-companion="${cid}" class="px-2.5 py-1 rounded-lg border cursor-pointer transition ${on ? "preset-chip-active" : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]"}">${esc(cm.short)}</button>`;
+                }).join("")}
+              </div>
+            ` : ""}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button data-wiz-algo="dp" class="wiz-card ${cfg.algo === "dp" ? "wiz-card-active" : ""} p-2.5 text-left space-y-0.5 cursor-pointer">
                 <div class="font-bold">Ganar oro máximo (óptimo neto)</div>
                 <div class="text-[11px] text-[var(--muted-foreground)]">Prioriza el mayor retorno vendiendo en AH sin penalizar tiempo.</div>
               </button>
               <button data-wiz-algo="marginal" class="wiz-card ${cfg.algo === "marginal" ? "wiz-card-active" : ""} p-2.5 text-left space-y-0.5 cursor-pointer">
                 <div class="font-bold">Sin coste de recetas (ya las tengo)</div>
-                <div class="text-[11px] text-[var(--muted-foreground)]">Ignora el precio de compra de patrones porque ya las conoces.</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">Ignora el precio de compra de patrones.</div>
               </button>
             </div>
-          </details>
-        </div>
-
-        <details class="p-3 rounded-xl bg-[var(--content)]/55 border border-[var(--border)] text-xs" ${(specs.length && cfg.profSpec !== "none") || cfg.dedicatedStudyDays > 0 || cfg.workingOvertime > 0 || cfg.bartering > 0 || cfg.useDisenchant1to50 || cfg.masterChef || cfg.arcaneSalvager ? "open" : ""}>
-          <summary class="cursor-pointer font-semibold flex items-center justify-between gap-2 select-none">
-            <span>⚙️ Opciones de WoW Forever (especialización, Dedicated Study, talentos)</span>
-            <span class="text-[11px] font-normal text-[var(--muted-foreground)]">Opcional ▾</span>
-          </summary>
-          <div class="pt-3 space-y-2.5">
             ${specs.length ? `
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[var(--muted-foreground)] font-medium mr-1">Especialización:</span>
@@ -750,11 +696,11 @@ export function renderRouteWizard(onGoToProfit) {
             ${cfg.prof === "enchanting" ? `
               <label class="flex items-center gap-2 cursor-pointer">
                 <input id="wiz-de-level" type="checkbox" ${cfg.useDisenchant1to50 ? "checked" : ""} class="accent-[var(--primary)]" />
-                <span>Subir 1–50 desencantando equipo verde barato (reutiliza polvo en 50+).</span>
+                <span>Subir 1–50 desencantando equipo verde barato.</span>
               </label>
               <label class="flex items-center gap-2 cursor-pointer">
                 <input id="wiz-arcane-salvager" type="checkbox" ${cfg.arcaneSalvager ? "checked" : ""} class="accent-[var(--primary)]" />
-                <span>Talento Arcane Salvager (+25% valor esperado DE).</span>
+                <span>Talento Arcane Salvager (+25% valor DE).</span>
               </label>
             ` : ""}
             ${cfg.prof === "cooking" ? `
@@ -786,40 +732,21 @@ export function renderRouteWizard(onGoToProfit) {
           </div>
         </details>
 
-        <div class="spotlight-card p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="space-y-0.5 text-xs min-w-0">
-            <div class="font-bold text-[var(--foreground)]">${esc(pMeta.es)} · Skill ${sStart} → ${sEnd}</div>
-            <div class="text-[var(--muted-foreground)] truncate">${esc(supplySummary)} · ${esc(ALGO_SHORT_LABELS[cfg.algo] || cfg.algo)} · ${esc(hLabel)}</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="wiz-back-2" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">← Volver</button>
-            <button id="wiz-generate-btn" class="wiz-cta-primary">${effComp !== "none" ? "Ver hoja de ruta doble →" : "Ver mi hoja de ruta →"}</button>
-          </div>
+        <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+          <button id="wiz-back-2" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">← Volver</button>
+          <span class="hidden sm:inline text-xs text-[var(--muted-foreground)] truncate">${esc(supplySummary)} · ${esc(ALGO_SHORT_LABELS[cfg.algo] || cfg.algo)} · ${sStart}→${sEnd}</span>
+          <button id="wiz-generate-btn" class="wiz-cta-primary">${effComp !== "none" ? "Ver hoja doble →" : "Ver ruta →"}</button>
         </div>
       </div>
     `;
   }
 
-  // Unified exact safe_margin count matching the Profitability tab!
-  const safeProfitCount = countSafeMarginRecipes();
-  const resumeBtnHtml = hasSavedRouteConfig
-    ? `<button id="wiz-quick-resume" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer transition shrink-0">Continuar ${esc(pMeta.es)} ${sStart}→${sEnd} →</button>`
-    : "";
-
   slot.innerHTML = `
-    <div class="wiz-shortcut-bar">
-      <div class="flex flex-wrap items-center gap-2 text-xs min-w-0">
-        <span class="font-bold text-[var(--foreground)]">📈 ¿Buscas ganar oro hoy en AH?</span>
-        ${safeProfitCount > 0 ? `<span class="px-2 py-0.5 rounded-full badge-safe text-[11px] font-semibold">🔒 ${safeProfitCount} seguras</span>` : ""}
-        <button id="wiz-goto-profit" type="button" class="text-[var(--primary)] font-bold hover:underline cursor-pointer">Abrir Rentabilidad →</button>
-      </div>
-      ${resumeBtnHtml}
-    </div>
-
-    <div class="grid grid-cols-3 gap-2">
+    <div class="wiz-stepper" aria-label="Pasos de configuración">
       ${stepPill(1, "Profesión", false)}
-      ${stepPill(2, "Nivel y reino", false)}
-      ${stepPill(3, isPureGather ? "Guía directa" : "Estrategia y ruta", isPureGather)}
+      <span class="wiz-step-sep" aria-hidden="true">›</span>
+      ${stepPill(2, "Nivel", false)}
+      ${isPureGather ? "" : `<span class="wiz-step-sep" aria-hidden="true">›</span>${stepPill(3, "Estrategia", false)}`}
     </div>
 
     ${bodyHtml}
@@ -841,11 +768,6 @@ export function renderRouteWizard(onGoToProfit) {
     };
   });
   if ($("wiz-quick-resume")) $("wiz-quick-resume").onclick = closeWizardAndShow;
-  if ($("wiz-goto-profit")) {
-    $("wiz-goto-profit").onclick = () => {
-      if (onGoToProfit) onGoToProfit();
-    };
-  }
   if ($("wiz-direct-go")) $("wiz-direct-go").onclick = closeWizardAndShow;
   if ($("wiz-next-2")) $("wiz-next-2").onclick = () => { cfg.wizardStep = 2; renderRouteWizard(onGoToProfit); };
   if ($("wiz-back-1")) $("wiz-back-1").onclick = () => { cfg.wizardStep = 1; renderRouteWizard(onGoToProfit); };
@@ -1298,80 +1220,8 @@ function renderDualRoadmap(res) {
 // =========================================================================
 // Spotlight Card & Step Details (Surgical update — ZERO route recomputation!)
 // =========================================================================
-function renderRouteSpotlight(res) {
-  const slot = $("route-spotlight");
-  if (!slot) return;
-  if (!res || !res.feasible || !res.steps.length) { slot.innerHTML = ""; return; }
-  const st = res.steps[0];
-  const r = st.ev.r;
-  const cStart = skillColor(r, st.from);
-  const actionInfo = describeStepAction(st);
-  const meanQty = Math.ceil(st.crafts);
-  const safeQty = Math.ceil(st.craftsConf || st.crafts);
-  const qtyLabel = (res.shopConf !== "mean" && safeQty > meanQty)
-    ? `~${meanQty} veces <span class="text-[var(--muted-foreground)] font-normal">(lleva mats para ${safeQty} por seguridad)</span>`
-    : `~${meanQty} veces`;
-
-  const miniTasks = [];
-  if (st.rankBefore && st.rankBefore.length) {
-    for (const rk of st.rankBefore) {
-      miniTasks.push(`<li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-bold shrink-0 mt-0.5">RANGO</span><span>Aprende <b>${esc(getRankDisplayName(rk))}</b> (límite ${rk.cap} · PJ nv.${rk.reqLvl}${rk.effCost > 0 ? ` · ${fmtMoneyPlain(rk.effCost)}` : ""}).</span></li>`);
-    }
-  }
-  if (!st.ev.learn.known && st.ev.learn.source !== "auto") {
-    miniTasks.push(`<li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[10px] font-bold shrink-0 mt-0.5">RECETA</span><span>Aprende <b>${esc(getRecipeName(r))}</b> (${esc(st.ev.learn.label)}${st.ev.learn.cost ? ` · ${fmtMoneyPlain(st.ev.learn.cost)}` : " · Gratis"}).</span></li>`);
-  }
-  if (r.focus) {
-    miniTasks.push(`<li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[10px] font-bold shrink-0 mt-0.5">LUGAR</span><span>Acércate a <b>${esc(r.focus)}</b>.</span></li>`);
-  }
-  if (r.cd > 0) {
-    miniTasks.push(`<li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded badge-cd text-[10px] font-bold shrink-0 mt-0.5">⏳ CD</span><span>Cooldown de <b>${esc(fmtCooldownLong(r.cd))}</b>${meanQty > 1 ? ` (espera: <b>${esc(fmtRealBatchTime(r.cd, meanQty))}</b>)` : ""}.</span></li>`);
-  }
-  miniTasks.push(`<li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded badge-${cStart} text-[10px] font-bold shrink-0 mt-0.5">CRAFTEAR</span><span>Fabrica <b class="q-${r.q}">${esc(getRecipeName(r))}</b> <b>${qtyLabel}</b> (${st.from} → ${st.to}).</span></li>`);
-  miniTasks.push(`<li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[10px] font-bold shrink-0 mt-0.5">DESPUÉS</span><span class="${actionInfo.tone}">${actionInfo.icon} ${actionInfo.text}.</span></li>`);
-
-  const stepMats = st.isGatherNode
-    ? `<span class="text-xs text-[var(--success)]">Sin compra de materiales: pica vetas en campo abierto</span>`
-    : (st.isDisenchantStep
-      ? `<span class="text-xs text-[var(--muted-foreground)]">Equipo verde nv. 1–20 (~${fmtMoneyPlain(st.ev.matCost)}/u)</span>`
-      : (st.ev.effReagents || st.ev.reagents || []).map(rg => {
-          const needed = Math.ceil(rg.qty * (st.craftsConf || st.crafts));
-          return `<button data-open-item="${rg.id}" data-tip-item="${rg.id}" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs cursor-pointer transition">${iconImgHtml(rg.info.ic, 16)}<span class="font-bold font-mono tabular">${needed}×</span><span class="q-${rg.info.q}">${esc(rg.info.name)}</span></button>`;
-        }).join(""));
-
-  slot.innerHTML = `
-    <div class="spotlight-card p-4 sm:p-5 space-y-3">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          ${iconImgHtml(r.ic, 42, "wow-icon cursor-pointer", `${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} data-open-recipe="${r.s}"`)}
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--primary)]">🎯 Qué hacer ahora · Paso 1 de ${res.steps.length}</span>
-              <span class="text-[11px] font-mono tabular px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-semibold">Skill ${st.from} → ${st.to}</span>
-            </div>
-            <button data-open-recipe="${r.s}" class="font-bold text-base q-${r.q} hover:underline text-left cursor-pointer mt-0.5">${esc(getRecipeName(r))}</button> ${getRecipeVerBadge(r)}
-          </div>
-        </div>
-        <div class="text-right shrink-0 text-xs">
-          <div class="text-[var(--muted-foreground)]">${st.netCraft < 0 ? "Saldo si vendes" : "Coste estimado"}</div>
-          <div class="text-sm font-bold">${fmtMoney(-st.netCraft, true)}</div>
-        </div>
-      </div>
-      <ol class="space-y-1.5 text-xs leading-relaxed">${miniTasks.join("")}</ol>
-      <div class="pt-2 border-t border-[var(--border)]/70 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[11px] text-[var(--muted-foreground)] font-medium mr-1">Materiales:</span>
-          ${stepMats}
-        </div>
-        ${st.to < res.end ? `<button data-step-done="${st.to}" class="ml-auto wiz-cta-primary">✓ Ya en skill ${st.to} · Siguiente paso</button>` : `<span class="ml-auto px-3 py-1.5 rounded-lg badge-safe text-xs font-bold">🏆 Meta ${res.end}</span>`}
-      </div>
-    </div>
-  `;
-  slot.querySelectorAll("[data-open-recipe]").forEach(el => { el.onclick = () => openRouteRecipeModal(Number(el.dataset.openRecipe)); });
-  slot.querySelectorAll("[data-open-item]").forEach(el => { el.onclick = () => openItemModal(Number(el.dataset.openItem)); });
-  slot.querySelectorAll("button[data-step-done]").forEach(b => {
-    b.onclick = () => { state.route.from = Math.max(1, Math.min(299, Number(b.dataset.stepDone))); saveRouteConfig(); renderRoute(); };
-  });
+function renderRouteSpotlight() {
+  // Removed redundant bottom spotlight card that duplicated Step 1
 }
 
 function renderStepDetailsHtml(st) {
@@ -1379,15 +1229,16 @@ function renderStepDetailsHtml(st) {
   const matsList = st.ev.effReagents || st.ev.reagents;
   const avgProb = (st.pts.length / st.crafts) * 100;
   const stepMult = st.craftsConf || st.crafts;
+  const isKnown = state.knownRecipes.has(r.s);
   const matsHtml = matsList.map(rg => {
     const unitP = rg.effUnitPrice ?? rg.unitPrice;
     const al = st.matAlloc?.[rg.id];
-    let srcTxt = rg.effSource === "craft" ? "intermedio" : (rg.source === "vendor" ? "🏪 NPC" : (rg.source === "ah" ? "AH" : rg.source));
+    let srcTxt = rg.effSource === "craft" ? "intermedio" : (rg.source === "vendor" ? "NPC" : (rg.source === "ah" ? "AH" : rg.source));
     if (al) {
-      if (al.fromGather > 0.05 && al.fromAh + al.fromNpc < 0.05) srcTxt = "🎒 Propio";
-      else if (al.fromCraft > 0.05 && al.fromAh + al.fromNpc < 0.05) srcTxt = "♻️ Reusado";
+      if (al.fromGather > 0.05 && al.fromAh + al.fromNpc < 0.05) srcTxt = "Propio";
+      else if (al.fromCraft > 0.05 && al.fromAh + al.fromNpc < 0.05) srcTxt = "Reusado";
       else if (al.fromGather + al.fromCraft > 0.05) srcTxt = "Mixto";
-      else if (al.fromNpc > 0.05) srcTxt = "🏪 NPC";
+      else if (al.fromNpc > 0.05) srcTxt = "NPC";
       else if (al.fromAh > 0.05) srcTxt = "AH";
     }
     return `
@@ -1409,7 +1260,7 @@ function renderStepDetailsHtml(st) {
     return `
       <div class="flex items-center justify-between gap-2 py-0.5 text-xs">
         <span class="font-mono tabular">Skill ${pt.x}→${pt.x + 1}: <b class="diff-${col}">${(pt.best.p * 100).toFixed(1)}%</b> (${pt.best.expCrafts.toFixed(2)} cr.)</span>
-        <span class="text-[var(--muted-foreground)] truncate">${alt ? `Alt: ${esc(getRecipeName(alt.ev.r))} <span class="alt-cost-more">(+${fmtMoneyPlain(diff)} más caro)</span>` : "Sin alternativa"}</span>
+        <span class="text-[var(--muted-foreground)] truncate">${alt ? `Alt: ${esc(getRecipeName(alt.ev.r))} <span class="alt-cost-more">(+${fmtMoneyPlain(diff)})</span>` : "—"}</span>
       </div>
     `;
   }).join("");
@@ -1417,19 +1268,25 @@ function renderStepDetailsHtml(st) {
   const confCushion = Math.max(0, Math.ceil(stepMult) - Math.ceil(st.crafts));
   const liqNote = (r.make && r.make[0])
     ? (st.ev.soldPerDay > 0
-      ? `Rotación est. AH: <b>${st.ev.soldPerDay.toFixed(1)}/d</b> · Stock: <b>${st.ev.outStock}</b>${confCushion > 0 ? ` · Colchón: <b>+${confCushion}</b> cr.` : ""}`
-      : `Sin ventas activas en AH (valorado a NPC)${confCushion > 0 ? ` · Colchón: <b>+${confCushion}</b> cr.` : ""}`)
+      ? `Rotación AH: <b>${st.ev.soldPerDay.toFixed(1)}/d</b> · Stock: <b>${st.ev.outStock}</b>${confCushion > 0 ? ` · Colchón: <b>+${confCushion}</b> cr.` : ""}`
+      : `Sin ventas activas AH (valorado a NPC)${confCushion > 0 ? ` · Colchón: <b>+${confCushion}</b> cr.` : ""}`)
     : `Servicio / Encantamiento${confCushion > 0 ? ` · Colchón: <b>+${confCushion}</b> cr.` : ""}`;
 
   return `
     <div class="mt-3 pt-3 border-t border-[var(--border)] space-y-2.5 text-xs">
-      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
-        <span>Prob. media: <b class="text-[var(--foreground)]">${avgProb.toFixed(0)}%</b> · Rangos: <span class="diff-orange font-semibold">${r.req}</span>/<span class="diff-yellow font-semibold">${r.y}</span>/<span class="diff-green font-semibold">${r.gr}</span>/<span class="diff-grey font-semibold">${r.g}</span></span>
-        <span>${liqNote}</span>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
+          <span>Prob. media: <b class="text-[var(--foreground)]">${avgProb.toFixed(0)}%</b> · Rangos: <span class="diff-orange font-semibold">${r.req}</span>/<span class="diff-yellow font-semibold">${r.y}</span>/<span class="diff-green font-semibold">${r.gr}</span>/<span class="diff-grey font-semibold">${r.g}</span></span>
+          <span>· ${liqNote}</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button data-known="${r.s}" class="text-[11px] px-2 py-1 rounded-lg border cursor-pointer ${isKnown ? "bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)] font-semibold" : "bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">${isKnown ? "✓ Aprendida" : "✓ Ya la sé"}</button>
+          <button data-exclude="${r.s}" class="text-[11px] px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--error)] hover:text-[var(--error)] cursor-pointer">✕ Omitir receta</button>
+        </div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div class="bg-[var(--content)] rounded-xl p-3 border border-[var(--border)]">
-          <div class="font-semibold mb-1.5">Materiales/cr.: ${fmtMoney(st.ev.effMatCost ?? st.ev.matCost)} · Retorno medio step: ${fmtMoney(st.rev / st.crafts)}</div>
+          <div class="font-semibold mb-1.5">Materiales/cr.: ${fmtMoney(st.ev.effMatCost ?? st.ev.matCost)} · Retorno: ${fmtMoney(st.rev / st.crafts)}</div>
           <div class="divide-y divide-[var(--border)]">${matsHtml}</div>
         </div>
         <div class="bg-[var(--content)] rounded-xl p-3 border border-[var(--border)] max-h-48 overflow-y-auto">
@@ -1448,10 +1305,16 @@ function updateShoppingProgress(res) {
   const rngDiff = Math.max(0, shopTot - res.totalGrossMat);
   const progEl = $("shopping-progress");
   if (progEl) {
+    const confShort = res.shopConf === "p90" ? "P90" : (res.shopConf === "p85" ? "P85" : "Media");
     progEl.innerHTML = res.shoppingList.length
-      ? `${checkedCount}/${res.shoppingList.length} comprados · ${fmtMoneyPlain(shopTot)}${res.shopConf !== "mean" && rngDiff > 100 ? ` <span class="font-normal text-[11px] text-[var(--muted-foreground)]">(+${fmtMoneyPlain(rngDiff)} colchón)</span>` : ""}`
-      : "";
+      ? `${checkedCount}/${res.shoppingList.length} · ${fmtMoneyPlain(shopTot)}`
+      : "Sin compras";
+    progEl.title = res.shopConf !== "mean" && rngDiff > 100 ? `Incluye colchón ${confShort} (+${fmtMoneyPlain(rngDiff)})` : `Referencia: ${confShort}`;
   }
+  const tabShop = $("side-tab-shop");
+  const tabLearn = $("side-tab-learn");
+  if (tabShop) tabShop.textContent = `Compra (${res.shoppingList.length})`;
+  if (tabLearn) tabLearn.textContent = `Recetas (${res.distinctRecipes})`;
   const clearBtn = $("btn-clear-shopping");
   if (clearBtn) clearBtn.classList.toggle("hidden", checkedCount === 0);
   renderMobileRouteBar(res);
@@ -1463,7 +1326,7 @@ function renderPointTable(res) {
   const btn = $("btn-toggle-point-table");
   if (!wrap || !tbody || !btn) return;
   wrap.classList.toggle("hidden", !state.route.showPointTable);
-  btn.textContent = state.route.showPointTable ? "Ocultar desglose punto a punto" : "Ver desglose punto a punto (1–300)";
+  btn.textContent = state.route.showPointTable ? "Ocultar tabla" : "Tabla punto a punto";
   if (!state.route.showPointTable || !res?.feasible) return;
 
   tbody.innerHTML = res.points.map(pt => {
@@ -1533,7 +1396,6 @@ export function renderRoute(onGoToProfit) {
   } catch (err) {
     console.error("computeOptimalRoute failed:", err);
     $("route-kpis").innerHTML = "";
-    $("route-spotlight").innerHTML = "";
     $("route-steps").innerHTML = `
       <div class="p-6 text-center space-y-3">
         <p class="font-semibold text-[var(--error)]">⚠️ Error al calcular la ruta</p>
@@ -1564,7 +1426,6 @@ export function renderRoute(onGoToProfit) {
 
   if (!res.feasible) {
     $("route-kpis").innerHTML = "";
-    $("route-spotlight").innerHTML = "";
     if ($("mobile-route-bar")) $("mobile-route-bar").innerHTML = "";
     if ($("route-gather-sync-box")) $("route-gather-sync-box").innerHTML = "";
     if ($("route-funding-banner")) $("route-funding-banner").innerHTML = "";
@@ -1572,7 +1433,11 @@ export function renderRoute(onGoToProfit) {
     if ($("route-view-switcher")) $("route-view-switcher").classList.add("hidden");
     if ($("route-dual-roadmap")) { $("route-dual-roadmap").innerHTML = ""; $("route-dual-roadmap").classList.add("hidden"); }
     if ($("route-steps-card")) $("route-steps-card").classList.remove("hidden");
-    $("route-status-pill").textContent = res.reason === "char_level" ? `Nivel de PJ tope ${res.charCap}` : `Sin ruta en skill ${res.failedAt}`;
+    const stPill = $("route-status-pill");
+    if (stPill) {
+      stPill.textContent = res.reason === "char_level" ? `Tope nv.${state.route.charLevel} (${res.charCap})` : `Sin ruta en ${res.failedAt}`;
+      stPill.classList.remove("hidden");
+    }
     const helpMsg = res.reason === "char_level"
       ? `Tu nivel de personaje (${state.route.charLevel}) solo permite subir hasta skill <b>${res.charCap}</b>.`
       : `Prueba activando más estaciones en Ajustes rápidos, reduciendo el stock mínimo de receta AH o relajando la probabilidad mínima.`;
@@ -1682,25 +1547,20 @@ export function renderRoute(onGoToProfit) {
   const rngDiff = Math.max(0, shopTot - res.totalGrossMat);
 
   $("route-kpis").innerHTML = `
-    <div class="p-3.5 sm:p-4">
-      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">Capital inicial (media)</div>
-      <div class="text-base sm:text-lg font-bold mt-1">${fmtMoney(res.totalInvest)}</div>
-      <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">Mats ${fmtMoneyPlain(res.totalGrossMat)} + Aprender ${fmtMoneyPlain(res.learnCost)}${res.shopConf !== "mean" && rngDiff > 100 ? ` · Compra ${confShort}: ${fmtMoneyPlain(shopTot)}` : ""}</div>
+    <div class="p-3 sm:px-4">
+      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">${res.shopConf !== "mean" ? `Compra (${confShort})` : "Coste materiales"}</div>
+      <div class="text-base sm:text-lg font-bold mt-0.5">${fmtMoney(res.shopConf !== "mean" ? shopTot : res.totalGrossMat)}</div>
+      <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${res.shopConf !== "mean" && rngDiff > 100 ? `Media ${fmtMoneyPlain(res.totalGrossMat)} · ` : ""}Aprender ${fmtMoneyPlain(res.learnCost)}</div>
     </div>
-    <div class="p-3.5 sm:p-4">
-      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">Saldo al final</div>
-      <div class="text-base sm:text-lg font-bold mt-1">${fmtMoney(netBalance, true)}</div>
-      <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">Recuperas ~${fmtMoneyPlain(res.totalRev)} (${ahRevShare}% del gasto)${res.algo === "cheap_level" ? " · 50% AH" : ""}</div>
+    <div class="p-3 sm:px-4">
+      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">Saldo neto</div>
+      <div class="text-base sm:text-lg font-bold mt-0.5">${fmtMoney(netBalance, true)}</div>
+      <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">Recuperas ~${fmtMoneyPlain(res.totalRev)} (${ahRevShare}%)</div>
     </div>
-    <div class="p-3.5 sm:p-4">
-      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">Crafteos y pasos</div>
-      <div class="text-base sm:text-lg font-bold mt-1 font-mono tabular">${Math.ceil(res.totalCrafts).toLocaleString("es-ES")} <span class="text-xs font-normal text-[var(--muted-foreground)]">· ${res.steps.length} pasos</span></div>
-      <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">Tramo ${res.start} → ${res.end}${res.cappedByCharLevel ? ` (tope nv.${state.route.charLevel})` : ""}</div>
-    </div>
-    <div class="p-3.5 sm:p-4">
-      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">Preparación</div>
-      <div class="text-base sm:text-lg font-bold mt-1">${res.shoppingList.length} ítems · ${res.distinctRecipes} rec.</div>
-      <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">Margen ${confShort}${res.rankMilestones.length ? ` · ${res.rankMilestones.length} rango(s)` : ""}${res.intermediatesList.length ? ` · ${res.intermediatesList.length} inter.` : ""}</div>
+    <div class="p-3 sm:px-4">
+      <div class="text-[10.5px] uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">Ruta</div>
+      <div class="text-base sm:text-lg font-bold mt-0.5 font-mono tabular">${res.steps.length} pasos <span class="text-xs font-normal text-[var(--muted-foreground)]">· ${Math.ceil(res.totalCrafts).toLocaleString("es-ES")} cr.</span></div>
+      <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${res.shoppingList.length} ítems · ${res.distinctRecipes} rec.${res.rankMilestones.length ? ` · ${res.rankMilestones.length} rangos` : ""}</div>
     </div>
   `;
 
@@ -1715,7 +1575,7 @@ export function renderRoute(onGoToProfit) {
         for (const [id, qty] of (ph.yields || [])) totalHarv += (getAhPrice(id) || 0) * qty;
       }
       fundingBanner.innerHTML = actPh.length ? `
-        <div class="panel-card p-3.5 border-[var(--primary)]/40 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="panel-card p-3 border-[var(--primary)]/40 flex flex-wrap items-center justify-between gap-3 text-xs">
           <span><b>Hoja Doble · Financiación:</b> Cosecha est. de <b>${esc(res.companionMeta?.short || res.gatherCompanion)}</b>: <b class="text-[var(--success)]">+${fmtMoneyPlain(totalHarv)}</b> AH.</span>
           <span class="font-semibold">Balance combinado: ${fmtMoney(totalHarv - res.totalCost, true)}</span>
         </div>` : "";
@@ -1739,70 +1599,97 @@ export function renderRoute(onGoToProfit) {
   }
   $("route-steps-card")?.classList.toggle("hidden", showDual);
 
-  $("route-status-pill").textContent = state.route.algo === "safe_margin"
-    ? `${res.steps.length} pasos · 🔒 ${res.safePoints}/${res.points.length} pts seguros`
-    : `${res.steps.length} pasos · ${Math.ceil(res.totalCrafts)} crafteos${res.lowProbPoints ? ` · ⚠️ ${res.lowProbPoints} pt(s) baja prob.` : ""}`;
+  const stPill = $("route-status-pill");
+  if (stPill) {
+    if (state.route.algo === "safe_margin") {
+      stPill.textContent = `🔒 ${res.safePoints}/${res.points.length} pts seguros`;
+      stPill.classList.remove("hidden");
+    } else if (res.lowProbPoints > 0) {
+      stPill.textContent = `⚠️ ${res.lowProbPoints} pt(s) baja prob.`;
+      stPill.classList.remove("hidden");
+    } else {
+      stPill.classList.add("hidden");
+    }
+  }
 
-  renderRouteSpotlight(res);
+  const wireStepActions = (root) => {
+    root.querySelectorAll("button[data-known]").forEach(btn => {
+      btn.onclick = () => {
+        const id = Number(btn.dataset.known);
+        if (state.knownRecipes.has(id)) state.knownRecipes.delete(id);
+        else state.knownRecipes.add(id);
+        savePrefs();
+        renderRoute(onGoToProfit);
+      };
+    });
+    root.querySelectorAll("button[data-exclude]").forEach(btn => {
+      btn.onclick = () => {
+        state.excludedRecipes.add(Number(btn.dataset.exclude));
+        savePrefs();
+        renderRoute(onGoToProfit);
+      };
+    });
+    root.querySelectorAll("[data-open-item]").forEach(el => {
+      el.onclick = () => openItemModal(Number(el.dataset.openItem));
+    });
+  };
 
   $("route-steps").innerHTML = res.steps.map((st, idx) => {
     const r = st.ev.r;
     const cStart = skillColor(r, st.from);
     const badgeCls = `badge-${cStart}`;
+    const showProbPill = st.pStart < 0.995 || st.pEnd < 0.995;
     const pTxt = st.pStart === st.pEnd ? `${Math.round(st.pStart * 100)}%` : `${Math.round(st.pStart * 100)}%→${Math.round(st.pEnd * 100)}%`;
     const isOpen = state.expandedSteps.has(idx);
     const actionInfo = describeStepAction(st);
+    const isKnown = state.knownRecipes.has(r.s);
 
     const rankHtml = (st.rankBefore && st.rankBefore.length) ? st.rankBefore.map(rk => `
-      <div class="px-4 py-2.5 bg-[var(--primary)]/10 border-b border-[var(--primary)]/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="px-4 py-2 bg-[var(--primary)]/10 border-b border-[var(--primary)]/25 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-bold">SUBIR RANGO</span>
-          <span class="font-semibold">Aprende <b>${esc(getRankDisplayName(rk))}</b> (límite ${rk.cap}) antes de seguir</span>
-          <span class="text-[var(--muted-foreground)]">· Req: skill ${rk.reqSkill}, PJ nv.${rk.reqLvl}</span>
+          <span class="px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-bold">RANGO</span>
+          <span class="font-semibold">Aprende <b>${esc(getRankDisplayName(rk))}</b> (hasta ${rk.cap})</span>
+          <span class="text-[var(--muted-foreground)]">· skill ${rk.reqSkill}, nv.${rk.reqLvl}</span>
         </div>
-        <span class="font-mono font-bold">${rk.effCost > 0 ? fmtMoney(rk.effCost) : "Misión / Gratis"}</span>
+        <span class="font-mono font-bold">${rk.effCost > 0 ? fmtMoney(rk.effCost) : "Gratis"}</span>
       </div>
     `).join("") : "";
 
     return `${rankHtml}
-      <div class="p-3.5 sm:px-4 hover:bg-[var(--content)]/35 transition ${idx === 0 ? "bg-[var(--primary)]/[0.04]" : ""}">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-start gap-3 min-w-0 flex-1">
+      <div class="p-3 sm:px-4 hover:bg-[var(--content)]/35 transition ${idx === 0 ? "bg-[var(--primary)]/[0.04]" : ""}">
+        <div class="step-row-main flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-start gap-2.5 min-w-0 flex-1">
             <div class="timeline-node node-${cStart} mt-0.5">${idx + 1}</div>
-            ${iconImgHtml(r.ic, 34, "wow-icon cursor-pointer mt-0.5", `${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} data-open-recipe="${r.s}"`)}
+            ${iconImgHtml(r.ic, 32, "wow-icon cursor-pointer mt-0.5", `${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} data-open-recipe="${r.s}"`)}
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[11px] font-mono tabular px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-bold">${st.from}→${st.to}</span>
+                <span class="text-[11px] font-mono tabular font-semibold text-[var(--muted-foreground)]">${st.from}→${st.to}</span>
                 <button data-open-recipe="${r.s}" ${r.make?.[0] ? `data-tip-item="${r.make[0]}"` : `data-tip-spell="${r.s}"`} class="font-bold text-sm q-${r.q} hover:underline text-left cursor-pointer">${esc(getRecipeName(r))}</button>
-                <span class="text-[11px] px-1.5 py-0.5 rounded ${badgeCls} font-medium">${pTxt}</span>
-                ${r.verTag ? getRecipeVerBadge(r) : ""}
-                ${r.profSpec && SPEC_BADGE_MAP[r.profSpec] ? `<span class="text-[11px] px-1.5 py-0.5 rounded ${SPEC_BADGE_MAP[r.profSpec].cls} font-medium">${SPEC_BADGE_MAP[r.profSpec].label}</span>` : ""}
-                ${r.focus ? `<span class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">🛠️ ${esc(r.focus)}</span>` : ""}
-                ${r.cd > 0 ? `<span class="text-[11px] px-1.5 py-0.5 rounded badge-cd font-medium" title="${esc(cdExplainText(r))}">⏳ CD ${fmtCooldown(r.cd)}</span>` : ""}
-                ${!st.isGatherNode && st.ev.isSafeMargin && st.ev.histMargin ? `<span class="text-[11px] px-1.5 py-0.5 rounded badge-safe font-medium">🔒 Seguro ${st.ev.histMargin.posDays}/${st.ev.histMargin.totalDays}d</span>` : ""}
-                ${st.hasLowProbFallback ? `<span class="text-[11px] px-1.5 py-0.5 rounded badge-orange">⚠️ Prob. &lt; mín</span>` : ""}
-                ${!st.isGatherNode && st.ev.isPriceSpike ? `<span class="text-[11px] px-1.5 py-0.5 rounded badge-yellow font-medium">⚡ Pico AH</span>` : ""}
-                ${st.reusedLaterQty > 0.5 ? `<span class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-medium">📦 Guardas ~${Math.ceil(st.reusedLaterQty)}</span>` : ""}
+                ${showProbPill ? `<span class="text-[10.5px] px-1.5 py-0.5 rounded ${badgeCls} font-medium">${pTxt}</span>` : ""}
+                ${r.profSpec && SPEC_BADGE_MAP[r.profSpec] ? `<span class="text-[10.5px] px-1.5 py-0.5 rounded ${SPEC_BADGE_MAP[r.profSpec].cls} font-medium">${SPEC_BADGE_MAP[r.profSpec].label}</span>` : ""}
+                ${r.focus ? `<span class="text-[10.5px] px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">${esc(r.focus)}</span>` : ""}
+                ${r.cd > 0 ? `<span class="text-[10.5px] px-1.5 py-0.5 rounded badge-cd font-medium" title="${esc(cdExplainText(r))}">CD ${fmtCooldown(r.cd)}</span>` : ""}
+                ${st.hasLowProbFallback ? `<span class="text-[10.5px] px-1.5 py-0.5 rounded badge-orange">⚠️ Baja prob.</span>` : ""}
+                ${!st.isGatherNode && st.ev.isPriceSpike ? `<span class="text-[10.5px] px-1.5 py-0.5 rounded badge-yellow font-medium">Pico AH</span>` : ""}
+                ${st.reusedLaterQty > 0.5 ? `<span class="text-[10.5px] px-1.5 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-medium">Guardas ~${Math.ceil(st.reusedLaterQty)}</span>` : ""}
               </div>
-              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs mt-1">
+              <div class="flex flex-wrap items-center gap-x-2.5 text-xs mt-0.5">
                 <span class="${actionInfo.tone}">${actionInfo.icon} ${actionInfo.text}</span>
-                <span class="text-[var(--muted-foreground)]">· ${esc(formatLearnPriceShort(st.ev.learn))}</span>
+                <span class="text-[var(--muted-foreground)]">· ${isKnown ? '<span class="text-[var(--success)]">✓ Conocida</span>' : esc(formatLearnPriceShort(st.ev.learn))}</span>
               </div>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3 ml-auto shrink-0">
+          <div class="step-row-right flex items-center gap-3 ml-auto shrink-0">
             <div class="text-right">
-              <div class="font-bold font-mono tabular text-xs">×${Math.ceil(st.crafts)} <span class="text-[var(--muted-foreground)] font-normal">cr.</span>${res.shopConf !== "mean" && Math.ceil(st.craftsConf) > Math.ceil(st.crafts) ? ` <span class="text-[11px] font-normal text-[var(--muted-foreground)]">(≤${Math.ceil(st.craftsConf)})</span>` : ""}</div>
+              <div class="font-bold font-mono tabular text-xs">×${Math.ceil(st.crafts)}${res.shopConf !== "mean" && Math.ceil(st.craftsConf) > Math.ceil(st.crafts) ? ` <span class="text-[10.5px] font-normal text-[var(--muted-foreground)]">(≤${Math.ceil(st.craftsConf)})</span>` : ""}</div>
               <div class="text-xs mt-0.5">${fmtMoney(-st.netCraft, true)}</div>
             </div>
-            <div class="flex flex-wrap items-center justify-end gap-1 w-full sm:w-auto pt-1 sm:pt-0">
+            <div class="step-row-actions">
               ${st.to < res.end
-                ? `<button data-step-done="${st.to}" title="Avanzar hasta ${st.to}" class="text-xs px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] hover:text-[var(--success)] cursor-pointer font-medium">✓ Hecho</button>`
-                : `<span class="text-[11px] px-2 py-1 rounded-lg badge-safe font-semibold">🏆 Meta ${res.end}</span>`}
-              <button data-known="${r.s}" title="Marcar como ya aprendida" class="text-xs px-2 py-1 rounded-lg border cursor-pointer ${state.knownRecipes.has(r.s) ? "bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)]" : "bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">✓ Sé</button>
-              <button data-exclude="${r.s}" title="Omitir esta receta y recalcular ruta" class="text-xs px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--error)] hover:text-[var(--error)] cursor-pointer">✕ Omitir</button>
-              <button data-expand="${idx}" class="text-xs px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${isOpen ? "Ocultar ▲" : "Detalles ▼"}</button>
+                ? `<button data-step-done="${st.to}" title="Avanzar hasta skill ${st.to}" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] hover:text-[var(--success)] cursor-pointer font-medium">✓ Hecho</button>`
+                : `<span class="text-[11px] px-2 py-1 rounded-lg badge-safe font-semibold">🏆 ${res.end}</span>`}
+              <button data-expand="${idx}" class="text-xs px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${isOpen ? "Ocultar ▴" : "Detalles ▾"}</button>
             </div>
           </div>
         </div>
@@ -1812,21 +1699,10 @@ export function renderRoute(onGoToProfit) {
   }).join("");
 
   $("route-steps").querySelectorAll("[data-open-recipe]").forEach(b => { b.onclick = () => openRouteRecipeModal(Number(b.dataset.openRecipe)); });
-  $("route-steps").querySelectorAll("[data-open-item]").forEach(b => { b.onclick = () => openItemModal(Number(b.dataset.openItem)); });
   $("route-steps").querySelectorAll("button[data-step-done]").forEach(b => {
     b.onclick = () => { state.route.from = Math.max(1, Math.min(299, Number(b.dataset.stepDone))); saveRouteConfig(); renderRoute(onGoToProfit); };
   });
-  $("route-steps").querySelectorAll("button[data-known]").forEach(b => {
-    b.onclick = () => {
-      const id = Number(b.dataset.known);
-      if (state.knownRecipes.has(id)) state.knownRecipes.delete(id);
-      else state.knownRecipes.add(id);
-      savePrefs(); renderRoute(onGoToProfit);
-    };
-  });
-  $("route-steps").querySelectorAll("button[data-exclude]").forEach(b => {
-    b.onclick = () => { state.excludedRecipes.add(Number(b.dataset.exclude)); savePrefs(); renderRoute(onGoToProfit); };
-  });
+  wireStepActions($("route-steps"));
   // Surgical 0 ms details toggle — NO route recomputation!
   $("route-steps").querySelectorAll("button[data-expand]").forEach(b => {
     b.onclick = () => {
@@ -1836,12 +1712,12 @@ export function renderRoute(onGoToProfit) {
       if (state.expandedSteps.has(idx)) {
         state.expandedSteps.delete(idx);
         slot.innerHTML = "";
-        b.textContent = "Detalles ▼";
+        b.textContent = "Detalles ▾";
       } else {
         state.expandedSteps.add(idx);
         slot.innerHTML = renderStepDetailsHtml(res.steps[idx]);
-        slot.querySelectorAll("[data-open-item]").forEach(el => { el.onclick = () => openItemModal(Number(el.dataset.openItem)); });
-        b.textContent = "Ocultar ▲";
+        wireStepActions(slot);
+        b.textContent = "Ocultar ▴";
       }
     };
   });

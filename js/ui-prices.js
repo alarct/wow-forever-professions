@@ -103,46 +103,42 @@ export function renderPrices(onManualChange) {
     return true;
   };
 
-  // Desktop table
+  // Desktop 6-column table
   $("prices-tbody").innerHTML = shown.length ? shown.map(it => {
     const m = it.m;
     const manual = manuals[String(it.id)];
     const vBuy = (it.info.vendorSold && it.info.buy > 0) ? Math.round(it.info.buy / it.info.bqty) : null;
     const manualDisplay = manual !== undefined ? fmtMoneyPlain(manual) : "";
+    const showMinDiff = m && m[0] != null && m[1] != null && m[0] !== m[1];
     return `
       <tr class="trading-row">
         <td class="py-1.5 px-3">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 min-w-0">
             ${iconImgHtml(it.info.ic, 24, "wow-icon cursor-pointer", `data-tip-item="${it.id}" data-open-item="${it.id}"`)}
-            <div class="min-w-0">
-              <button data-open-item="${it.id}" data-tip-item="${it.id}" class="font-medium q-${it.info.q} hover:underline text-left cursor-pointer">${esc(it.info.name)}</button>
-              <div class="text-[11px] text-[var(--muted-foreground)]">ID ${it.id}</div>
-            </div>
+            <button data-open-item="${it.id}" data-tip-item="${it.id}" title="ID ${it.id}" class="font-medium q-${it.info.q} hover:underline text-left cursor-pointer truncate">${esc(it.info.name)}</button>
           </div>
         </td>
-        <td class="py-1.5 px-3 text-[var(--muted-foreground)]">${it.roles.join(", ") || "—"}</td>
+        <td class="py-1.5 px-3 text-[var(--muted-foreground)] whitespace-nowrap">${it.roles.join(" · ") || "—"}</td>
         <td class="py-1.5 px-2 text-center whitespace-nowrap">${renderMiniSparklineSvg(it.id, state.house, "auto")}</td>
         <td class="py-1.5 px-3 text-right whitespace-nowrap">
-          ${vBuy !== null ? `<span class="text-[var(--success)] font-medium">Compra ${fmtMoney(vBuy)}</span>` : "—"}
-          ${it.info.sell > 0 ? `<div class="text-[var(--muted-foreground)]">Venta ${fmtMoney(it.info.sell)}</div>` : ""}
+          <div>${m ? fmtMoney(m[1] ?? m[0]) : "—"}</div>
+          ${showMinDiff ? `<div class="text-[10.5px] text-[var(--muted-foreground)]">Mín: ${fmtMoneyPlain(m[0])}</div>` : ""}
         </td>
         <td class="py-1.5 px-3 text-right whitespace-nowrap">
-          <div>${m ? fmtMoney(m[0]) : "—"}</div>
-          ${m && m[5] > 0 ? `<div class="text-[11px] text-[var(--muted-foreground)]">Hist: ${fmtMoneyPlain(m[5])}${m[8] != null && Math.abs(m[8]) >= 10 ? ` <span class="${m[8] > 0 ? "text-[var(--warning)]" : "text-[var(--link)]"}">(${m[8] > 0 ? "+" : ""}${Math.round(m[8])}% 24h)</span>` : ""}</div>` : ""}
+          <div class="font-mono tabular">${m ? (m[3] || 0).toLocaleString("es-ES") : "0"}</div>
+          ${vBuy !== null ? `<div class="text-[10.5px] text-[var(--success)]">NPC: ${fmtMoneyPlain(vBuy)}</div>` : ""}
         </td>
-        <td class="py-1.5 px-3 text-right whitespace-nowrap">${m ? fmtMoney(m[1]) : "—"}</td>
-        <td class="py-1.5 px-3 text-right font-mono tabular">${m ? (m[3] || 0).toLocaleString("es-ES") : "0"}</td>
         <td class="py-1.5 px-3 text-right">
           <div class="inline-flex items-center gap-1.5">
             <button data-open-item="${it.id}" title="Ver evolución de precio y perfil del ítem" aria-label="Ver gráfica de ${esc(it.info.name)}" class="prices-chart-btn">📈</button>
-            <input data-edit-price="${it.id}" type="text" inputmode="text" placeholder="Ej: 2g 50s" title="Acepta formato 2g 50s 10c, 1.5g, 45s o cobres puros" value="${esc(manualDisplay)}"
-              class="price-manual-input px-2 py-1 rounded-lg bg-[var(--content)] border ${manual !== undefined ? "border-[var(--warning)]" : "border-[var(--border)]"} text-right font-mono tabular text-xs focus:outline-none focus:border-[var(--primary)]" />
+            <input data-edit-price="${it.id}" type="text" inputmode="text" placeholder="—" title="Acepta 2g 50s 10c, 1.5g, 45s o cobres puros" value="${esc(manualDisplay)}"
+              class="price-input-subtle ${manual !== undefined ? "price-input-edited" : ""}" />
             ${manual !== undefined ? `<button data-clear-one="${it.id}" aria-label="Quitar precio manual de ${esc(it.info.name)}" class="text-xs px-1.5 py-1 rounded bg-[var(--content)] border border-[var(--border)] hover:border-[var(--error)] cursor-pointer">✕</button>` : ""}
           </div>
         </td>
       </tr>
     `;
-  }).join("") : `<tr><td colspan="8" class="p-6 text-center text-[var(--muted-foreground)]">No hay ítems que coincidan con este filtro.</td></tr>`;
+  }).join("") : `<tr><td colspan="6" class="p-6 text-center text-[var(--muted-foreground)]">No hay ítems que coincidan con este filtro.</td></tr>`;
 
   // Mobile cards (<768px) — zero horizontal overflow
   const mobileSlot = $("prices-mobile-cards");
@@ -184,7 +180,7 @@ export function renderPrices(onManualChange) {
           <div class="mt-2 flex items-center justify-between gap-2 text-[11px]">
             <span class="text-[var(--muted-foreground)]">Manual:</span>
             <div class="flex items-center gap-1.5">
-              <input data-edit-price="${it.id}" type="text" inputmode="text" placeholder="Ej: 2g 50s o cobres" value="${esc(manualDisplay)}"
+              <input data-edit-price="${it.id}" type="text" inputmode="text" placeholder="Ej: 2g 50s" value="${esc(manualDisplay)}"
                 class="price-manual-input-mobile px-2 py-1 rounded-lg bg-[var(--content)] border ${manual !== undefined ? "border-[var(--warning)]" : "border-[var(--border)]"} text-right font-mono tabular text-xs" />
               ${manual !== undefined ? `<button data-clear-one="${it.id}" aria-label="Quitar precio manual" class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] cursor-pointer">✕</button>` : ""}
             </div>

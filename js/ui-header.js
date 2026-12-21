@@ -85,9 +85,8 @@ export function renderHeader(onSyncRequested) {
 
   document.querySelectorAll(".tab-btn").forEach(btn => {
     const active = btn.dataset.tab === state.tab;
-    const isUtil = btn.dataset.tab === "prices";
     btn.setAttribute("aria-selected", active ? "true" : "false");
-    btn.className = `tab-btn nav-mode-btn ${isUtil ? "nav-mode-util text-xs" : "nav-mode-primary text-xs sm:text-[13px]"} whitespace-nowrap cursor-pointer ${active ? "nav-mode-active" : ""}`;
+    btn.className = `tab-btn nav-mode-btn whitespace-nowrap cursor-pointer ${active ? "nav-mode-active" : ""}`;
   });
 
   $("view-route")?.classList.toggle("hidden", state.tab !== "route");

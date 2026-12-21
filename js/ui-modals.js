@@ -305,7 +305,7 @@ function fmtHistTs(ts, range) {
   } catch { return ts || ""; }
 }
 
-function renderHistorySvg(chartWrap, points, histVal, range, noteBanner = "") {
+function renderHistorySvg(chartWrap, points, histVal, range, noteBanner = "", compact = false) {
   if (!chartWrap) return null;
   const valid = (points || []).filter(p => p.min != null || p.p10 != null || p.med != null);
   if (valid.length < 2) {
@@ -406,16 +406,17 @@ function renderHistorySvg(chartWrap, points, histVal, range, noteBanner = "") {
     `<span style="color:var(--secondary, #FFD787)">${pt.qty == null ? "P10" : "Mín"}: <b>${pt.min != null ? esc(fmtMoneyPlain(pt.min)) : "—"}</b></span>` +
     (pt.qty != null ? ` · <span>P10: <b>${pt.p10 != null ? esc(fmtMoneyPlain(pt.p10)) : "—"}</b></span> · <span style="color:var(--primary, #FF6928)">Med: <b>${pt.med != null ? esc(fmtMoneyPlain(pt.med)) : "—"}</b></span> · <span>Stock: <b>${(pt.qty || 0).toLocaleString("es-ES")}</b></span>` : "");
 
+  const legendHtml = compact ? "" : `
+      <div class="flex items-center gap-3 text-[var(--muted-foreground)] shrink-0 flex-wrap">
+        <span class="flex items-center gap-1"><span class="inline-block w-3 h-2 rounded-sm bg-[var(--success)]/25 border border-[var(--success)]/50"></span>P25–P75</span>
+        <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-[var(--secondary)]"></span>${latest.qty == null ? "P10" : "Mín"}</span>
+        ${histVal > 0 ? '<span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 border-t border-dashed border-[var(--success)]"></span>Hist.</span>' : ""}
+      </div>`;
   chartWrap.innerHTML = `
     ${noteBanner ? `<div class="mb-2 px-2 py-1 rounded bg-[var(--warning)]/10 border border-[var(--warning)]/30 text-[11px] text-[var(--muted-foreground)]">${esc(noteBanner)}</div>` : ""}
     <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mb-1">
       <div data-hist-readout class="text-[var(--foreground)]">${formatReadout(latest)}</div>
-      <div class="flex items-center gap-3 text-[var(--muted-foreground)] shrink-0 flex-wrap">
-        <span class="flex items-center gap-1"><span class="inline-block w-3 h-2 rounded-sm bg-[var(--success)]/25 border border-[var(--success)]/50"></span>Banda P25–P75</span>
-        <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-[var(--secondary)]"></span>${latest.qty == null ? "P10 diario" : "Mínimo"}</span>
-        ${latest.qty != null ? `<span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 border-t border-dashed border-[var(--primary)]"></span>Mediana</span>` : ""}
-        ${histVal > 0 ? '<span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 border-t border-dashed border-[var(--success)]"></span>Histórico</span>' : ""}
-      </div>
+      ${legendHtml}
     </div>
     <svg viewBox="0 0 ${W} ${H}" class="w-full h-36 select-none overflow-visible text-[var(--foreground)] cursor-crosshair">
       ${gridSvg}
@@ -470,7 +471,8 @@ function renderHistorySvg(chartWrap, points, histVal, range, noteBanner = "") {
   return { med7d, q25, q75, iqrPct, spikeCount, periodMin, periodMax, pointCount: valid.length, eveVsMornPct };
 }
 
-export function mountPriceHistory(containerId, itemId) {
+export function mountPriceHistory(containerId, itemId, opts = {}) {
+  const compact = Boolean(opts?.compact);
   const slot = $(containerId);
   if (!slot || !itemId) return;
   const reqToken = (historyRenderSeqMap.get(containerId) || 0) + 1;
@@ -486,20 +488,20 @@ export function mountPriceHistory(containerId, itemId) {
     return `<span class="font-mono tabular font-semibold ${cls}">${r > 0 ? "+" : ""}${r}%</span>`;
   };
 
-  slot.innerHTML = `
-    <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="font-bold text-[var(--foreground)]">Evolución de precio en subasta</span>
-          <span class="text-[11px] text-[var(--muted-foreground)]">${esc(info.name)}</span>
-          ${evo.signal ? `<span class="text-[11px] px-1.5 py-0.5 rounded ${evo.signal.badgeCls} font-semibold">${evo.signal.label}</span>` : ""}
+  const statsGridHtml = compact
+    ? `
+      <div class="grid grid-cols-2 gap-2">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-md p-2">
+          <div class="text-[10.5px] text-[var(--muted-foreground)]">Histórico vs Actual</div>
+          <div class="font-bold mt-0.5">${evo.histVal > 0 ? fmtMoney(evo.histVal) : "—"} <span class="text-[11px] font-normal">${fmtPctBadge(evo.vsHistPct)}</span></div>
         </div>
-        <div class="flex items-center gap-1 text-[11px]">
-          <button data-hrange="7d" class="px-2 py-0.5 rounded border cursor-pointer ${selectedHistoryRange === "7d" ? "preset-chip-active" : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]"}">7d (horas)</button>
-          <button data-hrange="30d" class="px-2 py-0.5 rounded border cursor-pointer ${selectedHistoryRange === "30d" ? "preset-chip-active" : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]"}">Histórico (días)</button>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-md p-2">
+          <div class="text-[10.5px] text-[var(--muted-foreground)]">Volatilidad</div>
+          <div data-hist-vol class="mt-0.5"><span class="px-1.5 py-0.5 rounded ${evo.vol.cls} font-semibold whitespace-nowrap">${evo.vol.level}</span></div>
+          <div data-hist-spread class="text-[10.5px] text-[var(--muted-foreground)] mt-0.5 hidden"></div>
         </div>
-      </div>
-
+      </div>`
+    : `
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-md p-2">
           <div class="text-[11px] text-[var(--muted-foreground)]">Histórico vs Actual</div>
@@ -518,12 +520,28 @@ export function mountPriceHistory(containerId, itemId) {
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-md p-2">
           <div class="text-[11px] text-[var(--muted-foreground)]">Volatilidad</div>
-          <div data-hist-vol class="mt-0.5"><span class="px-1.5 py-0.5 rounded ${evo.vol.cls} font-semibold">${evo.vol.level}</span></div>
+          <div data-hist-vol class="mt-0.5"><span class="px-1.5 py-0.5 rounded ${evo.vol.cls} font-semibold whitespace-nowrap">${evo.vol.level}</span></div>
           <div data-hist-spread class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${evo.spreadPct != null ? `Spread med: +${Math.round(evo.spreadPct)}%` : "Snapshot AH"}</div>
+        </div>
+      </div>`;
+
+  slot.innerHTML = `
+    <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-bold text-[var(--foreground)]">${compact ? "Evolución AH" : "Evolución de precio en subasta"}</span>
+          ${compact ? "" : `<span class="text-[11px] text-[var(--muted-foreground)]">${esc(info.name)}</span>`}
+          ${!compact && evo.signal ? `<span class="text-[11px] px-1.5 py-0.5 rounded ${evo.signal.badgeCls} font-semibold">${evo.signal.label}</span>` : ""}
+        </div>
+        <div class="flex items-center gap-1 text-[11px]">
+          <button data-hrange="7d" class="px-2 py-0.5 rounded border cursor-pointer ${selectedHistoryRange === "7d" ? "preset-chip-active" : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]"}">7d</button>
+          <button data-hrange="30d" class="px-2 py-0.5 rounded border cursor-pointer ${selectedHistoryRange === "30d" ? "preset-chip-active" : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]"}">30d+</button>
         </div>
       </div>
 
-      <div data-hist-chart class="bg-[var(--card)] border border-[var(--border)] rounded-md p-2.5">
+      ${statsGridHtml}
+
+      <div data-hist-chart class="bg-[var(--card)] border border-[var(--border)] rounded-md p-2">
         <div class="text-xs text-[var(--muted-foreground)] py-3 text-center">Cargando gráfica histórica…</div>
       </div>
 
@@ -536,7 +554,7 @@ export function mountPriceHistory(containerId, itemId) {
   slot.querySelectorAll("button[data-hrange]").forEach(btn => {
     btn.onclick = () => {
       selectedHistoryRange = btn.dataset.hrange;
-      mountPriceHistory(containerId, itemId);
+      mountPriceHistory(containerId, itemId, opts);
     };
   });
 
@@ -550,13 +568,14 @@ export function mountPriceHistory(containerId, itemId) {
     if (!stats || !volEl || !spreadEl || !footerEl) return;
     const vCls = stats.iqrPct >= 35 ? "badge-orange" : (stats.iqrPct >= 15 ? "badge-yellow" : "badge-green");
     const vLbl = stats.iqrPct >= 35 ? "Alta" : (stats.iqrPct >= 15 ? "Media" : "Estable");
-    volEl.innerHTML = `<span class="px-1.5 py-0.5 rounded ${vCls} font-semibold">${vLbl} (IQR ${stats.iqrPct.toFixed(0)}%)</span>` +
-      ` <span class="text-[11px] text-[var(--muted-foreground)]">· Picos: ${stats.spikeCount}/${stats.pointCount}${selectedHistoryRange === "30d" ? "d" : "h"}</span>`;
+    volEl.innerHTML = compact
+      ? `<span class="px-1.5 py-0.5 rounded ${vCls} font-semibold whitespace-nowrap">${vLbl} (${stats.iqrPct.toFixed(0)}%)</span>`
+      : `<span class="px-1.5 py-0.5 rounded ${vCls} font-semibold whitespace-nowrap">${vLbl} (IQR ${stats.iqrPct.toFixed(0)}%)</span>` +
+        ` <span class="text-[11px] text-[var(--muted-foreground)]">· Picos: ${stats.spikeCount}/${stats.pointCount}${selectedHistoryRange === "30d" ? "d" : "h"}</span>`;
     spreadEl.textContent = `Banda normal: ${fmtMoneyPlain(stats.q25)} – ${fmtMoneyPlain(stats.q75)}`;
-    footerEl.innerHTML = `
-      <span>${evo.signal ? esc(evo.signal.note) : ""}</span>
-      <span class="font-mono tabular">Mediana: ${fmtMoneyPlain(stats.med7d)} · Rango: ${fmtMoneyPlain(stats.periodMin)}–${fmtMoneyPlain(stats.periodMax)}${stats.eveVsMornPct != null ? ` · Noche vs Mañana: ${stats.eveVsMornPct > 0 ? "+" : ""}${stats.eveVsMornPct}%` : ""}</span>
-    `;
+    footerEl.innerHTML = compact
+      ? `<span class="font-mono tabular">Med: ${fmtMoneyPlain(stats.med7d)} · Rango: ${fmtMoneyPlain(stats.periodMin)}–${fmtMoneyPlain(stats.periodMax)}</span>`
+      : `<span>${evo.signal ? esc(evo.signal.note) : ""}</span><span class="font-mono tabular">Mediana: ${fmtMoneyPlain(stats.med7d)} · Rango: ${fmtMoneyPlain(stats.periodMin)}–${fmtMoneyPlain(stats.periodMax)}${stats.eveVsMornPct != null ? ` · Noche vs Mañana: ${stats.eveVsMornPct > 0 ? "+" : ""}${stats.eveVsMornPct}%` : ""}</span>`;
   };
 
   // Show local daily history immediately (never leave the user staring at a spinner!)
@@ -564,13 +583,13 @@ export function mountPriceHistory(containerId, itemId) {
     if (historyRenderSeqMap.get(containerId) !== reqToken) return false;
     const localPts = buildLocalDailyPoints(itemId, state.house);
     if (localPts.length >= 2) {
-      applyStats(renderHistorySvg(chartEl, localPts, evo.histVal, "30d", noteMsg));
+      applyStats(renderHistorySvg(chartEl, localPts, evo.histVal, "30d", noteMsg, compact));
       return true;
     }
     return false;
   };
 
-  const hadImmediateLocal = renderLocalFallback(selectedHistoryRange === "7d" ? "" : "");
+  const hadImmediateLocal = renderLocalFallback("");
   if (!hadImmediateLocal) {
     ensureDailyHistLoaded().then(ok => {
       if (ok && historyRenderSeqMap.get(containerId) === reqToken) {
@@ -581,7 +600,7 @@ export function mountPriceHistory(containerId, itemId) {
 
   const cacheKey = `${state.house}:${itemId}:${selectedHistoryRange}`;
   if (historyCache.has(cacheKey)) {
-    applyStats(renderHistorySvg(chartEl, historyCache.get(cacheKey).points, evo.histVal, selectedHistoryRange));
+    applyStats(renderHistorySvg(chartEl, historyCache.get(cacheKey).points, evo.histVal, selectedHistoryRange, "", compact));
     return;
   }
 
@@ -589,7 +608,7 @@ export function mountPriceHistory(containerId, itemId) {
     // Still attempt live 30d silently to enrich, but never show error banner if unavailable
     fetchItemHistory(itemId, "30d").then(data => {
       if (historyRenderSeqMap.get(containerId) !== reqToken) return;
-      if (data.points.length >= 2) applyStats(renderHistorySvg(chartEl, data.points, evo.histVal, "30d"));
+      if (data.points.length >= 2) applyStats(renderHistorySvg(chartEl, data.points, evo.histVal, "30d", "", compact));
     }).catch(() => {});
     return;
   }
@@ -597,7 +616,7 @@ export function mountPriceHistory(containerId, itemId) {
   fetchItemHistory(itemId, selectedHistoryRange).then(data => {
     if (historyRenderSeqMap.get(containerId) !== reqToken) return;
     if (data.points.length >= 2) {
-      applyStats(renderHistorySvg(chartEl, data.points, evo.histVal, selectedHistoryRange));
+      applyStats(renderHistorySvg(chartEl, data.points, evo.histVal, selectedHistoryRange, "", compact));
     } else if (!renderLocalFallback("Sin puntos horarios suficientes · Mostrando histórico diario local.")) {
       chartEl.innerHTML = `<div class="text-[11px] text-[var(--muted-foreground)] py-3 text-center">Sin suficientes datos históricos en la API de Forever AH para este ítem.</div>`;
     }
