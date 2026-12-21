@@ -1,10 +1,22 @@
-const CACHE_VERSION = "wow-forever-v7";
+const CACHE_VERSION = "wow-forever-v8";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
+  "./app.css",
   "./fonts/fonts.css",
   "./manifest.json",
+  "./js/main.js",
+  "./js/constants.js",
+  "./js/state.js",
+  "./js/data-loader.js",
+  "./js/pricing.js",
+  "./js/optimizer.js",
+  "./js/ui-header.js",
+  "./js/ui-modals.js",
+  "./js/ui-route.js",
+  "./js/ui-profit.js",
+  "./js/ui-prices.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
@@ -26,6 +38,12 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function fetchWithTimeout(req, timeoutMs) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  return fetch(req, { signal: ctrl.signal }).finally(() => clearTimeout(timer));
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -33,11 +51,11 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   const p = url.pathname;
-  const isNetworkFirst = p.includes("/data/") || p.endsWith("/") || p.endsWith("/index.html");
+  const isVolatileData = p.endsWith("/prices-live.json") || p.endsWith("/daily-hist.json");
 
-  if (isNetworkFirst) {
+  if (isVolatileData) {
     event.respondWith(
-      fetch(req)
+      fetchWithTimeout(req, 4000)
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -50,7 +68,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Stale-while-revalidate for maps, fonts, icons, and static styles
+  // Stale-while-revalidate for core.json, names_es.json, tooltips.json, icons, maps, HTML, CSS, JS, fonts
   event.respondWith(
     caches.match(req).then((cached) => {
       const netFetch = fetch(req)
